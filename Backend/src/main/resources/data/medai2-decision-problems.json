@@ -1,0 +1,2668 @@
+[
+    {
+        "id":  1,
+        "name":  "CVD risk assessment and screening",
+        "naturalLanguage":  "Which CVD risk assessment or screening should this individual get?",
+        "actionType":  "getPrediction",
+        "dpVersion":  "default",
+        "dpsId":  "DP1",
+        "dpsType":  "non-contradictory",
+        "inContention":  [
+                             [
+                                 "systematic_CVD_risk_assessment",
+                                 "opportunistic_CVD_risk_assessment"
+                             ]
+                         ],
+        "query":  "",
+        "policyInCognicaDpCnl":  "IF has_major_CV_risk_factor THEN systematic_CVD_risk_assessment\nIF male AND age_over_40 AND NOT has_major_CV_risk_factor THEN MAYBE systematic_CVD_risk_assessment\nIF male AND age_over_40 AND NOT has_major_CV_risk_factor THEN MAYBE opportunistic_CVD_risk_assessment\nIF female AND age_over_50 AND NOT has_major_CV_risk_factor THEN MAYBE systematic_CVD_risk_assessment\nIF female AND age_over_50 AND NOT has_major_CV_risk_factor THEN MAYBE opportunistic_CVD_risk_assessment\nIF female AND postmenopausal AND NOT has_major_CV_risk_factor THEN MAYBE systematic_CVD_risk_assessment\nIF female AND postmenopausal AND NOT has_major_CV_risk_factor THEN MAYBE opportunistic_CVD_risk_assessment\nIF male AND age_under_40 AND NOT has_major_CV_risk_factor THEN NOT systematic_CVD_risk_assessment\nIF female AND age_under_50 AND NOT has_major_CV_risk_factor THEN NOT systematic_CVD_risk_assessment\nIF adult AND at_risk_of_hypertension THEN opportunistic_BP_screening\nIF adult AND overweight_obesity THEN opportunistic_BP_screening\nIF adult AND family_history_of_hypertension THEN opportunistic_BP_screening",
+        "originalPolicyInCognicaDpCnl":  "IF has_major_CV_risk_factor THEN systematic_CVD_risk_assessment\nIF male AND age_over_40 AND NOT has_major_CV_risk_factor THEN MAYBE systematic_CVD_risk_assessment\nIF male AND age_over_40 AND NOT has_major_CV_risk_factor THEN MAYBE opportunistic_CVD_risk_assessment\nIF female AND age_over_50 AND NOT has_major_CV_risk_factor THEN MAYBE systematic_CVD_risk_assessment\nIF female AND age_over_50 AND NOT has_major_CV_risk_factor THEN MAYBE opportunistic_CVD_risk_assessment\nIF female AND postmenopausal AND NOT has_major_CV_risk_factor THEN MAYBE systematic_CVD_risk_assessment\nIF female AND postmenopausal AND NOT has_major_CV_risk_factor THEN MAYBE opportunistic_CVD_risk_assessment\nIF male AND age_under_40 AND NOT has_major_CV_risk_factor THEN NOT systematic_CVD_risk_assessment\nIF female AND age_under_50 AND NOT has_major_CV_risk_factor THEN NOT systematic_CVD_risk_assessment\nIF adult AND at_risk_of_hypertension THEN opportunistic_BP_screening\nIF adult AND overweight_obesity THEN opportunistic_BP_screening\nIF adult AND family_history_of_hypertension THEN opportunistic_BP_screening",
+        "complementaryOptionsJson":  [
+                                         "systematic_CVD_risk_assessment",
+                                         "opportunistic_CVD_risk_assessment",
+                                         "opportunistic_BP_screening"
+                                     ],
+        "factsJson":  [
+                          {
+                              "fact":  "has_major_CV_risk_factor",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "male",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "female",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "age_over_40",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "age_under_40",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "age_over_50",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "age_under_50",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "postmenopausal",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "adult",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "at_risk_of_hypertension",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "overweight_obesity",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "family_history_of_hypertension",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          }
+                      ]
+    },
+    {
+        "id":  2,
+        "name":  "CVD risk category",
+        "naturalLanguage":  "Which CVD risk category is this person in?",
+        "actionType":  "getPrediction",
+        "dpVersion":  "default",
+        "dpsId":  "DP2",
+        "dpsType":  "contradictory",
+        "inContention":  null,
+        "query":  "",
+        "policyInCognicaDpCnl":  "IF established_ascvd THEN NOT low_to_moderate_risk\nIF diabetes_type_1_2 THEN NOT low_to_moderate_risk\nIF moderate_to_severe_renal_disease THEN NOT low_to_moderate_risk\nIF genetic_rarer_lipid_or_bp_disorder_incl_fh THEN NOT low_to_moderate_risk",
+        "originalPolicyInCognicaDpCnl":  "IF established_ascvd THEN NOT low_to_moderate_risk\nIF diabetes_type_1_2 THEN NOT low_to_moderate_risk\nIF moderate_to_severe_renal_disease THEN NOT low_to_moderate_risk\nIF genetic_rarer_lipid_or_bp_disorder_incl_fh THEN NOT low_to_moderate_risk",
+        "complementaryOptionsJson":  [
+                                         "low_to_moderate_risk",
+                                         "high_risk",
+                                         "very_high_risk"
+                                     ],
+        "factsJson":  [
+                          {
+                              "fact":  "established_ascvd",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "diabetes_type_1_2",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "moderate_to_severe_renal_disease",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "genetic_rarer_lipid_or_bp_disorder_incl_fh",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          }
+                      ]
+    },
+    {
+        "id":  3,
+        "name":  "Treatment of ASCVD risk factors in apparently healthy people",
+        "naturalLanguage":  "Should ASCVD risk factors be treated in this apparently healthy person?",
+        "actionType":  "getPrediction",
+        "dpVersion":  "default",
+        "dpsId":  "DP3",
+        "dpsType":  "non-contradictory",
+        "inContention":  null,
+        "query":  "",
+        "policyInCognicaDpCnl":  "IF very_high_risk AND apparently_healthy AND NOT diabetes_type_1_2 AND NOT ckd_renal_disease AND NOT genetic_rarer_lipid_or_bp_disorder_incl_fh THEN treat_ASCVD_risk_factors\nIF high_risk AND apparently_healthy AND NOT diabetes_type_1_2 AND NOT ckd_renal_disease AND NOT genetic_rarer_lipid_or_bp_disorder_incl_fh THEN treat_ASCVD_risk_factors",
+        "originalPolicyInCognicaDpCnl":  "IF very_high_risk AND apparently_healthy AND NOT diabetes_type_1_2 AND NOT ckd_renal_disease AND NOT genetic_rarer_lipid_or_bp_disorder_incl_fh THEN treat_ASCVD_risk_factors\nIF high_risk AND apparently_healthy AND NOT diabetes_type_1_2 AND NOT ckd_renal_disease AND NOT genetic_rarer_lipid_or_bp_disorder_incl_fh THEN treat_ASCVD_risk_factors",
+        "complementaryOptionsJson":  [
+                                         "treat_ASCVD_risk_factors"
+                                     ],
+        "factsJson":  [
+                          {
+                              "fact":  "very_high_risk",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-2"
+                          },
+                          {
+                              "fact":  "high_risk",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-2"
+                          },
+                          {
+                              "fact":  "apparently_healthy",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "diabetes_type_1_2",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "ckd_renal_disease",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "genetic_rarer_lipid_or_bp_disorder_incl_fh",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          }
+                      ]
+    },
+    {
+        "id":  4,
+        "name":  "Risk modifiers",
+        "naturalLanguage":  "Which risk modifiers should be assessed or acted on?",
+        "actionType":  "getPrediction",
+        "dpVersion":  "default",
+        "dpsId":  "DP4",
+        "dpsType":  "non-contradictory",
+        "inContention":  [
+                             [
+                                 "CAC_scoring",
+                                 "carotid_ultrasound_plaque_detection"
+                             ]
+                         ],
+        "query":  "",
+        "policyInCognicaDpCnl":  "IF near_threshold AND NOT cac_unavailable_or_not_feasible THEN MAYBE CAC_scoring\nIF near_threshold AND cac_unavailable_or_not_feasible THEN MAYBE carotid_ultrasound_plaque_detection\nIF specific_ethnic_subgroup THEN apply_ethnicity_risk_multiplier\nIF high_risk THEN MAYBE advise_avoiding_high_air_pollution_exposure\nIF very_high_risk THEN MAYBE advise_avoiding_high_air_pollution_exposure",
+        "originalPolicyInCognicaDpCnl":  "IF near_threshold AND NOT cac_unavailable_or_not_feasible THEN MAYBE CAC_scoring\nIF near_threshold AND cac_unavailable_or_not_feasible THEN MAYBE carotid_ultrasound_plaque_detection\nIF specific_ethnic_subgroup THEN apply_ethnicity_risk_multiplier\nIF high_risk THEN MAYBE advise_avoiding_high_air_pollution_exposure\nIF very_high_risk THEN MAYBE advise_avoiding_high_air_pollution_exposure",
+        "complementaryOptionsJson":  [
+                                         "CAC_scoring",
+                                         "carotid_ultrasound_plaque_detection",
+                                         "apply_ethnicity_risk_multiplier",
+                                         "advise_avoiding_high_air_pollution_exposure"
+                                     ],
+        "factsJson":  [
+                          {
+                              "fact":  "near_threshold",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "cac_unavailable_or_not_feasible",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "specific_ethnic_subgroup",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "high_risk",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-2"
+                          },
+                          {
+                              "fact":  "very_high_risk",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-2"
+                          }
+                      ]
+    },
+    {
+        "id":  5,
+        "name":  "CVD assessment in specific clinical conditions",
+        "naturalLanguage":  "Which CVD-related assessments or actions apply to a patient with a specific clinical condition?",
+        "actionType":  "getPrediction",
+        "dpVersion":  "default",
+        "dpsId":  "DP5",
+        "dpsType":  "non-contradictory",
+        "inContention":  null,
+        "query":  "",
+        "policyInCognicaDpCnl":  "IF ckd_renal_disease THEN screen_for_ASCVD_and_kidney_disease_progression\nIF cancer_treatment_planned_ongoing_or_completed THEN monitor_cardiac_dysfunction\nIF receiving_anthracycline_chemotherapy AND high_cumulative_anthracycline_dose THEN MAYBE cardioprotection_during_anthracycline_chemotherapy\nIF receiving_anthracycline_chemotherapy AND combined_radiotherapy THEN MAYBE cardioprotection_during_anthracycline_chemotherapy\nIF on_cancer_treatment THEN screen_for_ASCVD_and_risk_factors\nIF copd THEN screen_for_ASCVD_and_risk_factors\nIF adult AND chronic_inflammatory_condition THEN MAYBE assess_total_CVD_risk\nIF adult AND rheumatoid_arthritis THEN apply_RA_risk_multiplier\nIF female AND migraine_with_aura THEN MAYBE avoid_combined_hormonal_contraceptives\nIF established_ascvd AND obesity AND grade_1_hypertension THEN screen_for_non_restorative_sleep\nIF established_ascvd AND obesity AND grade_2_hypertension THEN screen_for_non_restorative_sleep\nIF established_ascvd AND obesity AND grade_3_hypertension THEN screen_for_non_restorative_sleep\nIF significant_sleep_problems AND no_response_to_sleep_hygiene_within_4_weeks THEN refer_to_sleep_specialist\nIF female AND history_of_preeclampsia_or_pregnancy_induced_hypertension THEN periodic_screening_for_hypertension\nIF female AND history_of_preeclampsia_or_pregnancy_induced_hypertension THEN periodic_screening_for_DM\nIF female AND history_of_pcos_or_gestational_dm THEN periodic_screening_for_DM\nIF female AND history_of_premature_birth_or_stillbirth THEN MAYBE periodic_screening_for_hypertension\nIF female AND history_of_premature_birth_or_stillbirth THEN MAYBE periodic_screening_for_DM\nIF male AND erectile_dysfunction THEN assess_total_CVD_risk",
+        "originalPolicyInCognicaDpCnl":  "IF ckd_renal_disease THEN screen_for_ASCVD_and_kidney_disease_progression\nIF cancer_treatment_planned_ongoing_or_completed THEN monitor_cardiac_dysfunction\nIF receiving_anthracycline_chemotherapy AND high_cumulative_anthracycline_dose THEN MAYBE cardioprotection_during_anthracycline_chemotherapy\nIF receiving_anthracycline_chemotherapy AND combined_radiotherapy THEN MAYBE cardioprotection_during_anthracycline_chemotherapy\nIF on_cancer_treatment THEN screen_for_ASCVD_and_risk_factors\nIF copd THEN screen_for_ASCVD_and_risk_factors\nIF adult AND chronic_inflammatory_condition THEN MAYBE assess_total_CVD_risk\nIF adult AND rheumatoid_arthritis THEN apply_RA_risk_multiplier\nIF female AND migraine_with_aura THEN MAYBE avoid_combined_hormonal_contraceptives\nIF established_ascvd AND obesity AND grade_1_hypertension THEN screen_for_non_restorative_sleep\nIF established_ascvd AND obesity AND grade_2_hypertension THEN screen_for_non_restorative_sleep\nIF established_ascvd AND obesity AND grade_3_hypertension THEN screen_for_non_restorative_sleep\nIF significant_sleep_problems AND no_response_to_sleep_hygiene_within_4_weeks THEN refer_to_sleep_specialist\nIF female AND history_of_preeclampsia_or_pregnancy_induced_hypertension THEN periodic_screening_for_hypertension\nIF female AND history_of_preeclampsia_or_pregnancy_induced_hypertension THEN periodic_screening_for_DM\nIF female AND history_of_pcos_or_gestational_dm THEN periodic_screening_for_DM\nIF female AND history_of_premature_birth_or_stillbirth THEN MAYBE periodic_screening_for_hypertension\nIF female AND history_of_premature_birth_or_stillbirth THEN MAYBE periodic_screening_for_DM\nIF male AND erectile_dysfunction THEN assess_total_CVD_risk",
+        "complementaryOptionsJson":  [
+                                         "screen_for_ASCVD_and_kidney_disease_progression",
+                                         "monitor_cardiac_dysfunction",
+                                         "cardioprotection_during_anthracycline_chemotherapy",
+                                         "screen_for_ASCVD_and_risk_factors",
+                                         "assess_total_CVD_risk",
+                                         "apply_RA_risk_multiplier",
+                                         "avoid_combined_hormonal_contraceptives",
+                                         "screen_for_non_restorative_sleep",
+                                         "refer_to_sleep_specialist",
+                                         "periodic_screening_for_hypertension",
+                                         "periodic_screening_for_DM"
+                                     ],
+        "factsJson":  [
+                          {
+                              "fact":  "ckd_renal_disease",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "cancer_treatment_planned_ongoing_or_completed",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "receiving_anthracycline_chemotherapy",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "high_cumulative_anthracycline_dose",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "combined_radiotherapy",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "on_cancer_treatment",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "copd",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "adult",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "chronic_inflammatory_condition",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "rheumatoid_arthritis",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "female",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "migraine_with_aura",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "established_ascvd",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "obesity",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "grade_1_hypertension",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-16"
+                          },
+                          {
+                              "fact":  "grade_2_hypertension",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-16"
+                          },
+                          {
+                              "fact":  "grade_3_hypertension",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-16"
+                          },
+                          {
+                              "fact":  "significant_sleep_problems",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "no_response_to_sleep_hygiene_within_4_weeks",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "history_of_preeclampsia_or_pregnancy_induced_hypertension",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "history_of_pcos_or_gestational_dm",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "history_of_premature_birth_or_stillbirth",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "male",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "erectile_dysfunction",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          }
+                      ]
+    },
+    {
+        "id":  6,
+        "name":  "Physical activity",
+        "naturalLanguage":  "Which physical-activity measures should be recommended?",
+        "actionType":  "getPrediction",
+        "dpVersion":  "default",
+        "dpsId":  "DP6",
+        "dpsType":  "non-contradictory",
+        "inContention":  null,
+        "query":  "",
+        "policyInCognicaDpCnl":  "IF adult THEN aerobic_PA\nIF adult THEN reduce_sedentary_time\nIF adult THEN resistance_exercise\nIF adult THEN PA_behaviour_change_interventions",
+        "originalPolicyInCognicaDpCnl":  "IF adult THEN aerobic_PA\nIF adult THEN reduce_sedentary_time\nIF adult THEN resistance_exercise\nIF adult THEN PA_behaviour_change_interventions",
+        "complementaryOptionsJson":  [
+                                         "aerobic_PA",
+                                         "reduce_sedentary_time",
+                                         "resistance_exercise",
+                                         "PA_behaviour_change_interventions"
+                                     ],
+        "factsJson":  [
+                          {
+                              "fact":  "adult",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          }
+                      ]
+    },
+    {
+        "id":  8,
+        "name":  "Body weight management",
+        "naturalLanguage":  "Which weight-management interventions should be used?",
+        "actionType":  "getPrediction",
+        "dpVersion":  "default",
+        "dpsId":  "DP8",
+        "dpsType":  "non-contradictory",
+        "inContention":  null,
+        "query":  "",
+        "policyInCognicaDpCnl":  "IF overweight_obesity THEN weight_reduction\nIF obesity AND high_risk AND lifestyle_change_without_maintained_weight_loss THEN bariatric_surgery",
+        "originalPolicyInCognicaDpCnl":  "IF overweight_obesity THEN weight_reduction\nIF obesity AND high_risk AND lifestyle_change_without_maintained_weight_loss THEN bariatric_surgery",
+        "complementaryOptionsJson":  [
+                                         "weight_reduction",
+                                         "bariatric_surgery"
+                                     ],
+        "factsJson":  [
+                          {
+                              "fact":  "overweight_obesity",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "obesity",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "high_risk",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-2"
+                          },
+                          {
+                              "fact":  "lifestyle_change_without_maintained_weight_loss",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          }
+                      ]
+    },
+    {
+        "id":  9,
+        "name":  "Mental healthcare and psychosocial interventions",
+        "naturalLanguage":  "Which mental-health and psychosocial interventions should be used?",
+        "actionType":  "getPrediction",
+        "dpVersion":  "default",
+        "dpsId":  "DP9",
+        "dpsType":  "non-contradictory",
+        "inContention":  null,
+        "query":  "",
+        "policyInCognicaDpCnl":  "IF mental_disorder THEN intensified_adherence_support\nIF established_ascvd AND mental_disorder THEN evidence_based_mental_healthcare\nIF established_ascvd AND stress THEN refer_to_psychotherapeutic_stress_management\nIF chd AND moderate_to_severe_major_depression THEN SSRI\nIF heart_failure AND major_depression THEN NOT SSRI",
+        "originalPolicyInCognicaDpCnl":  "IF mental_disorder THEN intensified_adherence_support\nIF established_ascvd AND mental_disorder THEN evidence_based_mental_healthcare\nIF established_ascvd AND stress THEN refer_to_psychotherapeutic_stress_management\nIF chd AND moderate_to_severe_major_depression THEN SSRI\nIF heart_failure AND major_depression THEN NOT SSRI",
+        "complementaryOptionsJson":  [
+                                         "intensified_adherence_support",
+                                         "evidence_based_mental_healthcare",
+                                         "refer_to_psychotherapeutic_stress_management",
+                                         "SSRI",
+                                         "avoid_SSRI_SNRI_TCA_in_HF"
+                                     ],
+        "factsJson":  [
+                          {
+                              "fact":  "mental_disorder",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "established_ascvd",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "stress",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "chd",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "moderate_to_severe_major_depression",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "heart_failure",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "major_depression",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          }
+                      ]
+    },
+    {
+        "id":  10,
+        "name":  "Smoking intervention",
+        "naturalLanguage":  "Which smoking-cessation interventions should be used?",
+        "actionType":  "getPrediction",
+        "dpVersion":  "default",
+        "dpsId":  "DP10",
+        "dpsType":  "non-contradictory",
+        "inContention":  null,
+        "query":  "",
+        "policyInCognicaDpCnl":  "IF current_tobacco_smoker THEN stop_smoking\nIF current_tobacco_smoker AND weight_gain_with_cessation THEN stop_smoking\nIF current_tobacco_smoker THEN follow_up_support\nIF current_tobacco_smoker THEN nicotine_replacement_therapy\nIF current_tobacco_smoker THEN varenicline\nIF current_tobacco_smoker THEN bupropion",
+        "originalPolicyInCognicaDpCnl":  "IF current_tobacco_smoker THEN stop_smoking\nIF current_tobacco_smoker AND weight_gain_with_cessation THEN stop_smoking\nIF current_tobacco_smoker THEN follow_up_support\nIF current_tobacco_smoker THEN nicotine_replacement_therapy\nIF current_tobacco_smoker THEN varenicline\nIF current_tobacco_smoker THEN bupropion",
+        "complementaryOptionsJson":  [
+                                         "stop_smoking",
+                                         "follow_up_support",
+                                         "nicotine_replacement_therapy",
+                                         "varenicline",
+                                         "bupropion"
+                                     ],
+        "factsJson":  [
+                          {
+                              "fact":  "current_tobacco_smoker",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "weight_gain_with_cessation",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          }
+                      ]
+    },
+    {
+        "id":  11,
+        "name":  "Pharmacological LDL-C lowering (\u003c70 years)",
+        "naturalLanguage":  "Which LDL-C-lowering drugs should a person \u003c70 years get?",
+        "actionType":  "getPrediction",
+        "dpVersion":  "default",
+        "dpsId":  "DP11",
+        "dpsType":  "non-contradictory",
+        "inContention":  null,
+        "query":  "",
+        "policyInCognicaDpCnl":  "IF age_under_70 AND LDL_C_goal_very_high_risk AND NOT statin_intolerant_at_any_dose THEN high_intensity_statin\nIF age_under_70 AND LDL_C_goal_high_risk AND NOT statin_intolerant_at_any_dose THEN high_intensity_statin\nIF age_under_70 AND female AND NOT postmenopausal AND considering_pregnancy THEN NOT high_intensity_statin\nIF age_under_70 AND female AND NOT postmenopausal AND not_using_adequate_contraception THEN NOT high_intensity_statin\nIF age_under_70 AND ldl_c_goal_not_achieved_on_max_tolerated_statin THEN ezetimibe\nIF age_under_70 AND statin_intolerant_at_any_dose THEN ezetimibe\nIF age_under_70 AND NOT established_ascvd AND very_high_risk AND NOT familial_hypercholesterolaemia AND ldl_c_goal_not_achieved_on_max_statin_and_ezetimibe THEN MAYBE PCSK9_inhibitor\nIF age_under_70 AND established_ascvd AND ldl_c_goal_not_achieved_on_max_statin_and_ezetimibe THEN PCSK9_inhibitor\nIF age_under_70 AND familial_hypercholesterolaemia AND established_ascvd AND ldl_c_goal_not_achieved_on_max_statin_and_ezetimibe THEN PCSK9_inhibitor\nIF age_under_70 AND familial_hypercholesterolaemia AND major_risk_factor_other_than_fh AND ldl_c_goal_not_achieved_on_max_statin_and_ezetimibe THEN PCSK9_inhibitor\nIF age_under_70 AND statin_intolerant_at_any_dose THEN MAYBE PCSK9_inhibitor\nIF age_under_70 AND ldl_c_goal_not_achieved_on_max_tolerated_statin THEN MAYBE bile_acid_sequestrant",
+        "originalPolicyInCognicaDpCnl":  "IF age_under_70 AND LDL_C_goal_very_high_risk AND NOT statin_intolerant_at_any_dose THEN high_intensity_statin\nIF age_under_70 AND LDL_C_goal_high_risk AND NOT statin_intolerant_at_any_dose THEN high_intensity_statin\nIF age_under_70 AND female AND NOT postmenopausal AND considering_pregnancy THEN NOT high_intensity_statin\nIF age_under_70 AND female AND NOT postmenopausal AND not_using_adequate_contraception THEN NOT high_intensity_statin\nIF age_under_70 AND ldl_c_goal_not_achieved_on_max_tolerated_statin THEN ezetimibe\nIF age_under_70 AND statin_intolerant_at_any_dose THEN ezetimibe\nIF age_under_70 AND NOT established_ascvd AND very_high_risk AND NOT familial_hypercholesterolaemia AND ldl_c_goal_not_achieved_on_max_statin_and_ezetimibe THEN MAYBE PCSK9_inhibitor\nIF age_under_70 AND established_ascvd AND ldl_c_goal_not_achieved_on_max_statin_and_ezetimibe THEN PCSK9_inhibitor\nIF age_under_70 AND familial_hypercholesterolaemia AND established_ascvd AND ldl_c_goal_not_achieved_on_max_statin_and_ezetimibe THEN PCSK9_inhibitor\nIF age_under_70 AND familial_hypercholesterolaemia AND major_risk_factor_other_than_fh AND ldl_c_goal_not_achieved_on_max_statin_and_ezetimibe THEN PCSK9_inhibitor\nIF age_under_70 AND statin_intolerant_at_any_dose THEN MAYBE PCSK9_inhibitor\nIF age_under_70 AND ldl_c_goal_not_achieved_on_max_tolerated_statin THEN MAYBE bile_acid_sequestrant",
+        "complementaryOptionsJson":  [
+                                         "high_intensity_statin",
+                                         "ezetimibe",
+                                         "PCSK9_inhibitor",
+                                         "bile_acid_sequestrant"
+                                     ],
+        "factsJson":  [
+                          {
+                              "fact":  "age_under_70",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "LDL_C_goal_very_high_risk",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-33"
+                          },
+                          {
+                              "fact":  "LDL_C_goal_high_risk",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-33"
+                          },
+                          {
+                              "fact":  "statin_intolerant_at_any_dose",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "female",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "postmenopausal",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "considering_pregnancy",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "not_using_adequate_contraception",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "ldl_c_goal_not_achieved_on_max_tolerated_statin",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "ldl_c_goal_not_achieved_on_max_statin_and_ezetimibe",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "established_ascvd",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "very_high_risk",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-2"
+                          },
+                          {
+                              "fact":  "familial_hypercholesterolaemia",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "major_risk_factor_other_than_fh",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          }
+                      ]
+    },
+    {
+        "id":  12,
+        "name":  "Hypertriglyceridaemia drug treatment",
+        "naturalLanguage":  "Which drugs should be used for hypertriglyceridaemia?",
+        "actionType":  "getPrediction",
+        "dpVersion":  "default",
+        "dpsId":  "DP12",
+        "dpsType":  "non-contradictory",
+        "inContention":  null,
+        "query":  "",
+        "policyInCognicaDpCnl":  "IF high_risk AND triglycerides_above_2_3_mmol_l THEN statin\nIF current_statin_therapy AND ldl_c_at_goal AND triglycerides_above_2_3_mmol_l THEN MAYBE fenofibrate_or_bezafibrate\nIF high_risk AND triglycerides_above_1_5_mmol_l AND current_statin_therapy AND on_lifestyle_measures THEN MAYBE icosapent_ethyl\nIF very_high_risk AND triglycerides_above_1_5_mmol_l AND current_statin_therapy AND on_lifestyle_measures THEN MAYBE icosapent_ethyl",
+        "originalPolicyInCognicaDpCnl":  "IF high_risk AND triglycerides_above_2_3_mmol_l THEN statin\nIF current_statin_therapy AND ldl_c_at_goal AND triglycerides_above_2_3_mmol_l THEN MAYBE fenofibrate_or_bezafibrate\nIF high_risk AND triglycerides_above_1_5_mmol_l AND current_statin_therapy AND on_lifestyle_measures THEN MAYBE icosapent_ethyl\nIF very_high_risk AND triglycerides_above_1_5_mmol_l AND current_statin_therapy AND on_lifestyle_measures THEN MAYBE icosapent_ethyl",
+        "complementaryOptionsJson":  [
+                                         "statin",
+                                         "fenofibrate_or_bezafibrate",
+                                         "icosapent_ethyl"
+                                     ],
+        "factsJson":  [
+                          {
+                              "fact":  "high_risk",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-2"
+                          },
+                          {
+                              "fact":  "very_high_risk",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-2"
+                          },
+                          {
+                              "fact":  "triglycerides_above_2_3_mmol_l",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "triglycerides_above_1_5_mmol_l",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "current_statin_therapy",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "ldl_c_at_goal",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "on_lifestyle_measures",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          }
+                      ]
+    },
+    {
+        "id":  13,
+        "name":  "Statins in older people (\u003e=70)",
+        "naturalLanguage":  "Should a statin be started in a person aged \u003e=70?",
+        "actionType":  "getPrediction",
+        "dpVersion":  "default",
+        "dpsId":  "DP13",
+        "dpsType":  "non-contradictory",
+        "inContention":  null,
+        "query":  "",
+        "policyInCognicaDpCnl":  "IF NOT age_under_70 AND established_ascvd THEN initiate_statin\nIF NOT age_under_70 AND NOT established_ascvd AND high_risk THEN MAYBE initiate_statin\nIF NOT age_under_70 AND NOT established_ascvd AND very_high_risk THEN MAYBE initiate_statin",
+        "originalPolicyInCognicaDpCnl":  "IF NOT age_under_70 AND established_ascvd THEN initiate_statin\nIF NOT age_under_70 AND NOT established_ascvd AND high_risk THEN MAYBE initiate_statin\nIF NOT age_under_70 AND NOT established_ascvd AND very_high_risk THEN MAYBE initiate_statin",
+        "complementaryOptionsJson":  [
+                                         "initiate_statin"
+                                     ],
+        "factsJson":  [
+                          {
+                              "fact":  "age_under_70",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "established_ascvd",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "high_risk",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-2"
+                          },
+                          {
+                              "fact":  "very_high_risk",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-2"
+                          }
+                      ]
+    },
+    {
+        "id":  14,
+        "name":  "Lipid lowering in diabetes",
+        "naturalLanguage":  "Which lipid-lowering therapy should a patient with DM get?",
+        "actionType":  "getPrediction",
+        "dpVersion":  "default",
+        "dpsId":  "DP14",
+        "dpsType":  "non-contradictory",
+        "inContention":  null,
+        "query":  "",
+        "policyInCognicaDpCnl":  "IF diabetes_type_1_2 AND NOT age_over_40 AND TOD_present AND NOT considering_pregnancy THEN MAYBE statin\nIF diabetes_type_1_2 AND NOT age_over_40 AND ldl_c_above_2_6_mmol_l AND NOT considering_pregnancy THEN MAYBE statin\nIF diabetes_type_1_2 AND current_statin_therapy AND NOT ldl_c_at_goal THEN ezetimibe",
+        "originalPolicyInCognicaDpCnl":  "IF diabetes_type_1_2 AND NOT age_over_40 AND TOD_present AND NOT considering_pregnancy THEN MAYBE statin\nIF diabetes_type_1_2 AND NOT age_over_40 AND ldl_c_above_2_6_mmol_l AND NOT considering_pregnancy THEN MAYBE statin\nIF diabetes_type_1_2 AND current_statin_therapy AND NOT ldl_c_at_goal THEN ezetimibe",
+        "complementaryOptionsJson":  [
+                                         "statin",
+                                         "ezetimibe"
+                                     ],
+        "factsJson":  [
+                          {
+                              "fact":  "diabetes_type_1_2",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "age_over_40",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "TOD_present",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "ldl_c_above_2_6_mmol_l",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "considering_pregnancy",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "current_statin_therapy",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "ldl_c_at_goal",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          }
+                      ]
+    },
+    {
+        "id":  15,
+        "name":  "Lipid management in CKD stage 3-5",
+        "naturalLanguage":  "Should statin (± ezetimibe) be used in CKD stage 3-5?",
+        "actionType":  "getPrediction",
+        "dpVersion":  "default",
+        "dpsId":  "DP15",
+        "dpsType":  "non-contradictory",
+        "inContention":  [
+                             [
+                                 "statin_or_statin_ezetimibe",
+                                 "do_not_commence_statin"
+                             ]
+                         ],
+        "query":  "",
+        "policyInCognicaDpCnl":  "IF ckd_stage_3_to_5 AND NOT dialysis_dependent THEN statin_or_statin_ezetimibe\nIF dialysis_dependent AND on_statin_or_ezetimibe_at_dialysis_initiation THEN continue_lipid_lowering_at_dialysis\nIF dialysis_dependent AND NOT established_ascvd AND NOT current_statin_therapy THEN NOT statin_or_statin_ezetimibe",
+        "originalPolicyInCognicaDpCnl":  "IF ckd_stage_3_to_5 AND NOT dialysis_dependent THEN statin_or_statin_ezetimibe\nIF dialysis_dependent AND on_statin_or_ezetimibe_at_dialysis_initiation THEN continue_lipid_lowering_at_dialysis\nIF dialysis_dependent AND NOT established_ascvd AND NOT current_statin_therapy THEN NOT statin_or_statin_ezetimibe",
+        "complementaryOptionsJson":  [
+                                         "statin_or_statin_ezetimibe",
+                                         "continue_lipid_lowering_at_dialysis",
+                                         "do_not_commence_statin"
+                                     ],
+        "factsJson":  [
+                          {
+                              "fact":  "ckd_stage_3_to_5",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "dialysis_dependent",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "on_statin_or_ezetimibe_at_dialysis_initiation",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "established_ascvd",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "current_statin_therapy",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          }
+                      ]
+    },
+    {
+        "id":  16,
+        "name":  "BP classification and hypertension diagnosis",
+        "naturalLanguage":  "What is this patient\u0027s BP category?",
+        "actionType":  "getPrediction",
+        "dpVersion":  "default",
+        "dpsId":  "DP16",
+        "dpsType":  "contradictory",
+        "inContention":  null,
+        "query":  "",
+        "policyInCognicaDpCnl":  "IF SBP_ge_180 THEN grade_3_hypertension\nIF DBP_ge_110 THEN grade_3_hypertension\nIF SBP_ge_160 AND NOT SBP_ge_180 AND NOT DBP_ge_110 THEN grade_2_hypertension\nIF DBP_ge_100 AND NOT SBP_ge_180 AND NOT DBP_ge_110 THEN grade_2_hypertension\nIF SBP_ge_140 AND NOT SBP_ge_160 AND NOT DBP_ge_100 THEN grade_1_hypertension\nIF DBP_ge_90 AND NOT SBP_ge_160 AND NOT DBP_ge_100 THEN grade_1_hypertension\nIF SBP_ge_130 AND NOT SBP_ge_140 AND NOT DBP_ge_90 THEN high_normal_BP\nIF DBP_ge_85 AND NOT SBP_ge_140 AND NOT DBP_ge_90 THEN high_normal_BP\nIF SBP_ge_120 AND NOT SBP_ge_130 AND NOT DBP_ge_85 THEN normal_BP\nIF DBP_ge_80 AND NOT SBP_ge_130 AND NOT DBP_ge_85 THEN normal_BP\nIF NOT SBP_ge_120 AND NOT DBP_ge_80 THEN optimal_BP",
+        "originalPolicyInCognicaDpCnl":  "IF ( SBP_ge_180 OR DBP_ge_110 ) THEN grade_3_hypertension\nIF ( SBP_ge_160 OR DBP_ge_100 ) AND NOT SBP_ge_180 AND NOT DBP_ge_110 THEN grade_2_hypertension\nIF ( SBP_ge_140 OR DBP_ge_90 ) AND NOT SBP_ge_160 AND NOT DBP_ge_100 THEN grade_1_hypertension\nIF ( SBP_ge_130 OR DBP_ge_85 ) AND NOT SBP_ge_140 AND NOT DBP_ge_90 THEN high_normal_BP\nIF ( SBP_ge_120 OR DBP_ge_80 ) AND NOT SBP_ge_130 AND NOT DBP_ge_85 THEN normal_BP\nIF NOT SBP_ge_120 AND NOT DBP_ge_80 THEN optimal_BP",
+        "complementaryOptionsJson":  [
+                                         "optimal_BP",
+                                         "normal_BP",
+                                         "high_normal_BP",
+                                         "grade_1_hypertension",
+                                         "grade_2_hypertension",
+                                         "grade_3_hypertension"
+                                     ],
+        "factsJson":  [
+                          {
+                              "fact":  "SBP_ge_120",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "SBP_ge_130",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "SBP_ge_140",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "SBP_ge_160",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "SBP_ge_180",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "DBP_ge_80",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "DBP_ge_85",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "DBP_ge_90",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "DBP_ge_100",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "DBP_ge_110",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          }
+                      ]
+    },
+    {
+        "id":  17,
+        "name":  "HMOD assessment",
+        "naturalLanguage":  "Which tests should be done to evaluate HMOD in this hypertensive patient?",
+        "actionType":  "getPrediction",
+        "dpVersion":  "default",
+        "dpsId":  "DP17",
+        "dpsType":  "non-contradictory",
+        "inContention":  null,
+        "query":  "",
+        "policyInCognicaDpCnl":  "IF grade_1_hypertension THEN renal_function_electrolytes_and_ACR\nIF grade_2_hypertension THEN renal_function_electrolytes_and_ACR\nIF grade_3_hypertension THEN renal_function_electrolytes_and_ACR\nIF grade_1_hypertension THEN ECG\nIF grade_2_hypertension THEN ECG\nIF grade_3_hypertension THEN ECG\nIF grade_1_hypertension AND ecg_abnormalities THEN echocardiography\nIF grade_2_hypertension AND ecg_abnormalities THEN echocardiography\nIF grade_3_hypertension AND ecg_abnormalities THEN echocardiography\nIF grade_1_hypertension AND signs_or_symptoms_of_lv_dysfunction THEN echocardiography\nIF grade_2_hypertension AND signs_or_symptoms_of_lv_dysfunction THEN echocardiography\nIF grade_3_hypertension AND signs_or_symptoms_of_lv_dysfunction THEN echocardiography\nIF grade_2_hypertension THEN fundoscopy_or_retinal_imaging\nIF grade_3_hypertension THEN fundoscopy_or_retinal_imaging\nIF grade_1_hypertension AND diabetes_type_1_2 THEN fundoscopy_or_retinal_imaging\nIF grade_2_hypertension AND diabetes_type_1_2 THEN fundoscopy_or_retinal_imaging\nIF grade_3_hypertension AND diabetes_type_1_2 THEN fundoscopy_or_retinal_imaging",
+        "originalPolicyInCognicaDpCnl":  "IF grade_1_hypertension THEN renal_function_electrolytes_and_ACR\nIF grade_2_hypertension THEN renal_function_electrolytes_and_ACR\nIF grade_3_hypertension THEN renal_function_electrolytes_and_ACR\nIF grade_1_hypertension THEN ECG\nIF grade_2_hypertension THEN ECG\nIF grade_3_hypertension THEN ECG\nIF grade_1_hypertension AND ecg_abnormalities THEN echocardiography\nIF grade_2_hypertension AND ecg_abnormalities THEN echocardiography\nIF grade_3_hypertension AND ecg_abnormalities THEN echocardiography\nIF grade_1_hypertension AND signs_or_symptoms_of_lv_dysfunction THEN echocardiography\nIF grade_2_hypertension AND signs_or_symptoms_of_lv_dysfunction THEN echocardiography\nIF grade_3_hypertension AND signs_or_symptoms_of_lv_dysfunction THEN echocardiography\nIF grade_2_hypertension THEN fundoscopy_or_retinal_imaging\nIF grade_3_hypertension THEN fundoscopy_or_retinal_imaging\nIF grade_1_hypertension AND diabetes_type_1_2 THEN fundoscopy_or_retinal_imaging\nIF grade_2_hypertension AND diabetes_type_1_2 THEN fundoscopy_or_retinal_imaging\nIF grade_3_hypertension AND diabetes_type_1_2 THEN fundoscopy_or_retinal_imaging",
+        "complementaryOptionsJson":  [
+                                         "renal_function_electrolytes_and_ACR",
+                                         "ECG",
+                                         "echocardiography",
+                                         "fundoscopy_or_retinal_imaging"
+                                     ],
+        "factsJson":  [
+                          {
+                              "fact":  "grade_1_hypertension",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-16"
+                          },
+                          {
+                              "fact":  "grade_2_hypertension",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-16"
+                          },
+                          {
+                              "fact":  "grade_3_hypertension",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-16"
+                          },
+                          {
+                              "fact":  "ecg_abnormalities",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "signs_or_symptoms_of_lv_dysfunction",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "diabetes_type_1_2",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          }
+                      ]
+    },
+    {
+        "id":  18,
+        "name":  "Initiation of hypertension treatment",
+        "naturalLanguage":  "Which hypertension treatment should be started: lifestyle and/or drug?",
+        "actionType":  "getPrediction",
+        "dpVersion":  "default",
+        "dpsId":  "DP18",
+        "dpsType":  "non-contradictory",
+        "inContention":  null,
+        "query":  "",
+        "policyInCognicaDpCnl":  "IF grade_2_hypertension THEN antihypertensive_drug_treatment\nIF grade_3_hypertension THEN antihypertensive_drug_treatment\nIF high_normal_BP THEN lifestyle_interventions\nIF grade_1_hypertension THEN lifestyle_interventions\nIF grade_2_hypertension THEN lifestyle_interventions\nIF grade_3_hypertension THEN lifestyle_interventions",
+        "originalPolicyInCognicaDpCnl":  "IF grade_2_hypertension THEN antihypertensive_drug_treatment\nIF grade_3_hypertension THEN antihypertensive_drug_treatment\nIF high_normal_BP THEN lifestyle_interventions\nIF grade_1_hypertension THEN lifestyle_interventions\nIF grade_2_hypertension THEN lifestyle_interventions\nIF grade_3_hypertension THEN lifestyle_interventions",
+        "complementaryOptionsJson":  [
+                                         "lifestyle_interventions",
+                                         "antihypertensive_drug_treatment"
+                                     ],
+        "factsJson":  [
+                          {
+                              "fact":  "high_normal_BP",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-16"
+                          },
+                          {
+                              "fact":  "grade_1_hypertension",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-16"
+                          },
+                          {
+                              "fact":  "grade_2_hypertension",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-16"
+                          },
+                          {
+                              "fact":  "grade_3_hypertension",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-16"
+                          }
+                      ]
+    },
+    {
+        "id":  19,
+        "name":  "Antihypertensive drug regimen",
+        "naturalLanguage":  "Which antihypertensive drug regimen should be used?",
+        "actionType":  "getPrediction",
+        "dpVersion":  "default",
+        "dpsId":  "DP19",
+        "dpsType":  "non-contradictory",
+        "inContention":  [
+                             [
+                                 "monotherapy",
+                                 "two_drug_combination",
+                                 "three_drug_combination"
+                             ],
+                             [
+                                 "add_spironolactone",
+                                 "add_alternative_fourth_drug"
+                             ]
+                         ],
+        "query":  "",
+        "policyInCognicaDpCnl":  "IF initiating_antihypertensive_drug_treatment AND NOT frail_older_patient AND NOT low_to_moderate_risk THEN two_drug_combination\nIF initiating_antihypertensive_drug_treatment AND NOT frail_older_patient AND NOT grade_1_hypertension THEN two_drug_combination\nIF on_two_drug_combination AND BP_uncontrolled THEN three_drug_combination\nIF on_three_drug_combination AND BP_uncontrolled AND NOT spironolactone_intolerance THEN add_spironolactone\nIF on_three_drug_combination AND BP_uncontrolled AND spironolactone_intolerance THEN add_alternative_fourth_drug",
+        "originalPolicyInCognicaDpCnl":  "IF initiating_antihypertensive_drug_treatment AND NOT frail_older_patient AND NOT low_to_moderate_risk THEN two_drug_combination\nIF initiating_antihypertensive_drug_treatment AND NOT frail_older_patient AND NOT grade_1_hypertension THEN two_drug_combination\nIF on_two_drug_combination AND BP_uncontrolled THEN three_drug_combination\nIF on_three_drug_combination AND BP_uncontrolled AND NOT spironolactone_intolerance THEN add_spironolactone\nIF on_three_drug_combination AND BP_uncontrolled AND spironolactone_intolerance THEN add_alternative_fourth_drug",
+        "complementaryOptionsJson":  [
+                                         "monotherapy",
+                                         "two_drug_combination",
+                                         "three_drug_combination",
+                                         "add_spironolactone",
+                                         "add_alternative_fourth_drug"
+                                     ],
+        "factsJson":  [
+                          {
+                              "fact":  "initiating_antihypertensive_drug_treatment",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "frail_older_patient",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "low_to_moderate_risk",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-2"
+                          },
+                          {
+                              "fact":  "grade_1_hypertension",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-16"
+                          },
+                          {
+                              "fact":  "on_two_drug_combination",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "on_three_drug_combination",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "BP_uncontrolled",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "spironolactone_intolerance",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          }
+                      ]
+    },
+    {
+        "id":  20,
+        "name":  "Lifestyle in diabetes",
+        "naturalLanguage":  "Which lifestyle measures should a patient with DM get?",
+        "actionType":  "getPrediction",
+        "dpVersion":  "default",
+        "dpsId":  "DP20",
+        "dpsType":  "non-contradictory",
+        "inContention":  null,
+        "query":  "",
+        "policyInCognicaDpCnl":  "IF diabetes_type_1_2 THEN lifestyle_changes\nIF diabetes_type_1_2 THEN energy_intake_reduction\nIF diabetes_type_1_2 AND motivated_to_try_weight_loss AND early_after_dm_diagnosis THEN low_calorie_diet_for_remission",
+        "originalPolicyInCognicaDpCnl":  "IF diabetes_type_1_2 THEN lifestyle_changes\nIF diabetes_type_1_2 THEN energy_intake_reduction\nIF diabetes_type_1_2 AND motivated_to_try_weight_loss AND early_after_dm_diagnosis THEN low_calorie_diet_for_remission",
+        "complementaryOptionsJson":  [
+                                         "lifestyle_changes",
+                                         "energy_intake_reduction",
+                                         "low_calorie_diet_for_remission"
+                                     ],
+        "factsJson":  [
+                          {
+                              "fact":  "diabetes_type_1_2",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "motivated_to_try_weight_loss",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "early_after_dm_diagnosis",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          }
+                      ]
+    },
+    {
+        "id":  21,
+        "name":  "HbA1c target",
+        "naturalLanguage":  "Which HbA1c target applies?",
+        "actionType":  "getPrediction",
+        "dpVersion":  "default",
+        "dpsId":  "DP21",
+        "dpsType":  "contradictory",
+        "inContention":  null,
+        "query":  "",
+        "policyInCognicaDpCnl":  "IF adult AND diabetes_type_1_2 THEN HbA1c_target_standard\nIF diabetes_type_1_2 AND long_duration_dm THEN HbA1c_target_relaxed\nIF diabetes_type_1_2 AND older_adult THEN HbA1c_target_relaxed\nIF diabetes_type_1_2 AND adult AND frailty THEN HbA1c_target_relaxed\nIF type_2_dm AND early_after_dm_diagnosis AND NOT frailty AND NOT established_ascvd THEN HbA1c_target_strict",
+        "originalPolicyInCognicaDpCnl":  "IF adult AND diabetes_type_1_2 THEN HbA1c_target_standard\nIF diabetes_type_1_2 AND long_duration_dm THEN HbA1c_target_relaxed\nIF diabetes_type_1_2 AND older_adult THEN HbA1c_target_relaxed\nIF diabetes_type_1_2 AND adult AND frailty THEN HbA1c_target_relaxed\nIF type_2_dm AND early_after_dm_diagnosis AND NOT frailty AND NOT established_ascvd THEN HbA1c_target_strict",
+        "complementaryOptionsJson":  [
+                                         "HbA1c_target_standard",
+                                         "HbA1c_target_relaxed",
+                                         "HbA1c_target_strict"
+                                     ],
+        "factsJson":  [
+                          {
+                              "fact":  "adult",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "diabetes_type_1_2",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "long_duration_dm",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "older_adult",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "frailty",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "type_2_dm",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "early_after_dm_diagnosis",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "established_ascvd",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          }
+                      ]
+    },
+    {
+        "id":  22,
+        "name":  "Glucose-lowering and cardiorenal drugs in DM",
+        "naturalLanguage":  "Which glucose-lowering or cardiorenal drugs should be used in DM?",
+        "actionType":  "getPrediction",
+        "dpVersion":  "default",
+        "dpsId":  "DP22",
+        "dpsType":  "non-contradictory",
+        "inContention":  null,
+        "query":  "",
+        "policyInCognicaDpCnl":  "IF type_2_dm AND NOT established_ascvd AND NOT ckd_renal_disease AND NOT heart_failure_hfref THEN metformin\nIF type_2_dm AND established_ascvd AND NOT metformin_contraindicated THEN metformin\nIF type_2_dm AND established_ascvd THEN GLP1RA\nIF type_2_dm AND established_ascvd THEN SGLT2_inhibitor\nIF type_2_dm AND TOD_present THEN MAYBE SGLT2_inhibitor\nIF type_2_dm AND TOD_present THEN MAYBE GLP1RA\nIF type_2_dm AND ckd_renal_disease THEN SGLT2_inhibitor\nIF type_2_dm AND heart_failure_hfref THEN SGLT2_inhibitor\nIF type_2_dm AND NOT established_ascvd AND NOT heart_failure_hfref AND NOT ckd_renal_disease THEN SGLT2_inhibitor\nIF type_2_dm AND NOT established_ascvd AND NOT heart_failure_hfref AND NOT ckd_renal_disease THEN GLP1RA",
+        "originalPolicyInCognicaDpCnl":  "IF type_2_dm AND NOT established_ascvd AND NOT ckd_renal_disease AND NOT heart_failure_hfref THEN metformin\nIF type_2_dm AND established_ascvd AND NOT metformin_contraindicated THEN metformin\nIF type_2_dm AND established_ascvd THEN GLP1RA\nIF type_2_dm AND established_ascvd THEN SGLT2_inhibitor\nIF type_2_dm AND TOD_present THEN MAYBE SGLT2_inhibitor\nIF type_2_dm AND TOD_present THEN MAYBE GLP1RA\nIF type_2_dm AND ckd_renal_disease THEN SGLT2_inhibitor\nIF type_2_dm AND heart_failure_hfref THEN SGLT2_inhibitor\nIF type_2_dm AND NOT established_ascvd AND NOT heart_failure_hfref AND NOT ckd_renal_disease THEN SGLT2_inhibitor\nIF type_2_dm AND NOT established_ascvd AND NOT heart_failure_hfref AND NOT ckd_renal_disease THEN GLP1RA",
+        "complementaryOptionsJson":  [
+                                         "metformin",
+                                         "SGLT2_inhibitor",
+                                         "GLP1RA"
+                                     ],
+        "factsJson":  [
+                          {
+                              "fact":  "type_2_dm",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "established_ascvd",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "ckd_renal_disease",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "heart_failure_hfref",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "metformin_contraindicated",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "TOD_present",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          }
+                      ]
+    },
+    {
+        "id":  23,
+        "name":  "Antithrombotic therapy",
+        "naturalLanguage":  "Which antithrombotic preventive therapy should be used?",
+        "actionType":  "getPrediction",
+        "dpVersion":  "default",
+        "dpsId":  "DP23",
+        "dpsType":  "non-contradictory",
+        "inContention":  [
+                             [
+                                 "aspirin",
+                                 "clopidogrel"
+                             ]
+                         ],
+        "query":  "",
+        "policyInCognicaDpCnl":  "IF established_ascvd AND NOT aspirin_intolerance THEN aspirin\nIF established_ascvd AND aspirin_intolerance THEN clopidogrel\nIF established_ascvd THEN MAYBE clopidogrel\nIF receiving_antiplatelet_therapy AND high_bleeding_risk THEN proton_pump_inhibitor\nIF diabetes_type_1_2 AND NOT established_ascvd AND high_risk AND NOT aspirin_contraindicated THEN MAYBE aspirin\nIF diabetes_type_1_2 AND NOT established_ascvd AND very_high_risk AND NOT aspirin_contraindicated THEN MAYBE aspirin\nIF low_to_moderate_risk THEN NOT aspirin\nIF low_to_moderate_risk THEN NOT clopidogrel",
+        "originalPolicyInCognicaDpCnl":  "IF established_ascvd AND NOT aspirin_intolerance THEN aspirin\nIF established_ascvd AND aspirin_intolerance THEN clopidogrel\nIF established_ascvd THEN MAYBE clopidogrel\nIF receiving_antiplatelet_therapy AND high_bleeding_risk THEN proton_pump_inhibitor\nIF diabetes_type_1_2 AND NOT established_ascvd AND high_risk AND NOT aspirin_contraindicated THEN MAYBE aspirin\nIF diabetes_type_1_2 AND NOT established_ascvd AND very_high_risk AND NOT aspirin_contraindicated THEN MAYBE aspirin\nIF low_to_moderate_risk THEN NOT aspirin\nIF low_to_moderate_risk THEN NOT clopidogrel",
+        "complementaryOptionsJson":  [
+                                         "aspirin",
+                                         "clopidogrel",
+                                         "proton_pump_inhibitor"
+                                     ],
+        "factsJson":  [
+                          {
+                              "fact":  "established_ascvd",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "aspirin_intolerance",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "receiving_antiplatelet_therapy",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "high_bleeding_risk",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "diabetes_type_1_2",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "high_risk",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-2"
+                          },
+                          {
+                              "fact":  "very_high_risk",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-2"
+                          },
+                          {
+                              "fact":  "aspirin_contraindicated",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "low_to_moderate_risk",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-2"
+                          }
+                      ]
+    },
+    {
+        "id":  24,
+        "name":  "Cardiac rehabilitation",
+        "naturalLanguage":  "Which cardiac rehabilitation format should the patient be referred to?",
+        "actionType":  "getPrediction",
+        "dpVersion":  "default",
+        "dpsId":  "DP24",
+        "dpsType":  "non-contradictory",
+        "inContention":  null,
+        "query":  "",
+        "policyInCognicaDpCnl":  "IF post_ascvd_event THEN EBCR_and_prevention_programme\nIF post_revascularization THEN EBCR_and_prevention_programme\nIF heart_failure_hfref THEN EBCR_and_prevention_programme\nIF post_ascvd_event THEN MAYBE home_based_CR_telehealth_mHealth\nIF post_revascularization THEN MAYBE home_based_CR_telehealth_mHealth\nIF heart_failure_hfref THEN MAYBE home_based_CR_telehealth_mHealth",
+        "originalPolicyInCognicaDpCnl":  "IF post_ascvd_event THEN EBCR_and_prevention_programme\nIF post_revascularization THEN EBCR_and_prevention_programme\nIF heart_failure_hfref THEN EBCR_and_prevention_programme\nIF post_ascvd_event THEN MAYBE home_based_CR_telehealth_mHealth\nIF post_revascularization THEN MAYBE home_based_CR_telehealth_mHealth\nIF heart_failure_hfref THEN MAYBE home_based_CR_telehealth_mHealth",
+        "complementaryOptionsJson":  [
+                                         "EBCR_and_prevention_programme",
+                                         "home_based_CR_telehealth_mHealth"
+                                     ],
+        "factsJson":  [
+                          {
+                              "fact":  "post_ascvd_event",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "post_revascularization",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "heart_failure_hfref",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          }
+                      ]
+    },
+    {
+        "id":  25,
+        "name":  "Prevention in coronary artery disease",
+        "naturalLanguage":  "Which preventive drugs should a patient with CAD get?",
+        "actionType":  "getPrediction",
+        "dpVersion":  "default",
+        "dpsId":  "DP25",
+        "dpsType":  "non-contradictory",
+        "inContention":  null,
+        "query":  "",
+        "policyInCognicaDpCnl":  "IF previous_mi THEN aspirin\nIF post_revascularization THEN aspirin\nIF NOT previous_mi AND NOT post_revascularization AND cad_on_imaging THEN MAYBE aspirin\nIF acs AND NOT high_bleeding_risk AND NOT dapt_contraindicated THEN DAPT_12_months_ACS\nIF ccs AND coronary_stenting AND NOT life_threatening_bleeding_risk_or_occurrence THEN DAPT_6_months_post_stent_CCS\nIF coronary_artery_disease AND high_ischaemic_risk AND NOT high_bleeding_risk THEN long_term_second_antithrombotic\nIF coronary_artery_disease AND moderate_ischaemic_risk AND NOT high_bleeding_risk THEN MAYBE long_term_second_antithrombotic\nIF coronary_artery_disease AND heart_failure_hfref THEN ACE_inhibitor_or_ARB\nIF coronary_artery_disease AND grade_1_hypertension THEN ACE_inhibitor_or_ARB\nIF coronary_artery_disease AND grade_2_hypertension THEN ACE_inhibitor_or_ARB\nIF coronary_artery_disease AND grade_3_hypertension THEN ACE_inhibitor_or_ARB\nIF coronary_artery_disease AND diabetes_type_1_2 THEN ACE_inhibitor_or_ARB\nIF coronary_artery_disease AND lv_dysfunction THEN beta_blocker\nIF coronary_artery_disease AND heart_failure_hfref THEN beta_blocker",
+        "originalPolicyInCognicaDpCnl":  "IF previous_mi THEN aspirin\nIF post_revascularization THEN aspirin\nIF NOT previous_mi AND NOT post_revascularization AND cad_on_imaging THEN MAYBE aspirin\nIF acs AND NOT high_bleeding_risk AND NOT dapt_contraindicated THEN DAPT_12_months_ACS\nIF ccs AND coronary_stenting AND NOT life_threatening_bleeding_risk_or_occurrence THEN DAPT_6_months_post_stent_CCS\nIF coronary_artery_disease AND high_ischaemic_risk AND NOT high_bleeding_risk THEN long_term_second_antithrombotic\nIF coronary_artery_disease AND moderate_ischaemic_risk AND NOT high_bleeding_risk THEN MAYBE long_term_second_antithrombotic\nIF coronary_artery_disease AND heart_failure_hfref THEN ACE_inhibitor_or_ARB\nIF coronary_artery_disease AND grade_1_hypertension THEN ACE_inhibitor_or_ARB\nIF coronary_artery_disease AND grade_2_hypertension THEN ACE_inhibitor_or_ARB\nIF coronary_artery_disease AND grade_3_hypertension THEN ACE_inhibitor_or_ARB\nIF coronary_artery_disease AND diabetes_type_1_2 THEN ACE_inhibitor_or_ARB\nIF coronary_artery_disease AND lv_dysfunction THEN beta_blocker\nIF coronary_artery_disease AND heart_failure_hfref THEN beta_blocker",
+        "complementaryOptionsJson":  [
+                                         "aspirin",
+                                         "DAPT_12_months_ACS",
+                                         "DAPT_6_months_post_stent_CCS",
+                                         "long_term_second_antithrombotic",
+                                         "ACE_inhibitor_or_ARB",
+                                         "beta_blocker"
+                                     ],
+        "factsJson":  [
+                          {
+                              "fact":  "previous_mi",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "post_revascularization",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "cad_on_imaging",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "acs",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "high_bleeding_risk",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "dapt_contraindicated",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "ccs",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "coronary_stenting",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "life_threatening_bleeding_risk_or_occurrence",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "coronary_artery_disease",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "high_ischaemic_risk",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "moderate_ischaemic_risk",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "heart_failure_hfref",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "grade_1_hypertension",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-16"
+                          },
+                          {
+                              "fact":  "grade_2_hypertension",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-16"
+                          },
+                          {
+                              "fact":  "grade_3_hypertension",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-16"
+                          },
+                          {
+                              "fact":  "diabetes_type_1_2",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "lv_dysfunction",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          }
+                      ]
+    },
+    {
+        "id":  26,
+        "name":  "Management of symptomatic HFrEF",
+        "naturalLanguage":  "Which interventions should a patient with symptomatic HFrEF get?",
+        "actionType":  "getPrediction",
+        "dpVersion":  "default",
+        "dpsId":  "DP26",
+        "dpsType":  "non-contradictory",
+        "inContention":  [
+                             [
+                                 "ACE_inhibitor",
+                                 "sacubitril_valsartan",
+                                 "ARB"
+                             ]
+                         ],
+        "query":  "",
+        "policyInCognicaDpCnl":  "IF heart_failure_hfref THEN EBCR_and_prevention_programme\nIF hfref AND symptomatic_hf AND clinically_stable THEN EBCR_and_prevention_programme\nIF heart_failure_hfref THEN screen_and_treat_comorbidities\nIF hfref AND symptomatic_hf AND NOT ace_inhibitor_intolerance THEN ACE_inhibitor\nIF hfref AND on_ace_inhibitor AND NOT arni_intolerance THEN sacubitril_valsartan\nIF hfref AND symptomatic_hf AND ace_inhibitor_intolerance AND NOT ras_inhibitor_intolerant_or_contraindicated THEN ARB\nIF hfref AND symptomatic_hf AND arni_intolerance AND NOT ras_inhibitor_intolerant_or_contraindicated THEN ARB\nIF hfref AND symptomatic_hf AND clinically_stable AND NOT beta_blocker_intolerant_or_contraindicated THEN beta_blocker\nIF hfref AND on_ace_inhibitor_or_arni AND on_beta_blocker THEN MRA\nIF hfref THEN dapagliflozin_or_empagliflozin\nIF hfref AND symptomatic_hf AND hf_worsening AND on_ace_inhibitor_or_arni AND on_beta_blocker AND on_mra THEN MAYBE vericiguat\nIF symptomatic_hf AND lvef_35_or_less AND sinus_rhythm AND resting_hr_70_or_more AND on_beta_blocker AND on_ace_inhibitor_or_arni AND on_mra THEN ivabradine\nIF symptomatic_hf AND lvef_35_or_less AND sinus_rhythm AND resting_hr_70_or_more AND beta_blocker_intolerant_or_contraindicated THEN ivabradine\nIF self_identified_black AND lvef_35_or_less AND nyha_class_3_to_4 AND on_ace_inhibitor_or_arni AND on_beta_blocker AND on_mra THEN hydralazine_isosorbide_dinitrate\nIF self_identified_black AND lvef_below_45 AND dilated_lv AND nyha_class_3_to_4 AND on_ace_inhibitor_or_arni AND on_beta_blocker AND on_mra THEN hydralazine_isosorbide_dinitrate\nIF hfref AND symptomatic_hf AND ras_inhibitor_intolerant_or_contraindicated THEN MAYBE hydralazine_isosorbide_dinitrate\nIF hfref AND symptomatic_hf AND sinus_rhythm AND on_ace_inhibitor_or_arni AND on_beta_blocker AND on_mra THEN MAYBE digoxin\nIF hfref AND congestion_signs_or_symptoms THEN diuretic",
+        "originalPolicyInCognicaDpCnl":  "IF heart_failure_hfref THEN EBCR_and_prevention_programme\nIF hfref AND symptomatic_hf AND clinically_stable THEN EBCR_and_prevention_programme\nIF heart_failure_hfref THEN screen_and_treat_comorbidities\nIF hfref AND symptomatic_hf AND NOT ace_inhibitor_intolerance THEN ACE_inhibitor\nIF hfref AND on_ace_inhibitor AND NOT arni_intolerance THEN sacubitril_valsartan\nIF hfref AND symptomatic_hf AND ace_inhibitor_intolerance AND NOT ras_inhibitor_intolerant_or_contraindicated THEN ARB\nIF hfref AND symptomatic_hf AND arni_intolerance AND NOT ras_inhibitor_intolerant_or_contraindicated THEN ARB\nIF hfref AND symptomatic_hf AND clinically_stable AND NOT beta_blocker_intolerant_or_contraindicated THEN beta_blocker\nIF hfref AND on_ace_inhibitor_or_arni AND on_beta_blocker THEN MRA\nIF hfref THEN dapagliflozin_or_empagliflozin\nIF hfref AND symptomatic_hf AND hf_worsening AND on_ace_inhibitor_or_arni AND on_beta_blocker AND on_mra THEN MAYBE vericiguat\nIF symptomatic_hf AND lvef_35_or_less AND sinus_rhythm AND resting_hr_70_or_more AND on_beta_blocker AND on_ace_inhibitor_or_arni AND on_mra THEN ivabradine\nIF symptomatic_hf AND lvef_35_or_less AND sinus_rhythm AND resting_hr_70_or_more AND beta_blocker_intolerant_or_contraindicated THEN ivabradine\nIF self_identified_black AND lvef_35_or_less AND nyha_class_3_to_4 AND on_ace_inhibitor_or_arni AND on_beta_blocker AND on_mra THEN hydralazine_isosorbide_dinitrate\nIF self_identified_black AND lvef_below_45 AND dilated_lv AND nyha_class_3_to_4 AND on_ace_inhibitor_or_arni AND on_beta_blocker AND on_mra THEN hydralazine_isosorbide_dinitrate\nIF hfref AND symptomatic_hf AND ras_inhibitor_intolerant_or_contraindicated THEN MAYBE hydralazine_isosorbide_dinitrate\nIF hfref AND symptomatic_hf AND sinus_rhythm AND on_ace_inhibitor_or_arni AND on_beta_blocker AND on_mra THEN MAYBE digoxin\nIF hfref AND congestion_signs_or_symptoms THEN diuretic",
+        "complementaryOptionsJson":  [
+                                         "EBCR_and_prevention_programme",
+                                         "screen_and_treat_comorbidities",
+                                         "ACE_inhibitor",
+                                         "sacubitril_valsartan",
+                                         "ARB",
+                                         "beta_blocker",
+                                         "MRA",
+                                         "dapagliflozin_or_empagliflozin",
+                                         "vericiguat",
+                                         "diuretic",
+                                         "ivabradine",
+                                         "hydralazine_isosorbide_dinitrate",
+                                         "digoxin"
+                                     ],
+        "factsJson":  [
+                          {
+                              "fact":  "heart_failure_hfref",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "hfref",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "symptomatic_hf",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "clinically_stable",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "on_ace_inhibitor",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "ace_inhibitor_intolerance",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "arni_intolerance",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "on_ace_inhibitor_or_arni",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "on_beta_blocker",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "on_mra",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "beta_blocker_intolerant_or_contraindicated",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "hf_worsening",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "lvef_35_or_less",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "lvef_below_45",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "dilated_lv",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "sinus_rhythm",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "resting_hr_70_or_more",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "self_identified_black",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "nyha_class_3_to_4",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "ras_inhibitor_intolerant_or_contraindicated",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "congestion_signs_or_symptoms",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          }
+                      ]
+    },
+    {
+        "id":  27,
+        "name":  "Secondary prevention in cerebrovascular disease",
+        "naturalLanguage":  "Which secondary prevention should a patient with cerebrovascular disease get?",
+        "actionType":  "getPrediction",
+        "dpVersion":  "default",
+        "dpsId":  "DP27",
+        "dpsType":  "non-contradictory",
+        "inContention":  [
+                             [
+                                 "anticoagulant",
+                                 "aspirin",
+                                 "dipyridamole_plus_aspirin",
+                                 "clopidogrel"
+                             ]
+                         ],
+        "query":  "",
+        "policyInCognicaDpCnl":  "IF cerebrovascular_event THEN improve_lifestyle_factors\nIF ischaemic_stroke_or_tia AND cardioembolic_mechanism THEN anticoagulant\nIF ischaemic_stroke_or_tia AND NOT cardioembolic_mechanism THEN aspirin\nIF ischaemic_stroke_or_tia AND NOT cardioembolic_mechanism THEN dipyridamole_plus_aspirin\nIF ischaemic_stroke_or_tia AND NOT cardioembolic_mechanism THEN clopidogrel\nIF minor_ischaemic_stroke_or_tia AND early_after_acute_event THEN DAPT_3_weeks_minor_stroke_or_TIA\nIF stroke_or_tia AND bp_140_90_or_higher THEN BP_lowering",
+        "originalPolicyInCognicaDpCnl":  "IF cerebrovascular_event THEN improve_lifestyle_factors\nIF ischaemic_stroke_or_tia AND cardioembolic_mechanism THEN anticoagulant\nIF ischaemic_stroke_or_tia AND NOT cardioembolic_mechanism THEN aspirin\nIF ischaemic_stroke_or_tia AND NOT cardioembolic_mechanism THEN dipyridamole_plus_aspirin\nIF ischaemic_stroke_or_tia AND NOT cardioembolic_mechanism THEN clopidogrel\nIF minor_ischaemic_stroke_or_tia AND early_after_acute_event THEN DAPT_3_weeks_minor_stroke_or_TIA\nIF stroke_or_tia AND bp_140_90_or_higher THEN BP_lowering",
+        "complementaryOptionsJson":  [
+                                         "improve_lifestyle_factors",
+                                         "aspirin",
+                                         "dipyridamole_plus_aspirin",
+                                         "clopidogrel",
+                                         "DAPT_3_weeks_minor_stroke_or_TIA",
+                                         "anticoagulant",
+                                         "BP_lowering"
+                                     ],
+        "factsJson":  [
+                          {
+                              "fact":  "cerebrovascular_event",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "ischaemic_stroke_or_tia",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "cardioembolic_mechanism",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "minor_ischaemic_stroke_or_tia",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "early_after_acute_event",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "stroke_or_tia",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "bp_140_90_or_higher",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          }
+                      ]
+    },
+    {
+        "id":  28,
+        "name":  "Best medical therapy in LEAD",
+        "naturalLanguage":  "Which therapy should a patient with LEAD get?",
+        "actionType":  "getPrediction",
+        "dpVersion":  "default",
+        "dpsId":  "DP28",
+        "dpsType":  "non-contradictory",
+        "inContention":  [
+                             [
+                                 "supervised_exercise_training",
+                                 "non_supervised_exercise_training"
+                             ]
+                         ],
+        "query":  "",
+        "policyInCognicaDpCnl":  "IF lead AND current_tobacco_smoker THEN smoking_cessation\nIF lead THEN healthy_diet_and_PA\nIF lead AND intermittent_claudication AND NOT supervised_exercise_unavailable THEN supervised_exercise_training\nIF lead AND intermittent_claudication AND supervised_exercise_unavailable THEN non_supervised_exercise_training\nIF symptomatic_lead THEN antiplatelet_therapy\nIF diabetes_type_1_2 AND chronic_symptomatic_lead AND NOT high_bleeding_risk THEN MAYBE rivaroxaban_plus_aspirin\nIF lead AND grade_1_hypertension THEN BP_control\nIF lead AND grade_2_hypertension THEN BP_control\nIF lead AND grade_3_hypertension THEN BP_control\nIF lead AND diabetes_type_1_2 THEN strict_glycaemic_control\nIF lead AND grade_1_hypertension THEN ACE_inhibitor_or_ARB\nIF lead AND grade_2_hypertension THEN ACE_inhibitor_or_ARB\nIF lead AND grade_3_hypertension THEN ACE_inhibitor_or_ARB",
+        "originalPolicyInCognicaDpCnl":  "IF lead AND current_tobacco_smoker THEN smoking_cessation\nIF lead THEN healthy_diet_and_PA\nIF lead AND intermittent_claudication AND NOT supervised_exercise_unavailable THEN supervised_exercise_training\nIF lead AND intermittent_claudication AND supervised_exercise_unavailable THEN non_supervised_exercise_training\nIF symptomatic_lead THEN antiplatelet_therapy\nIF diabetes_type_1_2 AND chronic_symptomatic_lead AND NOT high_bleeding_risk THEN MAYBE rivaroxaban_plus_aspirin\nIF lead AND grade_1_hypertension THEN BP_control\nIF lead AND grade_2_hypertension THEN BP_control\nIF lead AND grade_3_hypertension THEN BP_control\nIF lead AND diabetes_type_1_2 THEN strict_glycaemic_control\nIF lead AND grade_1_hypertension THEN ACE_inhibitor_or_ARB\nIF lead AND grade_2_hypertension THEN ACE_inhibitor_or_ARB\nIF lead AND grade_3_hypertension THEN ACE_inhibitor_or_ARB",
+        "complementaryOptionsJson":  [
+                                         "smoking_cessation",
+                                         "healthy_diet_and_PA",
+                                         "supervised_exercise_training",
+                                         "non_supervised_exercise_training",
+                                         "antiplatelet_therapy",
+                                         "rivaroxaban_plus_aspirin",
+                                         "BP_control",
+                                         "strict_glycaemic_control",
+                                         "ACE_inhibitor_or_ARB"
+                                     ],
+        "factsJson":  [
+                          {
+                              "fact":  "lead",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "current_tobacco_smoker",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "intermittent_claudication",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "supervised_exercise_unavailable",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "symptomatic_lead",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "chronic_symptomatic_lead",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "diabetes_type_1_2",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "high_bleeding_risk",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "grade_1_hypertension",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-16"
+                          },
+                          {
+                              "fact":  "grade_2_hypertension",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-16"
+                          },
+                          {
+                              "fact":  "grade_3_hypertension",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-16"
+                          }
+                      ]
+    },
+    {
+        "id":  29,
+        "name":  "Best medical therapy in CKD",
+        "naturalLanguage":  "Which renoprotective therapy should a patient with CKD get?",
+        "actionType":  "getPrediction",
+        "dpVersion":  "default",
+        "dpsId":  "DP29",
+        "dpsType":  "non-contradictory",
+        "inContention":  [
+                             [
+                                 "ACE_inhibitor_or_ARB",
+                                 "ACE_inhibitor_plus_ARB"
+                             ]
+                         ],
+        "query":  "",
+        "policyInCognicaDpCnl":  "IF diabetes_type_1_2 AND grade_1_hypertension AND albuminuria THEN ACE_inhibitor_or_ARB\nIF diabetes_type_1_2 AND grade_2_hypertension AND albuminuria THEN ACE_inhibitor_or_ARB\nIF diabetes_type_1_2 AND grade_3_hypertension AND albuminuria THEN ACE_inhibitor_or_ARB\nIF ckd_renal_disease THEN SGLT2_inhibitor",
+        "originalPolicyInCognicaDpCnl":  "IF diabetes_type_1_2 AND grade_1_hypertension AND albuminuria THEN ACE_inhibitor_or_ARB\nIF diabetes_type_1_2 AND grade_2_hypertension AND albuminuria THEN ACE_inhibitor_or_ARB\nIF diabetes_type_1_2 AND grade_3_hypertension AND albuminuria THEN ACE_inhibitor_or_ARB\nIF ckd_renal_disease THEN SGLT2_inhibitor",
+        "complementaryOptionsJson":  [
+                                         "ACE_inhibitor_or_ARB",
+                                         "SGLT2_inhibitor"
+                                     ],
+        "factsJson":  [
+                          {
+                              "fact":  "diabetes_type_1_2",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "grade_1_hypertension",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-16"
+                          },
+                          {
+                              "fact":  "grade_2_hypertension",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-16"
+                          },
+                          {
+                              "fact":  "grade_3_hypertension",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-16"
+                          },
+                          {
+                              "fact":  "albuminuria",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "ckd_renal_disease",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          }
+                      ]
+    },
+    {
+        "id":  30,
+        "name":  "Risk factor management in atrial fibrillation",
+        "naturalLanguage":  "Which risk-factor and comorbidity management should a patient with AF get?",
+        "actionType":  "getPrediction",
+        "dpVersion":  "default",
+        "dpsId":  "DP30",
+        "dpsType":  "non-contradictory",
+        "inContention":  null,
+        "query":  "",
+        "policyInCognicaDpCnl":  "IF atrial_fibrillation THEN targeted_therapy_of_intercurrent_conditions_and_lifestyle\nIF atrial_fibrillation AND grade_1_hypertension THEN BP_control\nIF atrial_fibrillation AND grade_2_hypertension THEN BP_control\nIF atrial_fibrillation AND grade_3_hypertension THEN BP_control\nIF atrial_fibrillation AND obesity THEN weight_loss\nIF NOT atrial_fibrillation THEN avoid_alcohol_excess\nIF atrial_fibrillation AND considered_for_oral_anticoagulation THEN avoid_alcohol_excess\nIF osa THEN MAYBE OSA_management",
+        "originalPolicyInCognicaDpCnl":  "IF atrial_fibrillation THEN targeted_therapy_of_intercurrent_conditions_and_lifestyle\nIF atrial_fibrillation AND grade_1_hypertension THEN BP_control\nIF atrial_fibrillation AND grade_2_hypertension THEN BP_control\nIF atrial_fibrillation AND grade_3_hypertension THEN BP_control\nIF atrial_fibrillation AND obesity THEN weight_loss\nIF NOT atrial_fibrillation THEN avoid_alcohol_excess\nIF atrial_fibrillation AND considered_for_oral_anticoagulation THEN avoid_alcohol_excess\nIF osa THEN MAYBE OSA_management",
+        "complementaryOptionsJson":  [
+                                         "targeted_therapy_of_intercurrent_conditions_and_lifestyle",
+                                         "BP_control",
+                                         "weight_loss",
+                                         "avoid_alcohol_excess",
+                                         "OSA_management"
+                                     ],
+        "factsJson":  [
+                          {
+                              "fact":  "atrial_fibrillation",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "grade_1_hypertension",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-16"
+                          },
+                          {
+                              "fact":  "grade_2_hypertension",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-16"
+                          },
+                          {
+                              "fact":  "grade_3_hypertension",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-16"
+                          },
+                          {
+                              "fact":  "obesity",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "considered_for_oral_anticoagulation",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "osa",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          }
+                      ]
+    },
+    {
+        "id":  31,
+        "name":  "BP target",
+        "naturalLanguage":  "Which office BP target applies to this treated patient?",
+        "actionType":  "getPrediction",
+        "dpVersion":  "default",
+        "dpsId":  "DP31",
+        "dpsType":  "non-contradictory",
+        "inContention":  [
+                             [
+                                 "SBP_target_age_18_69",
+                                 "SBP_target_age_70_plus"
+                             ]
+                         ],
+        "query":  "",
+        "policyInCognicaDpCnl":  "IF antihypertensive_drug_treatment THEN initial_BP_target\nIF antihypertensive_drug_treatment AND adult AND age_under_70 THEN SBP_target_age_18_69\nIF antihypertensive_drug_treatment AND NOT age_under_70 THEN SBP_target_age_70_plus\nIF antihypertensive_drug_treatment THEN DBP_target",
+        "originalPolicyInCognicaDpCnl":  "IF antihypertensive_drug_treatment THEN initial_BP_target\nIF antihypertensive_drug_treatment AND adult AND age_under_70 THEN SBP_target_age_18_69\nIF antihypertensive_drug_treatment AND NOT age_under_70 THEN SBP_target_age_70_plus\nIF antihypertensive_drug_treatment THEN DBP_target",
+        "complementaryOptionsJson":  [
+                                         "initial_BP_target",
+                                         "SBP_target_age_18_69",
+                                         "SBP_target_age_70_plus",
+                                         "DBP_target"
+                                     ],
+        "factsJson":  [
+                          {
+                              "fact":  "antihypertensive_drug_treatment",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-18"
+                          },
+                          {
+                              "fact":  "adult",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "age_under_70",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          }
+                      ]
+    },
+    {
+        "id":  32,
+        "name":  "Anti-inflammatory preventive therapy",
+        "naturalLanguage":  "Should low-dose colchicine be used for secondary prevention?",
+        "actionType":  "getPrediction",
+        "dpVersion":  "default",
+        "dpsId":  "DP32",
+        "dpsType":  "non-contradictory",
+        "inContention":  null,
+        "query":  "",
+        "policyInCognicaDpCnl":  "IF established_ascvd THEN MAYBE low_dose_colchicine",
+        "originalPolicyInCognicaDpCnl":  "IF established_ascvd THEN MAYBE low_dose_colchicine",
+        "complementaryOptionsJson":  [
+                                         "low_dose_colchicine"
+                                     ],
+        "factsJson":  [
+                          {
+                              "fact":  "established_ascvd",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          }
+                      ]
+    },
+    {
+        "id":  33,
+        "name":  "LDL-C goal",
+        "naturalLanguage":  "Which LDL-C goal should lipid-lowering treatment target?",
+        "actionType":  "getPrediction",
+        "dpVersion":  "default",
+        "dpsId":  "DP33",
+        "dpsType":  "non-contradictory",
+        "inContention":  [
+                             [
+                                 "LDL_C_goal_very_high_risk",
+                                 "LDL_C_goal_high_risk"
+                             ]
+                         ],
+        "query":  "",
+        "policyInCognicaDpCnl":  "IF apparently_healthy AND age_under_70 AND very_high_risk THEN LDL_C_goal_very_high_risk\nIF apparently_healthy AND age_under_70 AND high_risk THEN LDL_C_goal_high_risk\nIF established_ascvd THEN LDL_C_goal_very_high_risk\nIF type_2_dm AND very_high_risk THEN LDL_C_goal_very_high_risk\nIF type_2_dm AND severe_tod THEN LDL_C_goal_very_high_risk\nIF type_2_dm AND age_over_40 AND high_risk THEN LDL_C_goal_high_risk",
+        "originalPolicyInCognicaDpCnl":  "IF apparently_healthy AND age_under_70 AND very_high_risk THEN LDL_C_goal_very_high_risk\nIF apparently_healthy AND age_under_70 AND high_risk THEN LDL_C_goal_high_risk\nIF established_ascvd THEN LDL_C_goal_very_high_risk\nIF type_2_dm AND very_high_risk THEN LDL_C_goal_very_high_risk\nIF type_2_dm AND severe_tod THEN LDL_C_goal_very_high_risk\nIF type_2_dm AND age_over_40 AND high_risk THEN LDL_C_goal_high_risk",
+        "complementaryOptionsJson":  [
+                                         "LDL_C_goal_very_high_risk",
+                                         "LDL_C_goal_high_risk"
+                                     ],
+        "factsJson":  [
+                          {
+                              "fact":  "apparently_healthy",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "age_under_70",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "very_high_risk",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-2"
+                          },
+                          {
+                              "fact":  "high_risk",
+                              "factHold":  false,
+                              "factType":  "internal",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  "dp-2"
+                          },
+                          {
+                              "fact":  "established_ascvd",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "type_2_dm",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "severe_tod",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "age_over_40",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          }
+                      ]
+    }
+]

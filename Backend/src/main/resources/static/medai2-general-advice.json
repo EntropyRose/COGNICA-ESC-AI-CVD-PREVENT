@@ -1,0 +1,204 @@
+{
+    "guideline":  "2021 ESC Guidelines on cardiovascular disease prevention in clinical practice",
+    "groups":  [
+                   {
+                       "dp":  "DP4",
+                       "name":  "Risk modifiers",
+                       "items":  [
+                                     {
+                                         "argument":  "A1",
+                                         "option":  "assess_psychosocial_stressors",
+                                         "stance":  "for",
+                                         "recs":  [
+                                                      {
+                                                          "id":  "3.3.1",
+                                                          "text":  "Stress symptoms and psychosocial stressors modify CVD risk. Assessment of these stressors should be considered.",
+                                                          "class":  "IIa",
+                                                          "level":  "B"
+                                                      }
+                                                  ]
+                                     },
+                                     {
+                                         "argument":  "A5",
+                                         "option":  "no_routine_other_modifier_testing",
+                                         "stance":  "against",
+                                         "recs":  [
+                                                      {
+                                                          "id":  "3.3.4",
+                                                          "text":  "The routine collection of other potential modifiers, such as genetic risk scores, circulating or urinary biomarkers, or vascular tests or imaging methods (other than CAC scoring or carotid ultrasound for plaque determination), is not recommended.",
+                                                          "class":  "III",
+                                                          "level":  "B"
+                                                      }
+                                                  ]
+                                     }
+                                 ]
+                   },
+                   {
+                       "dp":  "DP7",
+                       "name":  "Nutrition and alcohol",
+                       "items":  [
+                                     {
+                                         "argument":  "A1",
+                                         "option":  "healthy_diet",
+                                         "stance":  "for",
+                                         "recs":  [
+                                                      {
+                                                          "id":  "4.3.2.1",
+                                                          "text":  "A healthy diet is recommended as a cornerstone of CVD prevention in all individuals.",
+                                                          "class":  "I",
+                                                          "level":  "A"
+                                                      }
+                                                  ]
+                                     },
+                                     {
+                                         "argument":  "A2",
+                                         "option":  "Mediterranean_diet",
+                                         "stance":  "for",
+                                         "recs":  [
+                                                      {
+                                                          "id":  "4.3.2.2",
+                                                          "text":  "It is recommended to adopt a Mediterranean or similar diet to lower risk of CVD.",
+                                                          "class":  "I",
+                                                          "level":  "A"
+                                                      }
+                                                  ]
+                                     },
+                                     {
+                                         "argument":  "A3",
+                                         "option":  "plant_based_food_pattern",
+                                         "stance":  "for",
+                                         "recs":  [
+                                                      {
+                                                          "id":  "4.3.2.5",
+                                                          "text":  "It is recommended to choose a more plant-based food pattern, rich in fibre, that includes whole grains, fruits, vegetables, pulses, and nuts.",
+                                                          "class":  "I",
+                                                          "level":  "B"
+                                                      }
+                                                  ]
+                                     },
+                                     {
+                                         "argument":  "A4",
+                                         "option":  "replace_saturated_with_unsaturated_fats",
+                                         "stance":  "for",
+                                         "recs":  [
+                                                      {
+                                                          "id":  "4.3.2.3",
+                                                          "text":  "It is recommended to replace saturated with unsaturated fats to lower the risk of CVD.",
+                                                          "class":  "I",
+                                                          "level":  "A"
+                                                      }
+                                                  ]
+                                     },
+                                     {
+                                         "argument":  "A5",
+                                         "option":  "reduce_salt",
+                                         "stance":  "for",
+                                         "recs":  [
+                                                      {
+                                                          "id":  "4.3.2.4",
+                                                          "text":  "It is recommended to reduce salt intake to lower BP and risk of CVD.",
+                                                          "class":  "I",
+                                                          "level":  "A"
+                                                      }
+                                                  ]
+                                     },
+                                     {
+                                         "argument":  "A6",
+                                         "option":  "restrict_alcohol",
+                                         "stance":  "for",
+                                         "recs":  [
+                                                      {
+                                                          "id":  "4.3.2.6",
+                                                          "text":  "It is recommended to restrict alcohol consumption to a maximum of 100 g per week.",
+                                                          "class":  "I",
+                                                          "level":  "B"
+                                                      }
+                                                  ]
+                                     },
+                                     {
+                                         "argument":  "A7",
+                                         "option":  "eat_fish_restrict_processed_meat",
+                                         "stance":  "for",
+                                         "recs":  [
+                                                      {
+                                                          "id":  "4.3.2.7",
+                                                          "text":  "It is recommended to eat fish, preferably fatty, at least once a week and restrict (processed) meat.",
+                                                          "class":  "I",
+                                                          "level":  "B"
+                                                      }
+                                                  ]
+                                     },
+                                     {
+                                         "argument":  "A8",
+                                         "option":  "restrict_free_sugar",
+                                         "stance":  "for",
+                                         "recs":  [
+                                                      {
+                                                          "id":  "4.3.2.8",
+                                                          "text":  "It is recommended to restrict free sugar consumption, in particular sugar-sweetened beverages, to a maximum of 10% of energy intake.",
+                                                          "class":  "I",
+                                                          "level":  "B"
+                                                      }
+                                                  ]
+                                     }
+                                 ]
+                   },
+                   {
+                       "dp":  "DP19",
+                       "name":  "Antihypertensive drug regimen",
+                       "items":  [
+                                     {
+                                         "argument":  "A6",
+                                         "option":  "dual_RAS_blockade",
+                                         "stance":  "against",
+                                         "recs":  [
+                                                      {
+                                                          "id":  "4.7.16",
+                                                          "text":  "The combination of two RAS blockers is not recommended.",
+                                                          "class":  "III",
+                                                          "level":  "A"
+                                                      }
+                                                  ]
+                                     }
+                                 ]
+                   },
+                   {
+                       "dp":  "DP29",
+                       "name":  "Best medical therapy in CKD",
+                       "items":  [
+                                     {
+                                         "argument":  "A5",
+                                         "option":  "ACE_inhibitor_plus_ARB",
+                                         "stance":  "against",
+                                         "recs":  [
+                                                      {
+                                                          "id":  "6.5.3",
+                                                          "text":  "Combination treatment with ACE inhibitors and ARBs is not recommended.",
+                                                          "class":  "III",
+                                                          "level":  "C"
+                                                      }
+                                                  ]
+                                     }
+                                 ]
+                   },
+                   {
+                       "dp":  "DP30",
+                       "name":  "Risk factor management in atrial fibrillation",
+                       "items":  [
+                                     {
+                                         "argument":  "A8",
+                                         "option":  "physical_activity",
+                                         "stance":  "for",
+                                         "recs":  [
+                                                      {
+                                                          "id":  "6.6.6",
+                                                          "text":  "PA should be considered to help prevent AF incidence or recurrence, with the exception of excessive endurance exercise, which may promote AF.",
+                                                          "class":  "IIa",
+                                                          "level":  "C"
+                                                      }
+                                                  ]
+                                     }
+                                 ]
+                   }
+               ]
+}
