@@ -733,6 +733,19 @@
             margin-bottom: 18px;
         }
 
+        .prescreen-hint {
+            font-size: 0.8rem;
+            color: #777;
+            margin: -8px 0 14px;
+        }
+
+        .prescreen-item-sub {
+            display: block;
+            font-size: 0.75rem;
+            color: #888;
+            margin-top: 1px;
+        }
+
         .prescreen-item {
             display: flex;
             align-items: center;
@@ -1277,7 +1290,7 @@
             risk:      { label: "What's my risk?",                  icon: '❤️' },
             checks:    { label: 'Which tests or checks do I need?', icon: '🩺' },
             treatment: { label: 'What treatment is right for me?',  icon: '💊' },
-            unique:    { label: 'What might make my case unique?',  icon: '🔍' }
+            unique:    { label: 'Additional Recommendations',       icon: '🔍' }
         };
 
         // ── Data loading ─────────────────────────────────────────────────────
@@ -1508,18 +1521,37 @@
                 'risk factor management in atrial fibrillation':   h('atrial_fibrillation'),
             };
 
+            // Each item is phrased as the condition; the guidance it unlocks (the DP name) goes underneath.
+            // Listed in this order; the last one (rehab) is the follow-up to several of the others.
+            const CONDITION_LABELS = {
+                'prevention in coronary artery disease':           'Coronary artery disease (angina, heart attack, stent or bypass)',
+                'management of symptomatic hfref':                 'Heart failure with reduced ejection fraction (HFrEF)',
+                'secondary prevention in cerebrovascular disease': 'A previous stroke or TIA (mini-stroke)',
+                'best medical therapy in lead':                    'Peripheral artery disease (e.g. leg pain when walking)',
+                'best medical therapy in ckd':                     'Chronic kidney disease',
+                'risk factor management in atrial fibrillation':   'Atrial fibrillation',
+                'cardiac rehabilitation':                          'A recent heart attack, stroke, stent / bypass, or heart failure',
+            };
+            const ORDER = Object.keys(CONDITION_LABELS);
+            const rank = dp => { const i = ORDER.indexOf(dp.name.toLowerCase().trim()); return i < 0 ? ORDER.length : i; };
+            dps = [...dps].sort((a, b) => rank(a) - rank(b));
+
             const items = dps.map(dp => {
-                const checked = PRESELECT[dp.name.toLowerCase().trim()] ? 'checked' : '';
+                const key = dp.name.toLowerCase().trim();
+                const checked = PRESELECT[key] ? 'checked' : '';
+                const condition = CONDITION_LABELS[key];
                 return `
                 <label class="prescreen-item">
                     <input type="checkbox" class="prescreen-cb" value="${dp.id}" ${checked}>
-                    <span>${escapeHtml(dp.name)}</span>
+                    <span>${escapeHtml(condition || dp.name)}${condition
+                        ? `<span class="prescreen-item-sub">Guidance: ${escapeHtml(dp.name)}</span>` : ''}</span>
                 </label>`;
             }).join('');
 
             resultsContainerEl.innerHTML = `
                 <div class="prescreen-panel">
-                    <div class="prescreen-title">Do you have any of the following?</div>
+                    <div class="prescreen-title">Which of these apply to you?</div>
+                    <div class="prescreen-hint">Ticked from the patient form where we could tell. Tick any others that apply.</div>
                     <div class="prescreen-items">${items}</div>
                     <button class="btn-primary prescreen-run-btn">Show assessments</button>
                 </div>`;
@@ -3560,6 +3592,71 @@
         // Notes box: live "Recognised" chips + reference list
         clinicalNotesEl.addEventListener('input', renderNotesRecognised);
         renderNotesReference();
+
+        // ── Test patients: Ctrl+Shift+1..4 loads one, Ctrl+Shift+0 clears ────
+        // Matched on e.code (physical key) so it works on any keyboard layout.
+        const TEST_PATIENTS = {
+            Digit1: { label: 'Mrs D: 71F, previous stroke, CKD, T2DM, on BP meds (demo)',
+                age: 71, sex: 'female', sys: 152, dia: 88, bmi: 28, ldl: 2.4, tg: 1.9,
+                ticks: ['cond-diabetes-t2', 'cond-hypertension', 'risk-ckd', 'x-postmenopausal', 'hist-stroke', 'x-med-bp'],
+                notes: 'non-cardioembolic ischaemic stroke, albuminuria, moderate CKD' },
+            Digit2: { label: 'Mr A: 62M, T2DM, hypertension, smoker, obese',
+                age: 62, sex: 'male', sys: 165, dia: 95, bmi: 31.5, ldl: 3.2, tg: 2.6,
+                ticks: ['cond-diabetes-t2', 'cond-hypertension', 'cond-smoking', 'cond-obesity', 'x-dm-recent'], notes: '' },
+            Digit3: { label: 'Mrs B: 58F, previous MI + stent, HFrEF, AF',
+                age: 58, sex: 'female', sys: 134, dia: 84, bmi: 27, ldl: 2.1, tg: 1.4,
+                ticks: ['hist-mi', 'hist-revasc', 'hist-hf', 'hist-af', 'x-postmenopausal', 'x-med-statin', 'x-med-antiplatelet'],
+                notes: 'symptomatic HFrEF, stable, sinus rhythm' },
+            Digit4: { label: 'Mr C: 45M, healthy',
+                age: 45, sex: 'male', sys: 128, dia: 82, bmi: 24, ldl: 2.8, tg: 1.2, ticks: [], notes: '' },
+        };
+
+        function showToast(text) {
+            let t = document.getElementById('medai2Toast');
+            if (!t) {
+                t = document.createElement('div');
+                t.id = 'medai2Toast';
+                t.style.cssText = 'position:fixed;right:20px;bottom:20px;z-index:9999;background:#1f2937;color:#fff;' +
+                    'padding:10px 16px;border-radius:8px;font-size:0.85rem;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:opacity .3s';
+                document.body.appendChild(t);
+            }
+            t.textContent = text;
+            t.style.opacity = '1';
+            clearTimeout(showToast._timer);
+            showToast._timer = setTimeout(() => { t.style.opacity = '0'; }, 2500);
+        }
+
+        function loadTestPatient(p) {
+            clearPatientBtnEl.click();
+            patientAgeEl.value = p.age;
+            patientSexEl.value = p.sex;
+            document.getElementById('bp-systolic').value  = p.sys;
+            document.getElementById('bp-diastolic').value = p.dia;
+            document.getElementById('bmi').value = p.bmi;
+            document.getElementById('ldl').value = p.ldl;
+            document.getElementById('tg').value  = p.tg;
+            syncConditionalGroups();   // show women-only / diabetes rows before ticking them
+            p.ticks.forEach(id => { document.getElementById(id).checked = true; });
+            syncConditionalGroups();
+            clinicalNotesEl.value = p.notes;
+            renderNotesRecognised();
+            syncBmiRow();
+            syncBpLabel();
+            savePatientToStorage();
+            showToast('Loaded ' + p.label);
+        }
+
+        document.addEventListener('keydown', e => {
+            if (!e.ctrlKey || !e.shiftKey || e.altKey) return;
+            if (e.code === 'Digit0') {
+                e.preventDefault();
+                clearPatientBtnEl.click();
+                showToast('Form cleared');
+            } else if (TEST_PATIENTS[e.code]) {
+                e.preventDefault();
+                loadTestPatient(TEST_PATIENTS[e.code]);
+            }
+        });
 
         // Set initial state
         syncConditionalGroups();
