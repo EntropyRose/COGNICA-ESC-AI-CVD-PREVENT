@@ -323,6 +323,13 @@
         }
         .cat-unique:hover { border-color: #16a34a; }
 
+        .cat-checks {
+            background: linear-gradient(135deg, #faf5ff 0%, #ede9fe 100%);
+            border-color: #8b5cf6;
+        }
+        .cat-checks:hover { border-color: #6d28d9; }
+        .cat-checks .category-card-title { color: #6d28d9; }
+
         .cat-general {
             background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
             border-color: #d97706;
@@ -1149,14 +1156,21 @@
                         <div class="category-card-icon">❤️</div>
                         <div>
                             <div class="category-card-title">What's my risk?</div>
-                            <div class="category-card-desc">CVD risk assessment based on your medical profile</div>
+                            <div class="category-card-desc">CVD risk category and blood pressure classification</div>
+                        </div>
+                    </div>
+                    <div class="category-card cat-checks" id="catChecksBtn">
+                        <div class="category-card-icon">🩺</div>
+                        <div>
+                            <div class="category-card-title">Which tests or checks do I need?</div>
+                            <div class="category-card-desc">Risk screening · CAC score / carotid ultrasound · Hypertension work-up (ECG, echo, kidney, eyes) · Checks for specific conditions</div>
                         </div>
                     </div>
                     <div class="category-card cat-treatment" id="catTreatmentBtn">
                         <div class="category-card-icon">💊</div>
                         <div>
                             <div class="category-card-title">What treatment is right for me?</div>
-                            <div class="category-card-desc">LDL-C lowering · Treatment intensification · Mental health support · Antithrombotic therapy · Hypertension</div>
+                            <div class="category-card-desc">Statins &amp; lipids · Blood pressure treatment · Diabetes medicines · Antithrombotics · Lifestyle</div>
                         </div>
                     </div>
                     <div class="category-card cat-unique" id="catUniqueBtn">
@@ -1221,10 +1235,12 @@
         // Medai2 baseline: 2021 ESC CVD prevention DPS (DP1–DP33).
         const RISK_DP_NAME = 'cvd risk category';   // DP2 — primary risk card, feeds high/very-high risk facts
         const DP_CATEGORY_MAP = {
-            'cvd risk assessment and screening':                            'risk',      // DP1
             'cvd risk category':                                            'risk',      // DP2
-            'risk modifiers':                                               'risk',      // DP4
             'bp classification and hypertension diagnosis':                 'risk',      // DP16
+            'cvd risk assessment and screening':                            'checks',    // DP1
+            'risk modifiers':                                               'checks',    // DP4
+            'cvd assessment in specific clinical conditions':               'checks',    // DP5
+            'hmod assessment':                                              'checks',    // DP17
             'treatment of ascvd risk factors in apparently healthy people': 'treatment', // DP3
             'physical activity':                                            'treatment', // DP6
             'body weight management':                                       'treatment', // DP8
@@ -1235,7 +1251,6 @@
             'statins in older people (>=70)':                               'treatment', // DP13
             'lipid lowering in diabetes':                                   'treatment', // DP14
             'lipid management in ckd stage 3-5':                            'treatment', // DP15
-            'hmod assessment':                                              'treatment', // DP17
             'initiation of hypertension treatment':                         'treatment', // DP18
             'antihypertensive drug regimen':                                'treatment', // DP19
             'lifestyle in diabetes':                                        'treatment', // DP20
@@ -1245,7 +1260,6 @@
             'bp target':                                                    'treatment', // DP31
             'anti-inflammatory preventive therapy':                         'treatment', // DP32
             'ldl-c goal':                                                   'treatment', // DP33
-            'cvd assessment in specific clinical conditions':               'unique',    // DP5
             'cardiac rehabilitation':                                       'unique',    // DP24
             'prevention in coronary artery disease':                        'unique',    // DP25
             'management of symptomatic hfref':                              'unique',    // DP26
@@ -1261,6 +1275,7 @@
 
         const CATEGORY_META = {
             risk:      { label: "What's my risk?",                  icon: '❤️' },
+            checks:    { label: 'Which tests or checks do I need?', icon: '🩺' },
             treatment: { label: 'What treatment is right for me?',  icon: '💊' },
             unique:    { label: 'What might make my case unique?',  icon: '🔍' }
         };
@@ -1284,6 +1299,8 @@
         catTreatmentBtnEl.addEventListener('click', () => runCategory('treatment', catTreatmentBtnEl));
         catUniqueBtnEl.addEventListener('click',    () => runCategory('unique',    catUniqueBtnEl));
         document.getElementById('catGeneralBtn').addEventListener('click', showGeneralAdvice);
+        const catChecksBtnEl = document.getElementById('catChecksBtn');
+        catChecksBtnEl.addEventListener('click', () => runCategory('checks', catChecksBtnEl));
 
         // ── General advice ───────────────────────────────────────────────────
         // DPS arguments with no conditions ("IF (always) THEN …") apply to every patient,
@@ -1360,8 +1377,9 @@
 
             const patientData = gatherPatientData();
 
-            // For treatment: only show DPs relevant to the patient's conditions
-            const toRun = category === 'treatment'
+            // For treatment and checks: only show DPs relevant to the patient's conditions
+            // (e.g. the hypertension work-up only when hypertension is present)
+            const toRun = (category === 'treatment' || category === 'checks')
                 ? matching.filter(dp => shouldShowTreatmentDp(dp, patientData))
                 : matching;
 
@@ -1488,7 +1506,6 @@
                 'best medical therapy in lead':                    h('peripheral_artery_disease'),
                 'best medical therapy in ckd':                     ckd,
                 'risk factor management in atrial fibrillation':   h('atrial_fibrillation'),
-                'cvd assessment in specific clinical conditions':  ckd,
             };
 
             const items = dps.map(dp => {
@@ -1835,6 +1852,29 @@
             'provide_intensified_support':             'Provide Intensified Support',
             'provide_evidence_based_mental_healthcare':'Provide Evidence-Based Mental Healthcare',
             'use_ssri_snri_tca':                       'SSRI / SNRI / TCA',
+            // ── Medai2 "Which tests or checks do I need?" (DP1, DP4, DP5, DP17) ──
+            'systematic_cvd_risk_assessment':      'Systematic CVD risk assessment',
+            'opportunistic_cvd_risk_assessment':   'Opportunistic CVD risk assessment',
+            'opportunistic_bp_screening':          'Opportunistic BP screening',
+            'cac_scoring':                         'Coronary artery calcium (CAC) score',
+            'carotid_ultrasound_plaque_detection': 'Carotid ultrasound (plaque detection)',
+            'apply_ethnicity_risk_multiplier':     'Adjust calculated risk for ethnicity',
+            'advise_avoiding_high_air_pollution_exposure': 'Avoid long-term high air pollution exposure',
+            'renal_function_electrolytes_and_acr': 'Creatinine, eGFR, electrolytes & urine ACR',
+            'ecg':                                 '12-lead ECG',
+            'echocardiography':                    'Echocardiography',
+            'fundoscopy_or_retinal_imaging':       'Fundoscopy / retinal imaging',
+            'screen_for_ascvd_and_kidney_disease_progression': 'Screen for ASCVD & kidney disease progression',
+            'monitor_cardiac_dysfunction':         'Monitor cardiac function (imaging + biomarkers)',
+            'cardioprotection_during_anthracycline_chemotherapy': 'Cardioprotection during anthracycline chemotherapy',
+            'screen_for_ascvd_and_risk_factors':   'Screen for ASCVD & risk factors',
+            'assess_total_cvd_risk':               'Assess total CVD risk',
+            'apply_ra_risk_multiplier':            'Multiply CVD risk ×1.5 (rheumatoid arthritis)',
+            'avoid_combined_hormonal_contraceptives': 'Avoid combined hormonal contraceptives',
+            'screen_for_non_restorative_sleep':    'Screen for non-restorative sleep',
+            'refer_to_sleep_specialist':           'Refer to a sleep specialist',
+            'periodic_screening_for_hypertension': 'Periodic screening for hypertension',
+            'periodic_screening_for_dm':           'Periodic screening for diabetes',
             // ── Diabetes Mellitus ────────────────────────────────────────────
             'low_saturated_fat_high_fibre_diet': 'Low Saturated Fat / High Fibre Diet',
             'aerobic_physical_activity':         'Aerobic Physical Activity',
