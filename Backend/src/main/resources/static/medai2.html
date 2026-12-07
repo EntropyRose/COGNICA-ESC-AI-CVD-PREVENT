@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -918,6 +918,74 @@
         .page-footer-box a:hover {
             opacity: 0.8;
         }
+
+        /* ── Test patient switcher ── */
+        .tp-switcher {
+            margin: 0 0 16px;
+            padding: 12px 14px;
+            background: #fff7f6;
+            border: 1px solid #f1c4bd;
+            border-radius: 10px;
+        }
+        .tp-switcher { padding: 0; }
+        .tp-toggle {
+            width: 100%; display: flex; align-items: center; gap: 8px;
+            padding: 10px 14px; background: none; border: none; border-radius: 10px;
+            font: inherit; text-align: left; cursor: pointer;
+            margin: 0; box-shadow: none; transform: none; height: auto; min-height: 0; color: inherit;
+        }
+        .tp-toggle:hover { background: #fdecea; box-shadow: none; transform: none; }
+        /* style.css styles every <button> (pill, margin, shadow, hover lift, full width on mobile): undo that here */
+        .tp-switcher button { margin: 0; box-shadow: none; filter: none; letter-spacing: normal; }
+        .tp-switcher button:hover, .tp-switcher button:active { transform: none; box-shadow: none; filter: none; }
+        .tp-switcher .tp-arrow, .tp-switcher .tp-btn { width: auto; }
+        .tp-switcher .tp-arrow { width: 38px; }
+        .tp-toggle:focus-visible { outline: 2px solid #8b2635; outline-offset: -2px; }
+        .tp-label { font-weight: 800; color: #8b2635; font-size: 0.85rem; flex: none; }
+        .tp-current {
+            font-size: 0.85rem; color: #1f2937; font-weight: 600;
+            min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        }
+        .tp-current--none { color: #9ca3af; font-weight: 400; font-style: italic; }
+        .tp-hint { font-size: 0.72rem; color: #9ca3af; margin-left: auto; flex: none; }
+        .tp-chevron { color: #c0392b; font-size: 0.9rem; flex: none; transition: transform 0.15s; }
+        .tp-toggle[aria-expanded="true"] .tp-chevron { transform: rotate(90deg); }
+        .tp-body { padding: 0 14px 12px; }
+        .tp-row { display: flex; align-items: center; gap: 8px; }
+        .tp-arrow {
+            width: 38px; height: 38px; flex: none;
+            border-radius: 8px; border: 2px solid #c0392b; background: #fff;
+            color: #c0392b; font-size: 0.9rem; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.15s, color 0.15s;
+        }
+        .tp-arrow:hover { background: #c0392b; color: #fff; }
+        .tp-select {
+            flex: 1; min-width: 0; height: 38px;
+            border-radius: 8px; border: 2px solid #c0392b; background: #fff;
+            padding: 0 10px; font: inherit; font-size: 0.9rem; color: #1f2937; cursor: pointer;
+        }
+        .tp-select:focus, .tp-arrow:focus-visible { outline: 2px solid #8b2635; outline-offset: 2px; }
+        .tp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 9px; }
+        .tp-btn {
+            height: 30px; padding: 0 11px; border-radius: 7px;
+            border: 1px solid #d1d5db; background: #fff; color: #374151;
+            font: inherit; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 5px;
+        }
+        .tp-btn:hover:not(:disabled) { background: #f3f4f6; }
+        .tp-btn--primary { background: #c0392b; border-color: #c0392b; color: #fff; }
+        .tp-btn--primary:hover:not(:disabled) { background: #a93226; }
+        .tp-btn--danger { color: #b91c1c; border-color: #fca5a5; }
+        .tp-btn--accent { color: #c0392b; border-color: #c0392b; }
+        .tp-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .tp-btn:focus-visible { outline: 2px solid #8b2635; outline-offset: 2px; }
+        .tp-status { margin-left: auto; font-size: 0.72rem; font-weight: 600; color: #6b7280; }
+        .tp-status--saved { color: #15803d; }
+        .tp-note {
+            margin-top: 8px; font-size: 0.7rem; color: #9a6b00;
+            background: #fffbeb; border: 1px solid #fde68a; border-radius: 6px; padding: 4px 8px;
+        }
     </style>
 </head>
 <body>
@@ -932,6 +1000,30 @@
                 <p>Enter relevant medical data</p>
             </div>
             <div class="panel-content">
+                <!-- Patient switcher. Test cases are one group; saved patients can be added as another. -->
+                <div class="tp-switcher">
+                    <button type="button" class="tp-toggle" id="tpToggle" aria-expanded="false" aria-controls="tpBody" title="Show or hide the patient controls">
+                        <span class="tp-label">&#128100; Patient:</span>
+                        <span class="tp-current" id="tpCurrent">none selected</span>
+                        <span class="tp-hint">Tests: Ctrl+Shift+1&ndash;9</span>
+                        <span class="tp-chevron" aria-hidden="true">&#9656;</span>
+                    </button>
+                    <div class="tp-body" id="tpBody" hidden>
+                    <div class="tp-row">
+                        <button type="button" class="tp-arrow" id="tpPrev" title="Previous patient" aria-label="Previous patient">&#9664;</button>
+                        <select id="tpSelect" class="tp-select" aria-label="Patient"></select>
+                        <button type="button" class="tp-arrow" id="tpNext" title="Next patient" aria-label="Next patient">&#9654;</button>
+                    </div>
+                    <div class="tp-actions">
+                        <button type="button" class="tp-btn tp-btn--primary" id="tpNew" title="Start a new saved patient">&#xFF0B; New patient</button>
+                        <button type="button" class="tp-btn" id="tpCopy" title="Keep what's in the form as a new saved patient">&#128203; Save as copy</button>
+                        <button type="button" class="tp-btn tp-btn--danger" id="tpDelete" title="Delete this saved patient">&#128465; Delete</button>
+                        <button type="button" class="tp-btn" id="tpClear" title="Clear the form (Ctrl+Shift+0)">Clear</button>
+                        <span class="tp-status" id="tpStatus" aria-live="polite"></span>
+                    </div>
+                    <div class="tp-note">&#9888;&#65039; Saved in this browser only. Use made-up or pseudonymised patients.</div>
+                    </div>
+                </div>
                 <!-- Demographic Section -->
                 <div class="form-section">
                     <div class="form-section-title">Demographics</div>
@@ -2202,7 +2294,13 @@
         const PATIENT_STORAGE_KEY = 'medai2_patient_data';
 
         function savePatientToStorage() {
-            const data = {
+            const data = collectPatientForm();
+            try { localStorage.setItem(PATIENT_STORAGE_KEY, JSON.stringify(data)); } catch {}
+        }
+
+        // Snapshot of everything in the Patient Information form (also used for saved patients).
+        function collectPatientForm() {
+            return {
                 name:        patientNameEl.value,
                 age:         patientAgeEl.value,
                 sex:         patientSexEl.value,
@@ -2221,7 +2319,6 @@
                 ldl:         document.getElementById('ldl').value,
                 tg:          document.getElementById('tg').value,
             };
-            try { localStorage.setItem(PATIENT_STORAGE_KEY, JSON.stringify(data)); } catch {}
         }
 
         function restorePatientFromStorage() {
@@ -2231,8 +2328,14 @@
             } catch {}
             try {
                 const raw = localStorage.getItem(PATIENT_STORAGE_KEY);
-                if (!raw) return;
-                const data = JSON.parse(raw);
+                if (raw) applyPatientForm(JSON.parse(raw));
+            } catch {}
+        }
+
+        // Fills the form from a collectPatientForm() snapshot.
+        function applyPatientForm(data) {
+            data = data || {};
+            {
                 patientNameEl.value   = data.name  || '';
                 patientAgeEl.value    = data.age   || '';
                 patientSexEl.value    = data.sex   || '';
@@ -2258,7 +2361,7 @@
                 syncConditionalGroups();
                 syncBmiRow();
                 syncBpLabel();
-            } catch {}
+            }
         }
 
         // ── Utility button handlers ──────────────────────────────────────────
@@ -3763,7 +3866,7 @@
             cachedRiskFacts = null;
             try { localStorage.removeItem('medai2_risk_facts'); } catch {}
         }
-        const onPatientEdited = () => { invalidateRiskCache(); savePatientToStorage(); };
+        const onPatientEdited = () => { invalidateRiskCache(); savePatientToStorage(); syncCurrentSavedPatient(); };
 
         [patientNameEl, patientAgeEl, patientSexEl, clinicalNotesEl,
          bpSysEl, bpDiaEl, bmiEl, document.getElementById('ldl'), document.getElementById('tg')].forEach(el => {
@@ -3791,30 +3894,30 @@
         // Matched on e.code (physical key) so it works on any keyboard layout.
         // Keep in step with the document "ESC AI CVD PREVENT (ESC DPS): Test Cases".
         const TEST_PATIENTS = {
-            Digit1: { label: 'Case 1: healthy young adult',
+            Digit1: { label: 'Case 1: healthy young adult', short: 'Healthy young adult · 32F',
                 age: 32, sex: 'female', sys: 118, dia: 76, ticks: ['risk-lipids'] },
-            Digit2: { label: 'Case 2: grade 2 hypertension',
+            Digit2: { label: 'Case 2: grade 2 hypertension', short: 'Grade 2 hypertension · 58F',
                 age: 58, sex: 'female', sys: 168, dia: 98, ticks: ['cond-smoking', 'risk-lipids', 'x-postmenopausal'] },
-            Digit3: { label: 'Case 3: established ASCVD',
+            Digit3: { label: 'Case 3: established ASCVD', short: 'Established ASCVD · 65M',
                 age: 65, sex: 'male', sys: 148, dia: 88, ldl: 2.6,
                 ticks: ['cond-hypertension', 'risk-lipids', 'hist-mi', 'x-med-statin'] },
-            Digit4: { label: 'Case 4: diabetes with prior ASCVD',
+            Digit4: { label: 'Case 4: diabetes with prior ASCVD', short: 'Diabetes with prior ASCVD · 67M',
                 age: 67, sex: 'male', sys: 132, dia: 82, ldl: 2.2,
                 ticks: ['cond-diabetes-t2', 'hist-mi', 'x-med-statin', 'x-med-antiplatelet'] },
-            Digit5: { label: 'Case 5: well-controlled type 2 diabetes',
+            Digit5: { label: 'Case 5: well-controlled type 2 diabetes', short: 'Well-controlled type 2 diabetes · 50M',
                 age: 50, sex: 'male', sys: 124, dia: 78, ticks: ['cond-diabetes-t2', 'x-dm-recent'],
                 notes: 'well controlled diabetes, no target organ damage' },
-            Digit6: { label: 'Case 6: post-ACS with heart failure',
+            Digit6: { label: 'Case 6: post-ACS with heart failure', short: 'Post-ACS with heart failure · 60M',
                 age: 60, sex: 'male', sys: 155, dia: 95,
                 ticks: ['cond-smoking', 'cond-hypertension', 'hist-mi', 'hist-revasc', 'hist-hf'],
                 notes: 'acute coronary syndrome, symptomatic HFrEF, coronary stenting' },
-            Digit7: { label: 'Case 7: Mrs D, 71F, previous stroke, CKD, T2DM (demo)',
+            Digit7: { label: 'Case 7: Mrs D, 71F, previous stroke, CKD, T2DM (demo)', short: 'Mrs D: stroke, CKD, T2DM · 71F',
                 age: 71, sex: 'female', sys: 152, dia: 88, bmi: 28, ldl: 2.4, tg: 1.9,
                 ticks: ['cond-diabetes-t2', 'cond-hypertension', 'risk-ckd', 'x-postmenopausal', 'hist-stroke', 'x-med-bp'],
                 notes: 'non-cardioembolic ischaemic stroke, albuminuria, moderate CKD' },
-            Digit8: { label: 'Case 8: notes box and negation',
+            Digit8: { label: 'Case 8: notes box and negation', short: 'Notes box and negation · 45F',
                 age: 45, sex: 'female', ticks: [], notes: 'no stroke, COPD, dialysis ruled out, migraine with aura' },
-            Digit9: { label: 'Case 9: general advice (no patient needed)', generalAdvice: true },
+            Digit9: { label: 'Case 9: general advice (no patient needed)', short: 'General advice (no patient)', generalAdvice: true },
         };
 
         function showToast(text) {
@@ -3832,11 +3935,220 @@
             showToast._timer = setTimeout(() => { t.style.opacity = '0'; }, 2500);
         }
 
+        // ── Patient switcher (under "Patient Information") ─────────────────────────
+        // Two kinds of patient in one dropdown:
+        //   • Saved patients: kept in this browser (localStorage), auto-saved as the form is edited.
+        //   • Test cases: TEST_PATIENTS, read-only ("Save as copy" keeps an edited test as a saved patient).
+        // The dropdown value is 'p:<id>' for a saved patient, 'Digit1'..'Digit9' for a test, '' for none.
+        const SAVED_PATIENTS_KEY  = 'medai2_saved_patients';
+        const CURRENT_PATIENT_KEY = 'medai2_current_patient';
+        const NEW_PATIENT_VALUE   = '__new';
+        const TEST_CASE_KEYS = Object.keys(TEST_PATIENTS);          // Digit1..Digit9, in order
+        const tpSelectEl  = document.getElementById('tpSelect');
+        const tpStatusEl  = document.getElementById('tpStatus');
+        const tpCopyEl    = document.getElementById('tpCopy');
+        const tpDeleteEl  = document.getElementById('tpDelete');
+        const tpCurrentEl = document.getElementById('tpCurrent');
+
+        function loadSavedPatients() {
+            try {
+                const list = JSON.parse(localStorage.getItem(SAVED_PATIENTS_KEY) || '[]');
+                return Array.isArray(list) ? list : [];
+            } catch { return []; }
+        }
+        function storeSavedPatients(list) {
+            try { localStorage.setItem(SAVED_PATIENTS_KEY, JSON.stringify(list)); }
+            catch { showToast('Could not save: browser storage is full or blocked'); }
+        }
+        const savedIdOf = value => (value || '').startsWith('p:') ? value.slice(2) : null;
+        const findSaved = id => loadSavedPatients().find(p => p.id === id);
+
+        function patientDisplayName(data) {
+            const name = (data && data.name || '').trim() || 'Unnamed patient';
+            const age  = data && data.age ? String(data.age) : '';
+            const sex  = data && data.sex === 'female' ? 'F' : data && data.sex === 'male' ? 'M' : '';
+            return (age || sex) ? `${name} · ${age}${sex}` : name;
+        }
+
+        function renderPatientOptions() {
+            const saved = loadSavedPatients();
+            const keep  = tpSelectEl.value;
+            tpSelectEl.innerHTML =
+                '<option value="">Choose a patient…</option>' +
+                (saved.length
+                    ? `<optgroup label="👤 Saved patients (${saved.length})">` +
+                      saved.map(p => `<option value="p:${escapeHtml(p.id)}">${escapeHtml(patientDisplayName(p.data))}</option>`).join('') +
+                      '</optgroup>'
+                    : '') +
+                '<optgroup label="🧪 Test cases">' +
+                TEST_CASE_KEYS.map((k, i) =>
+                    `<option value="${k}">Test ${i + 1} · ${escapeHtml(TEST_PATIENTS[k].short || TEST_PATIENTS[k].label)}</option>`
+                ).join('') +
+                '</optgroup>' +
+                `<option value="${NEW_PATIENT_VALUE}">＋ New patient…</option>`;
+            tpSelectEl.value = Array.from(tpSelectEl.options).some(o => o.value === keep) ? keep : '';
+        }
+
+        // Status text and which buttons apply, for whatever is selected.
+        function updatePatientControls() {
+            const v = tpSelectEl.value;
+            const isSaved = !!savedIdOf(v);
+            const isTest  = !!TEST_PATIENTS[v];
+            tpDeleteEl.disabled = !isSaved;
+            tpCopyEl.innerHTML  = (isSaved || isTest) ? '&#128203; Save as copy' : '&#128190; Save as patient';
+            tpCopyEl.classList.toggle('tp-btn--accent', isTest);
+            tpStatusEl.className = 'tp-status' + (isSaved ? ' tp-status--saved' : '');
+            tpStatusEl.textContent = isSaved ? '✓ Saved' : isTest ? '🔒 Test (read-only)' : '';
+            // One-line summary shown on the collapsed bar
+            const opt = tpSelectEl.options[tpSelectEl.selectedIndex];
+            const hasPatient = !!v && v !== NEW_PATIENT_VALUE && opt;
+            tpCurrentEl.textContent = hasPatient ? opt.text : 'none selected';
+            tpCurrentEl.classList.toggle('tp-current--none', !hasPatient);
+        }
+
+        // Collapsed by default; the open/closed choice is remembered.
+        const TP_OPEN_KEY = 'medai2_patient_panel_open';
+        const tpToggleEl  = document.getElementById('tpToggle');
+        const tpBodyEl    = document.getElementById('tpBody');
+        function setPatientPanelOpen(open) {
+            tpBodyEl.hidden = !open;
+            tpToggleEl.setAttribute('aria-expanded', String(open));
+            try { localStorage.setItem(TP_OPEN_KEY, open ? '1' : '0'); } catch {}
+        }
+        tpToggleEl.addEventListener('click', () => setPatientPanelOpen(tpBodyEl.hidden));
+        try { setPatientPanelOpen(localStorage.getItem(TP_OPEN_KEY) === '1'); } catch { setPatientPanelOpen(false); }
+
+        function setCurrentPatient(value) {
+            tpSelectEl.value = value || '';
+            try {
+                if (value) localStorage.setItem(CURRENT_PATIENT_KEY, value);
+                else       localStorage.removeItem(CURRENT_PATIENT_KEY);
+            } catch {}
+            updatePatientControls();
+        }
+
+        // Called on every form edit: a selected saved patient keeps up with the form.
+        function syncCurrentSavedPatient() {
+            const id = savedIdOf(tpSelectEl.value);
+            if (!id) return;
+            const list = loadSavedPatients();
+            const rec  = list.find(p => p.id === id);
+            if (!rec) return;
+            const data = collectPatientForm();
+            const relabel = patientDisplayName(rec.data) !== patientDisplayName(data);
+            rec.data = data;
+            rec.updated = new Date().toISOString();
+            storeSavedPatients(list);
+            if (relabel) renderPatientOptions();     // name / age / sex changed: refresh its dropdown label
+            updatePatientControls();
+        }
+
+        function loadSavedPatient(id) {
+            const rec = findSaved(id);
+            if (!rec) return;
+            clearPatientBtnEl.click();               // also resets the selection; set again below
+            applyPatientForm(rec.data);
+            savePatientToStorage();
+            setCurrentPatient('p:' + id);
+            showToast('Loaded ' + patientDisplayName(rec.data));
+        }
+
+        function loadTestCaseByKey(key) {
+            if (!TEST_PATIENTS[key]) return;
+            loadTestPatient(TEST_PATIENTS[key]);
+            setCurrentPatient(key);                  // after loadTestPatient: its form clear resets the selection
+        }
+
+        function loadPatientByValue(value) {
+            if (savedIdOf(value)) loadSavedPatient(savedIdOf(value));
+            else if (TEST_PATIENTS[value]) loadTestCaseByKey(value);
+        }
+
+        function addSavedPatient(data) {
+            const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+            const list = loadSavedPatients();
+            list.push({ id, data, updated: new Date().toISOString() });
+            storeSavedPatients(list);
+            renderPatientOptions();
+            return id;
+        }
+
+        function newPatient() {
+            clearPatientBtnEl.click();
+            const id = addSavedPatient(collectPatientForm());
+            setCurrentPatient('p:' + id);
+            patientNameEl.focus();
+            showToast('New patient: type their name to label them');
+        }
+
+        // Keeps what's in the form as a new saved patient (from a test, another patient, or a blank form).
+        function savePatientCopy() {
+            const v = tpSelectEl.value;
+            const current = (patientNameEl.value || '').trim();
+            const base = current
+                || (TEST_PATIENTS[v] ? (TEST_PATIENTS[v].short || '').split(/[:·]/)[0].trim() : '');
+            const suggested = (savedIdOf(v) || TEST_PATIENTS[v]) && base ? `${base} (copy)` : base;
+            const name = window.prompt('Name for the new patient:', suggested);
+            if (name === null) return;               // cancelled
+            patientNameEl.value = name.trim();
+            savePatientToStorage();
+            const id = addSavedPatient(collectPatientForm());
+            setCurrentPatient('p:' + id);
+            showToast('Saved ' + patientDisplayName(findSaved(id).data));
+        }
+
+        function deleteCurrentPatient() {
+            const id = savedIdOf(tpSelectEl.value);
+            const rec = id && findSaved(id);
+            if (!rec) return;
+            if (!window.confirm(`Delete ${patientDisplayName(rec.data)}? This can't be undone.`)) return;
+            storeSavedPatients(loadSavedPatients().filter(p => p.id !== id));
+            clearPatientBtnEl.click();
+            renderPatientOptions();
+            updatePatientControls();
+            showToast('Patient deleted');
+        }
+
+        // ◀ ▶ step through the dropdown order (saved patients, then tests), wrapping around.
+        function stepPatient(dir) {
+            const order = Array.from(tpSelectEl.options).map(o => o.value)
+                .filter(v => v && v !== NEW_PATIENT_VALUE);
+            const n = order.length;
+            if (!n) return;
+            const i = order.indexOf(tpSelectEl.value);
+            const next = i < 0 ? (dir > 0 ? 0 : n - 1) : (i + dir + n) % n;
+            loadPatientByValue(order[next]);
+        }
+
+        let tpPrevValue = '';
+        tpSelectEl.addEventListener('focus', () => { tpPrevValue = tpSelectEl.value; });
+        tpSelectEl.addEventListener('change', () => {
+            const v = tpSelectEl.value;
+            if (v === NEW_PATIENT_VALUE) { tpSelectEl.value = tpPrevValue; newPatient(); }
+            else if (v) loadPatientByValue(v);
+            else { clearPatientBtnEl.click(); showToast('Form cleared'); }
+            tpPrevValue = tpSelectEl.value;
+        });
+        document.getElementById('tpPrev').addEventListener('click', () => stepPatient(-1));
+        document.getElementById('tpNext').addEventListener('click', () => stepPatient(+1));
+        document.getElementById('tpNew').addEventListener('click', newPatient);
+        tpCopyEl.addEventListener('click', savePatientCopy);
+        tpDeleteEl.addEventListener('click', deleteCurrentPatient);
+        document.getElementById('tpClear').addEventListener('click', () => {
+            clearPatientBtnEl.click();
+            showToast('Form cleared');
+        });
+        // Any form clear (Clear, Ctrl+Shift+0, "Clear Data") deselects the patient; saved patients stay saved.
+        clearPatientBtnEl.addEventListener('click', () => setCurrentPatient(''));
+
+        renderPatientOptions();
+        updatePatientControls();
+
         function loadTestPatient(p) {
             clearPatientBtnEl.click();
             if (p.generalAdvice) {           // Case 9: no patient, just the general advice card
                 showGeneralAdvice();
-                showToast('Loaded ' + p.label);
+                showToast('Loaded ' + p.label.replace(/^Case /, 'Test '));
                 return;
             }
             const v = x => (x === undefined || x === null) ? '' : x;   // fields a case leaves out stay blank
@@ -3855,7 +4167,7 @@
             syncBmiRow();
             syncBpLabel();
             savePatientToStorage();
-            showToast('Loaded ' + p.label);
+            showToast('Loaded ' + p.label.replace(/^Case /, 'Test '));
         }
 
         document.addEventListener('keydown', e => {
@@ -3866,7 +4178,7 @@
                 showToast('Form cleared');
             } else if (TEST_PATIENTS[e.code]) {
                 e.preventDefault();
-                loadTestPatient(TEST_PATIENTS[e.code]);
+                loadTestCaseByKey(e.code);
             }
         });
 
@@ -3875,8 +4187,13 @@
         syncBmiRow();
         syncBpLabel();
 
-        // Restore any previously saved patient data, then load DPs
+        // Restore any previously saved patient data (and which test case it was), then load DPs
         restorePatientFromStorage();
+        try {
+            const current = localStorage.getItem(CURRENT_PATIENT_KEY);
+            if (current && (TEST_PATIENTS[current] || findSaved(savedIdOf(current)))) tpSelectEl.value = current;
+        } catch {}
+        updatePatientControls();
         loadStoredRequests();
     </script>
 </body>
