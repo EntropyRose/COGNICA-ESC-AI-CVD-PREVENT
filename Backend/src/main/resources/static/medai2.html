@@ -1232,6 +1232,27 @@
         let allRequests = [];
         let cachedRiskFacts = null; // populated when Risk Level is run; reused by treatment/unique DPs
         let DP_META = {};           // dp name (lowercase) → { alternatives: [[option, …], …] }
+        // YES options of DPs that other DPs use as inputs (DPS internal links), e.g.
+        // { ldl_c_goal_very_high_risk: true }. Cleared whenever the patient changes.
+        let chainedFacts = {};
+        // Treatment DPs run before the rest of that card, in this order, because others use them:
+        // LDL-C goal (DP33) → statin decision (DP11); start BP drugs (DP18) → BP target (DP31).
+        const CHAINED_TREATMENT_DPS = ['ldl-c goal', 'initiation of hypertension treatment'];
+
+        // Runs "CVD risk category" (DP2) quietly when the risk card hasn't been run for this
+        // patient, so later cards get the risk category without the user clicking it first.
+        async function ensureRiskFacts() {
+            if (cachedRiskFacts) return;
+            const dp = allRequests.find(r => (r.name || '').toLowerCase().trim() === RISK_DP_NAME);
+            if (!dp) return;
+            try {
+                const res = await runDp(dp, gatherPatientData());
+                if (!res.hasError && res.resolvedQuery) {
+                    cachedRiskFacts = riskPredToFacts(res.resolvedQuery);
+                    try { localStorage.setItem('medai2_risk_facts', JSON.stringify(cachedRiskFacts)); } catch {}
+                }
+            } catch { /* risk facts stay unknown; DPs ask under Tell us more */ }
+        }
 
         // DOM elements
         const catRiskBtnEl       = document.getElementById('catRiskBtn');
@@ -1397,7 +1418,13 @@
                 return;
             }
 
-            const patientData = gatherPatientData();
+            // Later cards need the risk category: work it out first if "What's my risk?" wasn't run.
+            if (category !== 'risk') {
+                buttonEl.classList.add('loading');
+                resultsContainerEl.innerHTML = `<div class="empty-state"><p>⏳ Working out the risk category first…</p></div>`;
+                await ensureRiskFacts();
+            }
+            let patientData = gatherPatientData();
 
             // For treatment and checks: only show DPs relevant to the patient's conditions
             // (e.g. the hypertension work-up only when hypertension is present)
@@ -1406,6 +1433,7 @@
                 : matching;
 
             if (toRun.length === 0) {
+                buttonEl.classList.remove('loading');
                 resultsContainerEl.innerHTML = `
                     <div class="empty-state">
                         <p>No specific treatment guidance based on current patient information.<br>
@@ -1424,7 +1452,27 @@
                 </div>`;
             }).join('');
 
-            const settled = await Promise.allSettled(toRun.map(dp => runDp(dp, patientData)));
+            // DPs whose answer another DP on this card uses (DPS internal links): run them first and
+            // pass their YES options on, e.g. the LDL-C goal (DP33) to the statin decision (DP11).
+            const prefetched = new Map();
+            if (category === 'treatment') {
+                for (const name of CHAINED_TREATMENT_DPS) {
+                    const dp = toRun.find(r => r.name.toLowerCase().trim() === name);
+                    if (!dp) continue;
+                    try {
+                        const res = await runDp(dp, patientData);
+                        prefetched.set(dp.id, { status: 'fulfilled', value: res });
+                        (res.yesItems || []).forEach(it => { chainedFacts[it.key] = true; });
+                    } catch (e) {
+                        prefetched.set(dp.id, { status: 'rejected', reason: e });
+                    }
+                }
+                patientData = gatherPatientData();
+            }
+
+            const settled = await Promise.all(toRun.map(dp => prefetched.has(dp.id)
+                ? prefetched.get(dp.id)
+                : runDp(dp, patientData).then(value => ({ status: 'fulfilled', value }), reason => ({ status: 'rejected', reason }))));
 
             // Cache Risk Level result so treatment/unique DPs can resolve CVD risk facts
             if (category === 'risk') {
@@ -1574,6 +1622,7 @@
                 this.disabled = true;
                 this.textContent = 'Analyzing…';
 
+                await ensureRiskFacts();
                 const patientData = gatherPatientData();
                 const settled = await Promise.allSettled(selectedDps.map(dp => runDp(dp, patientData)));
 
@@ -1599,7 +1648,14 @@
                 : patientDataToFacts(patientData); // fallback for fact-free DPs
 
             // Trim all fact names — safety net for DB entries with leading/trailing spaces.
-            const trimmedFacts = facts.map(f => ({ ...f, fact: (f.fact || '').trim() }));
+            // Answers given under "Tell us more" (fact name → true/false) win over the form.
+            const overrides = patientData.factOverrides || {};
+            const trimmedFacts = facts.map(f => {
+                const fact = (f.fact || '').trim();
+                return fact in overrides
+                    ? { ...f, fact, factHold: overrides[fact], factStatus: overrides[fact] ? 'true' : 'false' }
+                    : { ...f, fact };
+            });
             const knownFacts = trimmedFacts.filter(f => f.factStatus !== 'unknown');
             console.log(`[DP] "${dp.name}" → sending ${trimmedFacts.length} facts (${knownFacts.length} resolved):`,
                 knownFacts.map(f => `${f.fact}=${f.factStatus}`));
@@ -1772,6 +1828,8 @@
                         </div>
                         ${scrubExplanation(it.explanation) ? `<div class="result-explanation">${formatExplanation(it.explanation)}</div>` : ''}`
                     ).join('')
+                      // Open questions can unlock further recommendations even when some were found
+                      + buildTellUsMore(dp, data.evaluatedFacts || [])
                     : `<div class="multi-result-none">No specific recommendations based on current patient data.</div>`
                       + buildTellUsMore(dp, data.evaluatedFacts || []);
                 const answerLabel = data.yesItems.length > 0 ? 'Recommendations' : 'No Recommendations';
@@ -2220,6 +2278,7 @@
             try { localStorage.removeItem(PATIENT_STORAGE_KEY); } catch {}
             try { localStorage.removeItem('medai2_risk_facts'); } catch {}
             cachedRiskFacts = null;
+            chainedFacts = {};
             resultsTitleEl.textContent = 'Query Results';
             resultsContainerEl.innerHTML = `<div class="empty-state"><p>Select a category above to begin</p></div>`;
             renderNotesRecognised();
@@ -2506,7 +2565,9 @@
                 bmi:         document.getElementById('bmi').value         ? parseFloat(document.getElementById('bmi').value)         : null,
                 bpSystolic:  document.getElementById('bp-systolic').value  ? parseInt(document.getElementById('bp-systolic').value)  : null,
                 bpDiastolic: document.getElementById('bp-diastolic').value ? parseInt(document.getElementById('bp-diastolic').value) : null,
-                derivedFacts: cachedRiskFacts || undefined
+                // Answers of earlier DPs: the risk category + chained treatment DPs (see CHAINED_TREATMENT_DPS)
+                derivedFacts: (cachedRiskFacts || Object.keys(chainedFacts).length)
+                    ? { ...(cachedRiskFacts || {}), ...chainedFacts } : undefined
             };
         }
 
@@ -3500,57 +3561,25 @@
                     // Read user selections directly from the DOM
                     const body = this.closest('.tell-more-body');
 
-                    // Re-evaluate fresh from form data first
-                    const freshPatientData = gatherPatientData();
-                    const dpFacts    = safeParseJson(dp.factsJson, []);
-                    const freshFacts = dpFacts.length > 0
-                        ? supplementWithResolvers(evaluateDpFacts(dpFacts, freshPatientData, dp.name), dp.name, freshPatientData)
-                        : patientDataToFacts(freshPatientData);
-
-                    // Overlay whatever the user explicitly answered in the panel.
-                    // Use dataset.fact comparison (not CSS selector) to avoid escaping issues
-                    // with fact names that contain <, >, /, ≥, etc.
-                    const tellMoreRows = Array.from(body.querySelectorAll('.tell-more-question'));
-                    const updatedFacts = freshFacts.map(f => {
-                        // Match by exact name or canonical alias (e.g. "type 1 DM" ↔ "type_1_diabetes_mellitus")
-                        const row = tellMoreRows.find(el =>
-                            el.dataset.fact === f.fact ||
-                            canonicalFactName(el.dataset.fact) === canonicalFactName(f.fact)
-                        );
-                        if (!row) return f;
-                        if (row.querySelector('.fact-btn.active-yes')) return { fact: f.fact, factHold: true,  factStatus: 'true',  factType: 'external' };
-                        if (row.querySelector('.fact-btn.active-no'))  return { fact: f.fact, factHold: false, factStatus: 'false', factType: 'external' };
-                        return f; // active-unknown or blank → keep as-is
+                    // Answers the user gave in the panel (Yes / No; "?" or blank stays as the form says).
+                    // Matched by data-fact, not a CSS selector, so names with <, >, /, ≥ are safe.
+                    const overrides = {};
+                    body.querySelectorAll('.tell-more-question').forEach(row => {
+                        if (row.querySelector('.fact-btn.active-yes')) overrides[row.dataset.fact] = true;
+                        else if (row.querySelector('.fact-btn.active-no')) overrides[row.dataset.fact] = false;
                     });
+                    // Earlier answers on this card (if updated before) still apply.
+                    Object.assign(overrides, { ...(card._factOverrides || {}), ...overrides });
+
+                    // Re-run the DP exactly as the card first ran it (every option for multi-answer DPs,
+                    // the priority order for single-answer ones), with the answers applied.
+                    const freshPatientData = { ...gatherPatientData(), factOverrides: overrides };
+                    console.log(`[UpdateAnswer] ${dp.name}: answers`, overrides);
 
                     try {
-                        const complementaryOptions = safeParseJson(dp.complementaryOptionsJson, []);
-                        const policy = dp.policyInCognicaDPCNL || '';
-                        const query  = dp.query || complementaryOptions[0] || '';
-
-                        console.group(`[UpdateAnswer] ${dp.name}`);
-                        console.log('query:', query || '(empty!)');
-                        console.log('policy:', policy ? '(set, ' + policy.length + ' chars)' : '(empty!)');
-                        console.log('facts:', updatedFacts.map(f => `${f.fact} = ${f.factStatus}`));
-                        console.groupEnd();
-
-                        const response = await fetch(`${apiBase}/predict`, {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({
-                                actionType: 'getPrediction',
-                                policyInCognicaDPCNL: policy,
-                                query,
-                                complementaryOptions,
-                                facts: updatedFacts
-                            })
-                        });
-
-                        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                        const data = await response.json();
-                        console.log(`[UpdateAnswer] response → prediction=${data.cognicaPrediction} hasError=${data.hasError} msg=${data.errorMessage || '(none)'}`);
-                        const newOutcome = { status: 'fulfilled', value: { ...data, evaluatedFacts: updatedFacts } };
-                        const newCard   = buildResultCard(dp, newOutcome, freshPatientData);
+                        const value     = await runDp(dp, freshPatientData);
+                        const newCard   = buildResultCard(dp, { status: 'fulfilled', value }, freshPatientData);
+                        newCard._factOverrides = overrides;
                         card.replaceWith(newCard);
                         attachTraceHandlers();
                         attachTellMoreHandlers();
@@ -3729,6 +3758,7 @@
         // treatment DPs never reuse the previous patient's risk category (they ask, or the risk
         // card is run again).
         function invalidateRiskCache() {
+            chainedFacts = {};
             if (cachedRiskFacts === null) return;
             cachedRiskFacts = null;
             try { localStorage.removeItem('medai2_risk_facts'); } catch {}
@@ -3757,22 +3787,34 @@
         clinicalNotesEl.addEventListener('input', renderNotesRecognised);
         renderNotesReference();
 
-        // ── Test patients: Ctrl+Shift+1..4 loads one, Ctrl+Shift+0 clears ────
+        // ── Test cases: Ctrl+Shift+1..9 loads Case 1..9 of the test-case document, Ctrl+Shift+0 clears ──
         // Matched on e.code (physical key) so it works on any keyboard layout.
+        // Keep in step with the document "ESC AI CVD PREVENT (ESC DPS): Test Cases".
         const TEST_PATIENTS = {
-            Digit1: { label: 'Mrs D: 71F, previous stroke, CKD, T2DM, on BP meds (demo)',
+            Digit1: { label: 'Case 1: healthy young adult',
+                age: 32, sex: 'female', sys: 118, dia: 76, ticks: ['risk-lipids'] },
+            Digit2: { label: 'Case 2: grade 2 hypertension',
+                age: 58, sex: 'female', sys: 168, dia: 98, ticks: ['cond-smoking', 'risk-lipids', 'x-postmenopausal'] },
+            Digit3: { label: 'Case 3: established ASCVD',
+                age: 65, sex: 'male', sys: 148, dia: 88, ldl: 2.6,
+                ticks: ['cond-hypertension', 'risk-lipids', 'hist-mi', 'x-med-statin'] },
+            Digit4: { label: 'Case 4: diabetes with prior ASCVD',
+                age: 67, sex: 'male', sys: 132, dia: 82, ldl: 2.2,
+                ticks: ['cond-diabetes-t2', 'hist-mi', 'x-med-statin', 'x-med-antiplatelet'] },
+            Digit5: { label: 'Case 5: well-controlled type 2 diabetes',
+                age: 50, sex: 'male', sys: 124, dia: 78, ticks: ['cond-diabetes-t2', 'x-dm-recent'],
+                notes: 'well controlled diabetes, no target organ damage' },
+            Digit6: { label: 'Case 6: post-ACS with heart failure',
+                age: 60, sex: 'male', sys: 155, dia: 95,
+                ticks: ['cond-smoking', 'cond-hypertension', 'hist-mi', 'hist-revasc', 'hist-hf'],
+                notes: 'acute coronary syndrome, symptomatic HFrEF, coronary stenting' },
+            Digit7: { label: 'Case 7: Mrs D, 71F, previous stroke, CKD, T2DM (demo)',
                 age: 71, sex: 'female', sys: 152, dia: 88, bmi: 28, ldl: 2.4, tg: 1.9,
                 ticks: ['cond-diabetes-t2', 'cond-hypertension', 'risk-ckd', 'x-postmenopausal', 'hist-stroke', 'x-med-bp'],
                 notes: 'non-cardioembolic ischaemic stroke, albuminuria, moderate CKD' },
-            Digit2: { label: 'Mr A: 62M, T2DM, hypertension, smoker, obese',
-                age: 62, sex: 'male', sys: 165, dia: 95, bmi: 31.5, ldl: 3.2, tg: 2.6,
-                ticks: ['cond-diabetes-t2', 'cond-hypertension', 'cond-smoking', 'cond-obesity', 'x-dm-recent'], notes: '' },
-            Digit3: { label: 'Mrs B: 58F, previous MI + stent, HFrEF, AF',
-                age: 58, sex: 'female', sys: 134, dia: 84, bmi: 27, ldl: 2.1, tg: 1.4,
-                ticks: ['hist-mi', 'hist-revasc', 'hist-hf', 'hist-af', 'x-postmenopausal', 'x-med-statin', 'x-med-antiplatelet'],
-                notes: 'symptomatic HFrEF, stable, sinus rhythm' },
-            Digit4: { label: 'Mr C: 45M, healthy',
-                age: 45, sex: 'male', sys: 128, dia: 82, bmi: 24, ldl: 2.8, tg: 1.2, ticks: [], notes: '' },
+            Digit8: { label: 'Case 8: notes box and negation',
+                age: 45, sex: 'female', ticks: [], notes: 'no stroke, COPD, dialysis ruled out, migraine with aura' },
+            Digit9: { label: 'Case 9: general advice (no patient needed)', generalAdvice: true },
         };
 
         function showToast(text) {
@@ -3792,17 +3834,23 @@
 
         function loadTestPatient(p) {
             clearPatientBtnEl.click();
-            patientAgeEl.value = p.age;
-            patientSexEl.value = p.sex;
-            document.getElementById('bp-systolic').value  = p.sys;
-            document.getElementById('bp-diastolic').value = p.dia;
-            document.getElementById('bmi').value = p.bmi;
-            document.getElementById('ldl').value = p.ldl;
-            document.getElementById('tg').value  = p.tg;
+            if (p.generalAdvice) {           // Case 9: no patient, just the general advice card
+                showGeneralAdvice();
+                showToast('Loaded ' + p.label);
+                return;
+            }
+            const v = x => (x === undefined || x === null) ? '' : x;   // fields a case leaves out stay blank
+            patientAgeEl.value = v(p.age);
+            patientSexEl.value = v(p.sex);
+            document.getElementById('bp-systolic').value  = v(p.sys);
+            document.getElementById('bp-diastolic').value = v(p.dia);
+            document.getElementById('bmi').value = v(p.bmi);
+            document.getElementById('ldl').value = v(p.ldl);
+            document.getElementById('tg').value  = v(p.tg);
             syncConditionalGroups();   // show women-only / diabetes rows before ticking them
-            p.ticks.forEach(id => { document.getElementById(id).checked = true; });
+            (p.ticks || []).forEach(id => { document.getElementById(id).checked = true; });
             syncConditionalGroups();
-            clinicalNotesEl.value = p.notes;
+            clinicalNotesEl.value = v(p.notes);
             renderNotesRecognised();
             syncBmiRow();
             syncBpLabel();
