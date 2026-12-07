@@ -349,6 +349,9 @@
         .advice-text { font-size: 0.92rem; color: #333; line-height: 1.45; }
         .advice-source { font-size: 0.75rem; color: #888; margin-top: 4px; }
         .result-process-note { font-style: italic; color: #777; margin-top: 8px; }
+        .multi-result-pill--alt { background: #fef3c7; color: #92400e; }
+        .multi-result-pill--alt .alt-label { font-weight: 700; margin-right: 2px; }
+        .multi-result-pill--alt .alt-or { font-weight: 400; font-style: italic; opacity: 0.8; margin: 0 2px; }
 
         /* Notes box: recognised terms + reference */
         .notes-recognised { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 0.78rem; }
@@ -1228,6 +1231,7 @@
         const apiBase = '/api';
         let allRequests = [];
         let cachedRiskFacts = null; // populated when Risk Level is run; reused by treatment/unique DPs
+        let DP_META = {};           // dp name (lowercase) → { alternatives: [[option, …], …] }
 
         // DOM elements
         const catRiskBtnEl       = document.getElementById('catRiskBtn');
@@ -1302,6 +1306,11 @@
                 if (response.ok) {
                     allRequests = await response.json();
                 }
+                // Alternatives per DP (DPS "in_contention" groups), written by tools/convert-dps.ps1
+                try {
+                    const meta = await fetch('medai2-dp-meta.json');
+                    if (meta.ok) DP_META = await meta.json();
+                } catch { /* no alternatives: every YES is shown on its own */ }
             } catch (error) {
                 console.error('Error initializing medai2 decision problems:', error);
             }
@@ -1691,8 +1700,32 @@
             return runSingleDp(dp, patientData);
         }
 
+        // Options the DPS marks as alternatives ("in_contention": the guideline means one OR the
+        // other) are merged into a single "One of: A or B" item when two or more come back YES,
+        // placed where the first of them was. Other YES items are left as they are.
+        function mergeAlternatives(dp, yesItems) {
+            const groups = (DP_META[(dp.name || '').toLowerCase().trim()] || {}).alternatives || [];
+            if (groups.length === 0) return yesItems;
+            const groupOf = key => groups.findIndex(g => g.some(o => o.toLowerCase() === key));
+            const out = [], seen = new Set();
+            for (const it of yesItems) {
+                const gi = groupOf(it.key);
+                if (gi < 0) { out.push(it); continue; }
+                if (seen.has(gi)) continue;
+                const members = yesItems.filter(x => groupOf(x.key) === gi);
+                seen.add(gi);
+                if (members.length < 2) { out.push(it); continue; }
+                out.push({ key: it.key, alternatives: members.map(m => m.label),
+                           explanation: members.map(m => m.explanation).find(e => scrubExplanation(e)) || '' });
+            }
+            return out;
+        }
+
         // Guideline process notes shown under a DP's result (keyed by dp.name lowercased).
         const DP_RESULT_NOTES = {
+            'cvd risk category':
+                'Category from ESC 2021 Table 4. For apparently healthy people (no ASCVD, diabetes, CKD or FH) ' +
+                'it depends on 10-year risk: estimate with SCORE2 under 70, or SCORE2-OP from 70 (recs 3.2.3.1, 3.2.3.2).',
             'bp classification and hypertension diagnosis':
                 'Category is set by the higher of systolic and diastolic office BP (ESC 2021 Table 12). ' +
                 'Confirm a hypertension diagnosis with repeated office readings over more than one visit, ' +
@@ -1729,10 +1762,13 @@
             const data = outcome.value;
 
             if (data.isMultiResult) {
-                const pills = data.yesItems.length > 0
-                    ? data.yesItems.map(it => `
+                const items = mergeAlternatives(dp, data.yesItems);
+                const pills = items.length > 0
+                    ? items.map(it => `
                         <div class="multi-result-list">
-                            <span class="multi-result-pill">${escapeHtml(it.label)}</span>
+                            ${it.alternatives
+                                ? `<span class="multi-result-pill multi-result-pill--alt"><span class="alt-label">One of:</span> ${it.alternatives.map(escapeHtml).join(' <span class="alt-or">or</span> ')}</span>`
+                                : `<span class="multi-result-pill">${escapeHtml(it.label)}</span>`}
                         </div>
                         ${scrubExplanation(it.explanation) ? `<div class="result-explanation">${formatExplanation(it.explanation)}</div>` : ''}`
                     ).join('')
@@ -1783,7 +1819,7 @@
             const tellMore = prediction === 'MAYBE'
                 ? buildTellUsMore(dp, evaluatedFacts) : '';
 
-            const concl = extractConclusion(explanation, dp, prediction);
+            const concl = extractConclusion(explanation, dp, prediction, data.resolvedQuery);
             card.innerHTML = `
                 <div class="result-query">${escapeHtml(dp.name)}</div>
                 <div class="result-answer ${answerClass}"><strong>${escapeHtml(concl.label)}</strong></div>
@@ -1801,8 +1837,21 @@
             'very_high_risk':       'Very High Risk',
             'high_risk':            'High Risk',
             'moderate_risk':        'Moderate Risk',
-            'low_to_high_risk':     'Low to High Risk',
-            'low_to_very_high_risk':'Low to Very High Risk',
+            // medai2 DP16 (ESC 2021 Table 12)
+            'optimal_bp':           'Optimal BP',
+            'normal_bp':            'Normal BP',
+            'high_normal_bp':       'High-normal BP',
+            'grade_1_hypertension': 'Grade 1 hypertension',
+            'grade_2_hypertension': 'Grade 2 hypertension',
+            'grade_3_hypertension': 'Grade 3 hypertension',
+            // medai2 DP21 HbA1c target
+            'hba1c_target_standard': 'Standard HbA1c target (<7.0%)',
+            'hba1c_target_relaxed':  'Relaxed (less stringent) HbA1c target',
+            'hba1c_target_strict':   'Strict HbA1c target (≤6.5%)',
+            // medai2 DP2 (ESC 2021 Table 4)
+            'low_to_moderate_risk': 'Moderate Risk',
+            'low_to_high_risk':     'Low to High Risk (estimate 10-year risk with SCORE2)',
+            'low_to_very_high_risk':'Low to Very High Risk (estimate 10-year risk with SCORE2, or SCORE2-OP if 70+)',
             // ── CVD Risk Assessment ──────────────────────────────────────────
             'perform_systematic_cvd_risk_assessment':        'Perform Systematic CVD Risk Assessment',
             'do_not_perform_systematic_cvd_risk_assessment': 'No CVD Risk Assessment Needed',
@@ -1924,10 +1973,12 @@
         // Keys must match dp.name lowercased; values are ordered highest → lowest priority.
         // Medai2: only the DPS "contradictory" DPs (exactly one answer) use the priority waterfall.
         const DP_CONCLUSION_PRIORITY = {
-            'cvd risk category': [                               // DP2
+            'cvd risk category': [                               // DP2 (ESC 2021 Table 4)
                 'very_high_risk',
                 'high_risk',
                 'low_to_moderate_risk',
+                'low_to_very_high_risk',
+                'low_to_high_risk',
             ],
             'bp classification and hypertension diagnosis': [    // DP16
                 'grade_3_hypertension',
@@ -2212,6 +2263,7 @@
 
             // Medai2 DPS factors
             if (/post[- ]?menopaus/.test(t))                                        flags.add('postmenopausal');
+            if (/well[- ]controlled/.test(t))                                       flags.add('well_controlled_dm');
             if (/family\s+history\s+of\s+hypertension/.test(t))                    flags.add('family_history_of_hypertension');
             if (/self[- ]identified\s+black|\bblack\s+(?:patient|african|caribbean)/.test(t)) flags.add('self_identified_black');
             if (/south\s+asian|ethnic\s+(?:subgroup|minority)/.test(t))             flags.add('specific_ethnic_subgroup');
@@ -2377,6 +2429,8 @@
                 history:     history,
                 notes:       notes,
                 notesFlags:  parseNotesFlags(notes),
+                // Terms the notes explicitly negate ("no target organ damage")
+                notesNegFlags: new Set([...parseNotesFlags(notes, { keepNegated: true })].filter(f => !parseNotesFlags(notes).has(f))),
                 bmi:         document.getElementById('bmi').value         ? parseFloat(document.getElementById('bmi').value)         : null,
                 bpSystolic:  document.getElementById('bp-systolic').value  ? parseInt(document.getElementById('bp-systolic').value)  : null,
                 bpDiastolic: document.getElementById('bp-diastolic').value ? parseInt(document.getElementById('bp-diastolic').value) : null,
@@ -2858,11 +2912,29 @@
 
                         // Diabetes
                         'diabetes_type_1_2':           hasDiabetes,
-                        'type_2_dm':                   pd => hasT2Diabetes(pd) ? true : (hasDiabetes(pd) ? null : false),
+                        'type_2_dm':                   pd => hasT2Diabetes(pd) ? true : (hasT1Diabetes(pd) || !hasDiabetes(pd) ? false : null),
                         'long_duration_dm':            dmDuration('dm_long_standing', 'dm_recently_diagnosed', 'long_duration_dm'),
                         'early_after_dm_diagnosis':    dmDuration('dm_recently_diagnosed', 'dm_long_standing', 'early_after_dm_diagnosis'),
-                        'tod_present':                 notesOrFalse('tod'),
-                        'severe_tod':                  pd => fromNotes('severe_tod')(pd),
+                        // Target organ damage (Table 4). Severe TOD includes eGFR <45, so severe CKD counts.
+                        // No kidney disease, no albuminuria and no TOD in the notes → severe TOD is ruled
+                        // out (its criteria are mostly renal); plain TOD (e.g. retinopathy) is still asked.
+                        'tod_present':                 pd => fromNotes('tod')(pd) || fromNotes('severe_tod')(pd) || fromNotes('severe_ckd')(pd)
+                                                             || hasCKD(pd) || fromNotes('albuminuria')(pd) ? true
+                                                             : (pd.notesNegFlags && pd.notesNegFlags.has('tod') ? false : null),
+                        'severe_tod':                  pd => fromNotes('severe_tod')(pd) || fromNotes('severe_ckd')(pd) ? true
+                                                             : (hasCKD(pd) || fromNotes('albuminuria')(pd) || fromNotes('tod')(pd) ? null : false),
+                        // DP2 (Table 4) inputs
+                        'type_1_dm':                   pd => hasT1Diabetes(pd) ? true : (hasT2Diabetes(pd) || !hasDiabetes(pd) ? false : null),
+                        'moderate_ckd':                pd => fromNotes('moderate_ckd')(pd) ? true : (fromNotes('severe_ckd')(pd) || !hasCKD(pd) ? false : null),
+                        'severe_ckd':                  pd => fromNotes('severe_ckd')(pd) ? true : (fromNotes('moderate_ckd')(pd) || !hasCKD(pd) ? false : null),
+                        // "Well controlled, short-standing (e.g. <10 years)": long-standing box → no;
+                        // "well controlled" in the notes → yes; otherwise asked.
+                        'well_controlled_short_standing_dm': pd => ext('dm_long_standing')(pd) ? false
+                                                             : (fromNotes('well_controlled_dm')(pd) ? true : null),
+                        // Other ASCVD risk factors besides diabetes (form checkboxes)
+                        'additional_ascvd_risk_factors': pd => hasSmoking(pd) || hasHypertension(pd) || hasRaisedLipids(pd) || hasObesity(pd)
+                                                             || hasFamilyHx(pd) || hasFamilialHC(pd)
+                                                             || fromNotes('additional_ascvd_risk_factors')(pd) === true,
                         'metformin_contraindicated':   notesOrFalse('metformin_contraindicated'),
 
                         // Established disease
@@ -2972,6 +3044,9 @@
         // Used to propagate risk-level results into treatment DP fact resolution.
         function riskPredToFacts(prediction) {
             const p = (prediction || '').toLowerCase().trim().replace(/\s+/g, '_');
+            // medai2: "low to high" / "low to very high" (apparently healthy, Table 4) don't fix the
+            // category; it needs a SCORE2 estimate, so leave every risk fact unknown.
+            if (p === 'low_to_high_risk' || p === 'low_to_very_high_risk') return {};
             return {
                 very_high_risk:     p === 'very_high_risk',
                 high_risk:          p === 'high_risk',
@@ -3417,7 +3492,7 @@
         }
 
         // Returns { label, priorityNote } where priorityNote is a tiebreaker sentence or null.
-        function extractConclusion(rawExplanation, dp, prediction) {
+        function extractConclusion(rawExplanation, dp, prediction, resolvedQuery) {
             const _quoteChars = String.fromCharCode(34, 39, 8216, 8217, 8220, 8221);
             const wrap = (label, priorityNote = null) => ({ label, priorityNote });
 
@@ -3472,10 +3547,17 @@
             const conclusionKey = conclusionRaw ? conclusionRaw.toLowerCase().replace(/\s+/g, '_') : null;
             const complementaryOptions = safeParseJson(dp.complementaryOptionsJson, []);
             const predLower = (prediction || '').toLowerCase().trim();
-            const candidates = [conclusionKey, predLower, (dp.query||'').toLowerCase(), (complementaryOptions[0]||'').toLowerCase()];
+            // A YES from the priority waterfall is for resolvedQuery, so that IS the answer. Without it,
+            // never fall back to the DP's first option: that labelled e.g. a high-risk YES as
+            // "Very High Risk" whenever COGNICA's explanation didn't name the conclusion.
+            const resolved = (resolvedQuery || '').toLowerCase().trim();
+            const candidates = resolved
+                ? [resolved, conclusionKey]
+                : [conclusionKey, predLower, (dp.query||'').toLowerCase()];
             for (const c of candidates) {
                 if (c && CONCLUSION_LABELS[c]) return wrap(CONCLUSION_LABELS[c]);
             }
+            if (resolved) return wrap(resolved.replace(/_/g, ' ').replace(/^./, ch => ch.toUpperCase()));
             if (conclusionRaw) return wrap(conclusionRaw);
             if (predLower && !['yes','no','maybe','unknown',''].includes(predLower)) {
                 return wrap(predLower.replace(/_/g, ' '));
@@ -3571,13 +3653,23 @@
         bmiEl.addEventListener('input', checkBmiForObesity);
 
         // Auto-save patient form to localStorage on any change
+        // Any edit to the patient makes the stored "What's my risk?" answer stale: drop it, so
+        // treatment DPs never reuse the previous patient's risk category (they ask, or the risk
+        // card is run again).
+        function invalidateRiskCache() {
+            if (cachedRiskFacts === null) return;
+            cachedRiskFacts = null;
+            try { localStorage.removeItem('medai2_risk_facts'); } catch {}
+        }
+        const onPatientEdited = () => { invalidateRiskCache(); savePatientToStorage(); };
+
         [patientNameEl, patientAgeEl, patientSexEl, clinicalNotesEl,
          bpSysEl, bpDiaEl, bmiEl, document.getElementById('ldl'), document.getElementById('tg')].forEach(el => {
-            el.addEventListener('input',  savePatientToStorage);
-            el.addEventListener('change', savePatientToStorage);
+            el.addEventListener('input',  onPatientEdited);
+            el.addEventListener('change', onPatientEdited);
         });
         document.querySelectorAll('input[type="checkbox"][id^="cond-"], input[type="checkbox"][id^="risk-"], input[type="checkbox"][id^="hist-"], input[type="checkbox"][data-extra]')
-            .forEach(cb => cb.addEventListener('change', savePatientToStorage));
+            .forEach(cb => cb.addEventListener('change', onPatientEdited));
 
         // Show/hide the women-only and diabetes-detail rows
         patientSexEl.addEventListener('change', syncConditionalGroups);

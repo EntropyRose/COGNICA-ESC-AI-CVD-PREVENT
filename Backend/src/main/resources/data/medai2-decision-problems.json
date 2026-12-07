@@ -130,12 +130,14 @@
         "dpsType":  "contradictory",
         "inContention":  null,
         "query":  "",
-        "policyInCognicaDpCnl":  "IF established_ascvd THEN NOT low_to_moderate_risk\nIF diabetes_type_1_2 THEN NOT low_to_moderate_risk\nIF moderate_to_severe_renal_disease THEN NOT low_to_moderate_risk\nIF genetic_rarer_lipid_or_bp_disorder_incl_fh THEN NOT low_to_moderate_risk",
-        "originalPolicyInCognicaDpCnl":  "IF established_ascvd THEN NOT low_to_moderate_risk\nIF diabetes_type_1_2 THEN NOT low_to_moderate_risk\nIF moderate_to_severe_renal_disease THEN NOT low_to_moderate_risk\nIF genetic_rarer_lipid_or_bp_disorder_incl_fh THEN NOT low_to_moderate_risk",
+        "policyInCognicaDpCnl":  "IF established_ascvd THEN very_high_risk\nIF severe_ckd AND NOT diabetes_type_1_2 THEN very_high_risk\nIF type_2_dm AND severe_tod THEN very_high_risk\nIF type_1_dm AND age_over_40 AND severe_tod THEN very_high_risk\nIF moderate_ckd AND NOT diabetes_type_1_2 AND NOT established_ascvd THEN high_risk\nIF familial_hypercholesterolaemia AND NOT established_ascvd AND NOT severe_ckd AND NOT severe_tod THEN high_risk\nIF type_2_dm AND NOT established_ascvd AND NOT severe_tod AND NOT well_controlled_short_standing_dm THEN high_risk\nIF type_2_dm AND NOT established_ascvd AND NOT severe_tod AND tod_present THEN high_risk\nIF type_2_dm AND NOT established_ascvd AND NOT severe_tod AND additional_ascvd_risk_factors THEN high_risk\nIF type_1_dm AND age_over_40 AND NOT established_ascvd AND NOT severe_tod AND NOT well_controlled_short_standing_dm THEN high_risk\nIF type_1_dm AND age_over_40 AND NOT established_ascvd AND NOT severe_tod AND tod_present THEN high_risk\nIF type_1_dm AND age_over_40 AND NOT established_ascvd AND NOT severe_tod AND additional_ascvd_risk_factors THEN high_risk\nIF type_2_dm AND well_controlled_short_standing_dm AND NOT tod_present AND NOT additional_ascvd_risk_factors AND NOT established_ascvd AND NOT familial_hypercholesterolaemia AND NOT ckd_renal_disease THEN low_to_moderate_risk\nIF type_1_dm AND age_over_40 AND well_controlled_short_standing_dm AND NOT tod_present AND NOT additional_ascvd_risk_factors AND NOT established_ascvd AND NOT familial_hypercholesterolaemia AND NOT ckd_renal_disease THEN low_to_moderate_risk\nIF NOT established_ascvd AND NOT diabetes_type_1_2 AND NOT ckd_renal_disease AND NOT familial_hypercholesterolaemia AND age_under_50 THEN low_to_high_risk\nIF NOT established_ascvd AND NOT diabetes_type_1_2 AND NOT ckd_renal_disease AND NOT familial_hypercholesterolaemia AND NOT age_under_50 THEN low_to_very_high_risk",
+        "originalPolicyInCognicaDpCnl":  "IF established_ascvd THEN very_high_risk\nIF severe_ckd AND NOT diabetes_type_1_2 THEN very_high_risk\nIF (type_2_dm OR (type_1_dm AND age_over_40)) AND severe_tod THEN very_high_risk\nIF moderate_ckd AND NOT diabetes_type_1_2 AND NOT established_ascvd THEN high_risk\nIF familial_hypercholesterolaemia AND NOT established_ascvd AND NOT severe_ckd AND NOT severe_tod THEN high_risk\nIF (type_2_dm OR (type_1_dm AND age_over_40)) AND NOT established_ascvd AND NOT severe_tod AND (NOT well_controlled_short_standing_dm OR tod_present OR additional_ascvd_risk_factors) THEN high_risk\nIF (type_2_dm OR (type_1_dm AND age_over_40)) AND well_controlled_short_standing_dm AND NOT tod_present AND NOT additional_ascvd_risk_factors AND NOT established_ascvd AND NOT familial_hypercholesterolaemia AND NOT ckd_renal_disease THEN low_to_moderate_risk\nIF NOT established_ascvd AND NOT diabetes_type_1_2 AND NOT ckd_renal_disease AND NOT familial_hypercholesterolaemia AND age_under_50 THEN low_to_high_risk\nIF NOT established_ascvd AND NOT diabetes_type_1_2 AND NOT ckd_renal_disease AND NOT familial_hypercholesterolaemia AND NOT age_under_50 THEN low_to_very_high_risk",
         "complementaryOptionsJson":  [
-                                         "low_to_moderate_risk",
+                                         "very_high_risk",
                                          "high_risk",
-                                         "very_high_risk"
+                                         "low_to_moderate_risk",
+                                         "low_to_high_risk",
+                                         "low_to_very_high_risk"
                                      ],
         "factsJson":  [
                           {
@@ -155,7 +157,7 @@
                               "internalSourceDp":  null
                           },
                           {
-                              "fact":  "moderate_to_severe_renal_disease",
+                              "fact":  "type_2_dm",
                               "factHold":  false,
                               "factType":  "external",
                               "rpSource":  null,
@@ -163,7 +165,87 @@
                               "internalSourceDp":  null
                           },
                           {
-                              "fact":  "genetic_rarer_lipid_or_bp_disorder_incl_fh",
+                              "fact":  "type_1_dm",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "age_over_40",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "age_under_50",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "ckd_renal_disease",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "moderate_ckd",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "severe_ckd",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "familial_hypercholesterolaemia",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "tod_present",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "severe_tod",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "well_controlled_short_standing_dm",
+                              "factHold":  false,
+                              "factType":  "external",
+                              "rpSource":  null,
+                              "factStatus":  "unknown",
+                              "internalSourceDp":  null
+                          },
+                          {
+                              "fact":  "additional_ascvd_risk_factors",
                               "factHold":  false,
                               "factType":  "external",
                               "rpSource":  null,

@@ -1,0 +1,100 @@
+{
+    "cvd risk assessment and screening":  {
+                                              "dp":  "DP1",
+                                              "alternatives":  [
+                                                                   [
+                                                                       "systematic_CVD_risk_assessment",
+                                                                       "opportunistic_CVD_risk_assessment"
+                                                                   ]
+                                                               ]
+                                          },
+    "risk modifiers":  {
+                           "dp":  "DP4",
+                           "alternatives":  [
+                                                [
+                                                    "CAC_scoring",
+                                                    "carotid_ultrasound_plaque_detection"
+                                                ]
+                                            ]
+                       },
+    "lipid management in ckd stage 3-5":  {
+                                              "dp":  "DP15",
+                                              "alternatives":  [
+                                                                   [
+                                                                       "statin_or_statin_ezetimibe",
+                                                                       "do_not_commence_statin"
+                                                                   ]
+                                                               ]
+                                          },
+    "antihypertensive drug regimen":  {
+                                          "dp":  "DP19",
+                                          "alternatives":  [
+                                                               [
+                                                                   "monotherapy",
+                                                                   "two_drug_combination",
+                                                                   "three_drug_combination"
+                                                               ],
+                                                               [
+                                                                   "add_spironolactone",
+                                                                   "add_alternative_fourth_drug"
+                                                               ]
+                                                           ]
+                                      },
+    "antithrombotic therapy":  {
+                                   "dp":  "DP23",
+                                   "alternatives":  [
+                                                        [
+                                                            "aspirin",
+                                                            "clopidogrel"
+                                                        ]
+                                                    ]
+                               },
+    "management of symptomatic hfref":  {
+                                            "dp":  "DP26",
+                                            "alternatives":  [
+                                                                 [
+                                                                     "ACE_inhibitor",
+                                                                     "sacubitril_valsartan",
+                                                                     "ARB"
+                                                                 ]
+                                                             ]
+                                        },
+    "secondary prevention in cerebrovascular disease":  {
+                                                            "dp":  "DP27",
+                                                            "alternatives":  [
+                                                                                 [
+                                                                                     "anticoagulant",
+                                                                                     "aspirin",
+                                                                                     "dipyridamole_plus_aspirin",
+                                                                                     "clopidogrel"
+                                                                                 ]
+                                                                             ]
+                                                        },
+    "best medical therapy in lead":  {
+                                         "dp":  "DP28",
+                                         "alternatives":  [
+                                                              [
+                                                                  "supervised_exercise_training",
+                                                                  "non_supervised_exercise_training"
+                                                              ]
+                                                          ]
+                                     },
+    "bp target":  {
+                      "dp":  "DP31",
+                      "alternatives":  [
+                                           [
+                                               "SBP_target_age_18_69",
+                                               "SBP_target_age_70_plus"
+                                           ]
+                                       ]
+                  },
+    "ldl-c goal":  {
+                       "dp":  "DP33",
+                       "alternatives":  [
+                                            [
+                                                "LDL_C_goal_very_high_risk",
+                                                "LDL_C_goal_high_risk"
+                                            ]
+                                        ]
+                   }
+}

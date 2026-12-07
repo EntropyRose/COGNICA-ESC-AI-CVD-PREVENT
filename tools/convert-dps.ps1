@@ -46,6 +46,47 @@ $dp16Rules = @(
     @{ opt = 'optimal_BP';           any = @();                          none = @('SBP_ge_120','DBP_ge_80') }
 )
 
+# DP2 (CVD risk category): the DPS only encodes rec 3.2.3.4 as arguments AGAINST
+# low_to_moderate_risk, so it can never name a category. Replaced with ESC 2021
+# Table 4 ("Patient categories and associated CVD risk"). Higher category wins:
+# each lower rule excludes the conditions that lead to a higher one.
+#  - Apparently healthy (no ASCVD, DM, CKD, FH): the category needs SCORE2 / SCORE2-OP,
+#    so the answer is the Table 4 range (low-to-high <50; low-to-very-high 50+).
+#  - DM rows apply to type 2 DM, and type 1 DM above 40. Type 1 DM under 40 is not
+#    covered by Table 4, so no rule fires (answer stays open).
+#  - "Moderate risk" (well-controlled short-standing DM) maps to low_to_moderate_risk,
+#    the option downstream DPs use for "low/moderate risk" (e.g. rec 4.9.6).
+# Each entry: readable rule (as in the write-up) -> rules after OR-expansion, produced by
+# Backend RuleTransformer.transformPolicyText (verified identical).
+$dp2Options = @('very_high_risk', 'high_risk', 'low_to_moderate_risk', 'low_to_high_risk', 'low_to_very_high_risk')
+$dp2Facts = @('established_ascvd', 'diabetes_type_1_2', 'type_2_dm', 'type_1_dm', 'age_over_40', 'age_under_50',
+              'ckd_renal_disease', 'moderate_ckd', 'severe_ckd', 'familial_hypercholesterolaemia',
+              'tod_present', 'severe_tod', 'well_controlled_short_standing_dm', 'additional_ascvd_risk_factors')
+$dmT = 'NOT established_ascvd AND NOT diabetes_type_1_2 AND NOT ckd_renal_disease AND NOT familial_hypercholesterolaemia'
+$dp2Rules = [ordered]@{
+    'IF established_ascvd THEN very_high_risk' = @('IF established_ascvd THEN very_high_risk')
+    'IF severe_ckd AND NOT diabetes_type_1_2 THEN very_high_risk' = @('IF severe_ckd AND NOT diabetes_type_1_2 THEN very_high_risk')
+    'IF (type_2_dm OR (type_1_dm AND age_over_40)) AND severe_tod THEN very_high_risk' = @(
+        'IF type_2_dm AND severe_tod THEN very_high_risk',
+        'IF type_1_dm AND age_over_40 AND severe_tod THEN very_high_risk')
+    'IF moderate_ckd AND NOT diabetes_type_1_2 AND NOT established_ascvd THEN high_risk' = @(
+        'IF moderate_ckd AND NOT diabetes_type_1_2 AND NOT established_ascvd THEN high_risk')
+    'IF familial_hypercholesterolaemia AND NOT established_ascvd AND NOT severe_ckd AND NOT severe_tod THEN high_risk' = @(
+        'IF familial_hypercholesterolaemia AND NOT established_ascvd AND NOT severe_ckd AND NOT severe_tod THEN high_risk')
+    'IF (type_2_dm OR (type_1_dm AND age_over_40)) AND NOT established_ascvd AND NOT severe_tod AND (NOT well_controlled_short_standing_dm OR tod_present OR additional_ascvd_risk_factors) THEN high_risk' = @(
+        'IF type_2_dm AND NOT established_ascvd AND NOT severe_tod AND NOT well_controlled_short_standing_dm THEN high_risk',
+        'IF type_2_dm AND NOT established_ascvd AND NOT severe_tod AND tod_present THEN high_risk',
+        'IF type_2_dm AND NOT established_ascvd AND NOT severe_tod AND additional_ascvd_risk_factors THEN high_risk',
+        'IF type_1_dm AND age_over_40 AND NOT established_ascvd AND NOT severe_tod AND NOT well_controlled_short_standing_dm THEN high_risk',
+        'IF type_1_dm AND age_over_40 AND NOT established_ascvd AND NOT severe_tod AND tod_present THEN high_risk',
+        'IF type_1_dm AND age_over_40 AND NOT established_ascvd AND NOT severe_tod AND additional_ascvd_risk_factors THEN high_risk')
+    'IF (type_2_dm OR (type_1_dm AND age_over_40)) AND well_controlled_short_standing_dm AND NOT tod_present AND NOT additional_ascvd_risk_factors AND NOT established_ascvd AND NOT familial_hypercholesterolaemia AND NOT ckd_renal_disease THEN low_to_moderate_risk' = @(
+        'IF type_2_dm AND well_controlled_short_standing_dm AND NOT tod_present AND NOT additional_ascvd_risk_factors AND NOT established_ascvd AND NOT familial_hypercholesterolaemia AND NOT ckd_renal_disease THEN low_to_moderate_risk',
+        'IF type_1_dm AND age_over_40 AND well_controlled_short_standing_dm AND NOT tod_present AND NOT additional_ascvd_risk_factors AND NOT established_ascvd AND NOT familial_hypercholesterolaemia AND NOT ckd_renal_disease THEN low_to_moderate_risk')
+    "IF $dmT AND age_under_50 THEN low_to_high_risk" = @("IF $dmT AND age_under_50 THEN low_to_high_risk")
+    "IF $dmT AND NOT age_under_50 THEN low_to_very_high_risk" = @("IF $dmT AND NOT age_under_50 THEN low_to_very_high_risk")
+}
+
 $out = New-Object System.Collections.Generic.List[object]
 $report = New-Object System.Collections.Generic.List[string]
 
@@ -128,6 +169,18 @@ foreach ($dp in $src.dps) {
         }
         $report.Add("DP16: no arguments in DPS - added 6 rules from ESC 2021 Table 12 (office BP categories)")
     }
+    $dpOptions = @($dp.options)
+    if ($dp.id -eq 'DP2') {
+        # Replace the DPS arguments (see $dp2Rules above for why)
+        $lines.Clear()
+        foreach ($k in $dp2Rules.Keys) { $lines.Add($k); $expansions[$k] = $dp2Rules[$k] }
+        $facts = [ordered]@{}
+        foreach ($f in $dp2Facts) {
+            $facts[$f] = [ordered]@{ fact = $f; factHold = $false; factType = 'external'; rpSource = $null; factStatus = 'unknown'; internalSourceDp = $null }
+        }
+        $dpOptions = $dp2Options
+        $report.Add("DP2: DPS arguments replaced by $($dp2Rules.Count) rules from ESC 2021 Table 4 (patient risk categories)")
+    }
     if ($dp.priorities.Count -gt 0) {
         $report.Add("$($dp.id): priorities not encoded in policy: " + (($dp.priorities | ForEach-Object { $_.rule }) -join '; '))
     }
@@ -139,8 +192,8 @@ foreach ($dp in $src.dps) {
     # Drop only options whose every argument was unconditional (now general advice).
     # Options with no argument at all in the DPS are kept as they are.
     $adviceOnly = @($dpAdvice | ForEach-Object { $_.option } | Where-Object { -not $optionsWithRules.Contains($_) })
-    $options = @($dp.options | Where-Object { $adviceOnly -notcontains $_ })
-    $dropped = @($dp.options | Where-Object { $adviceOnly -contains $_ })
+    $options = @($dpOptions | Where-Object { $adviceOnly -notcontains $_ })
+    $dropped = @($dpOptions | Where-Object { $adviceOnly -contains $_ })
     if ($dropped.Count -gt 0) { $report.Add("$($dp.id): options with no conditional rule dropped: $($dropped -join ', ')") }
 
     $original = $lines -join "`n"
@@ -175,4 +228,22 @@ $json = ConvertTo-Json -InputObject $out.ToArray() -Depth 10
 $adviceDoc = [ordered]@{ guideline = $src.guideline.name; groups = $advice.ToArray() }
 [System.IO.File]::WriteAllText($AdviceOutFile, (ConvertTo-Json -InputObject $adviceDoc -Depth 10), (New-Object System.Text.UTF8Encoding($false)))
 "Wrote $(($advice | ForEach-Object { $_.items.Count } | Measure-Object -Sum).Sum) general-advice items to $AdviceOutFile"
+
+# Alternatives ("in_contention" groups): options that are "one of", not all together.
+# The store drops this field, so it goes in a static file next to the general advice,
+# keyed by DP name (lowercased) as the page looks DPs up by name.
+$metaFile = Join-Path (Split-Path -Parent $AdviceOutFile) 'medai2-dp-meta.json'
+$meta = [ordered]@{}
+foreach ($o in $out) {
+    if (-not $o.inContention) { continue }
+    # Plain string arrays: PS 5.1 serialises pipeline-wrapped arrays as {value, Count}.
+    $groups = New-Object System.Collections.Generic.List[object]
+    foreach ($g in $o.inContention) {
+        [string[]]$kept = @($g | Where-Object { $o.complementaryOptionsJson -contains $_ })
+        if ($kept.Count -ge 2) { $groups.Add($kept) }
+    }
+    if ($groups.Count -gt 0) { $meta[$o.name.ToLower()] = [ordered]@{ dp = $o.dpsId; alternatives = $groups.ToArray() } }
+}
+[System.IO.File]::WriteAllText($metaFile, (ConvertTo-Json -InputObject $meta -Depth 10), (New-Object System.Text.UTF8Encoding($false)))
+"Wrote alternatives for $($meta.Count) DPs to $metaFile"
 $report | ForEach-Object { "NOTE: $_" }
