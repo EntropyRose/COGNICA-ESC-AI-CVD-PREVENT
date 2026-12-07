@@ -1,0 +1,35 @@
+services:
+  app:
+    build: ./Backend
+    ports:
+      - "8080:8080"
+    environment:
+      DB_HOST: db
+      DB_USERNAME: cognica
+      DB_PASSWORD: changeme
+      COGNICA_USERNAME: ${COGNICA_USERNAME:-}
+      COGNICA_PASSWORD: ${COGNICA_PASSWORD:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: on-failure
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: rootchangeme
+      MYSQL_USER: cognica
+      MYSQL_PASSWORD: changeme
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./schema:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-prootchangeme"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    ports:
+      - "3306:3306"
+
+volumes:
+  mysql_data:
