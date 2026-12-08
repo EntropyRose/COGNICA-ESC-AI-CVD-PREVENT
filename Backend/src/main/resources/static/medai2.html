@@ -1752,6 +1752,14 @@
             console.log(`[DP] "${dp.name}" → sending ${trimmedFacts.length} facts (${knownFacts.length} resolved):`,
                 knownFacts.map(f => `${f.fact}=${f.factStatus}`));
 
+            // Multi-answer DPs: COGNICA treats every option in complementaryOptions as a rival, so
+            // when two recommendations both apply (e.g. ECG and renal tests for grade 2 HTN) it
+            // answers MAYBE ("supports equally strongly the complementary conclusion") for each.
+            // Each option is an independent recommendation here, so ask about it on its own.
+            const sentOptions = NON_COMPLEMENTARY_DPS.has((dp.name || '').toLowerCase().trim()) && query
+                ? [query]
+                : complementaryOptions;
+
             const response = await fetch(`${apiBase}/predict`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -1759,7 +1767,7 @@
                     actionType: 'getPrediction',
                     policyInCognicaDPCNL: policy,
                     query: query,
-                    complementaryOptions: complementaryOptions,
+                    complementaryOptions: sentOptions,
                     facts: trimmedFacts
                 })
             });
@@ -1771,7 +1779,7 @@
                     actionType: 'getPrediction',
                     policyInCognicaDPCNL: policy,
                     query: query,
-                    complementaryOptions: complementaryOptions,
+                    complementaryOptions: sentOptions,
                     facts: trimmedFacts
                 }, null, 2));
                 throw new Error(`HTTP ${response.status}: ${errBody}`);
