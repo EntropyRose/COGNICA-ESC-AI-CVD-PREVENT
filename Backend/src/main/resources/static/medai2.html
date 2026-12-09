@@ -1230,6 +1230,13 @@
                             <input type="number" id="tg" step="0.1" min="0" placeholder="mmol/L">
                         </div>
                     </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="score2">SCORE2 / SCORE2-OP 10-year risk</label>
+                            <input type="number" id="score2" step="0.1" min="0" max="100" placeholder="%">
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Clinical Notes Section -->
@@ -1881,7 +1888,9 @@
         const DP_RESULT_NOTES = {
             'cvd risk category':
                 'Category from ESC 2021 Table 4. For apparently healthy people (no ASCVD, diabetes, CKD or FH) ' +
-                'it depends on 10-year risk: estimate with SCORE2 under 70, or SCORE2-OP from 70 (recs 3.2.3.1, 3.2.3.2).',
+                'it is set by the 10-year risk from SCORE2 (under 70) or SCORE2-OP (70+), using the age-specific ' +
+                'cut-offs in Table 5: under 50 <2.5% / 2.5 to <7.5% / >=7.5%; 50-69 <5% / 5 to <10% / >=10%; ' +
+                '70+ <7.5% / 7.5 to <15% / >=15% for low-to-moderate / high / very high (recs 3.2.3.1, 3.2.3.2).',
             'bp classification and hypertension diagnosis':
                 'Category is set by the higher of systolic and diastolic office BP (ESC 2021 Table 12). ' +
                 'Confirm a hypertension diagnosis with repeated office readings over more than one visit, ' +
@@ -2078,9 +2087,9 @@
             'hba1c_target_relaxed':  'Relaxed (less stringent) HbA1c target',
             'hba1c_target_strict':   'Strict HbA1c target (≤6.5%)',
             // medai2 DP2 (ESC 2021 Table 4)
-            'low_to_moderate_risk': 'Moderate Risk',
+            'low_to_moderate_risk': 'Low-to-Moderate Risk',
             'low_to_high_risk':     'Low to High Risk (estimate 10-year risk with SCORE2)',
-            'low_to_very_high_risk':'Low to Very High Risk (estimate 10-year risk with SCORE2, or SCORE2-OP if 70+)',
+            'low_to_very_high_risk':'Low to Very High Risk (enter SCORE2, or SCORE2-OP if 70+, to set the category)',
             // ── CVD Risk Assessment ──────────────────────────────────────────
             'perform_systematic_cvd_risk_assessment':        'Perform Systematic CVD Risk Assessment',
             'do_not_perform_systematic_cvd_risk_assessment': 'No CVD Risk Assessment Needed',
@@ -2207,7 +2216,6 @@
                 'high_risk',
                 'low_to_moderate_risk',
                 'low_to_very_high_risk',
-                'low_to_high_risk',
             ],
             'bp classification and hypertension diagnosis': [    // DP16
                 'grade_3_hypertension',
@@ -2326,6 +2334,7 @@
                                  .filter(cb => cb.checked).map(cb => cb.value),
                 ldl:         document.getElementById('ldl').value,
                 tg:          document.getElementById('tg').value,
+                score2:      document.getElementById('score2').value,
             };
         }
 
@@ -2365,6 +2374,7 @@
                 });
                 document.getElementById('ldl').value = data.ldl || '';
                 document.getElementById('tg').value  = data.tg  || '';
+                document.getElementById('score2').value = data.score2 || '';
                 renderNotesRecognised();
                 syncConditionalGroups();
                 syncBmiRow();
@@ -2382,7 +2392,7 @@
             document.querySelectorAll('input[type="checkbox"][id^="risk-"]').forEach(cb => { cb.checked = false; });
             document.querySelectorAll('input[type="checkbox"][id^="hist-"]').forEach(cb => { cb.checked = false; });
             document.querySelectorAll('input[type="checkbox"][data-extra]').forEach(cb => { cb.checked = false; });
-            ['bmi','bp-systolic','bp-diastolic','ldl','tg'].forEach(id => {
+            ['bmi','bp-systolic','bp-diastolic','ldl','tg','score2'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.value = '';
             });
@@ -2663,6 +2673,8 @@
                 extras:      extras,
                 ldl:         numVal('ldl'),
                 tg:          numVal('tg'),
+                // SCORE2 (40-69) or SCORE2-OP (70+) 10-year CVD risk, % (ESC 2021 Table 5)
+                score2:      numVal('score2'),
                 name:        patientNameEl.value,
                 age:         patientAgeEl.value   ? parseInt(patientAgeEl.value)    : null,
                 sex:         patientSexEl.value,
@@ -3122,6 +3134,13 @@
                         'age_over_50':     ageOver(50),
                         'age_under_50':    ageUnder(50),
                         'age_under_70':    ageUnder(70),
+                        // DP2 inputs (ESC 2021 Table 5): SCORE2 / SCORE2-OP 10-year risk >= threshold; null if not entered
+                        'score2_entered':  pd => pd.score2 !== null && pd.score2 !== undefined,
+                        'score2_ge_2_5':   pd => pd.score2 == null ? null : pd.score2 >= 2.5,
+                        'score2_ge_5':     pd => pd.score2 == null ? null : pd.score2 >= 5,
+                        'score2_ge_7_5':   pd => pd.score2 == null ? null : pd.score2 >= 7.5,
+                        'score2_ge_10':    pd => pd.score2 == null ? null : pd.score2 >= 10,
+                        'score2_ge_15':    pd => pd.score2 == null ? null : pd.score2 >= 15,
                         'older_adult':     pd => age(pd) === null ? null : age(pd) >= 75 ? true : age(pd) < 65 ? false : null,
                         'postmenopausal':  pd => {
                             if (ext('postmenopausal')(pd) || fromNotes('postmenopausal')(pd)) return true;
@@ -3877,7 +3896,7 @@
         const onPatientEdited = () => { invalidateRiskCache(); savePatientToStorage(); syncCurrentSavedPatient(); };
 
         [patientNameEl, patientAgeEl, patientSexEl, clinicalNotesEl,
-         bpSysEl, bpDiaEl, bmiEl, document.getElementById('ldl'), document.getElementById('tg')].forEach(el => {
+         bpSysEl, bpDiaEl, bmiEl, document.getElementById('ldl'), document.getElementById('tg'), document.getElementById('score2')].forEach(el => {
             el.addEventListener('input',  onPatientEdited);
             el.addEventListener('change', onPatientEdited);
         });
@@ -4167,6 +4186,7 @@
             document.getElementById('bmi').value = v(p.bmi);
             document.getElementById('ldl').value = v(p.ldl);
             document.getElementById('tg').value  = v(p.tg);
+            document.getElementById('score2').value = v(p.score2);
             syncConditionalGroups();   // show women-only / diabetes rows before ticking them
             (p.ticks || []).forEach(id => { document.getElementById(id).checked = true; });
             syncConditionalGroups();

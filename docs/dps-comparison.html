@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Manual DPS vs ESC 2021 DPS</title>
+<style>
+  :root {
+    --surface: #ffffff; --page: #f6f6f4;
+    --text-primary: #191919; --text-secondary: #666666; --rule: #e6e6e6;
+    --manual: #f47230;   /* categorical slot 2 (orange) */
+    --esc: #257de0;      /* categorical slot 1 (blue)   */
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); font-family: "Segoe UI", system-ui, sans-serif; color: var(--text-primary); }
+  .sheet { width: 1600px; padding: 40px 48px 32px; }
+  h1 { font-size: 30px; margin: 0 0 4px; }
+  .sub { color: var(--text-secondary); font-size: 15px; margin: 0 0 22px; }
+  .legend { display: flex; gap: 22px; font-size: 14px; color: var(--text-primary); margin-bottom: 18px; }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .sw { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  .grid { display: grid; grid-template-columns: 640px 1fr; gap: 24px; }
+  .card { background: var(--surface); border-radius: 12px; padding: 22px 24px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  .card h2 { font-size: 17px; margin: 0 0 4px; }
+  .card .note { font-size: 12.5px; color: var(--text-secondary); margin: 0 0 16px; }
+
+  /* Paired bars: each metric is its own small chart scaled to its own max */
+  .metric { padding: 11px 0 13px; border-top: 1px solid var(--rule); }
+  .metric:first-of-type { border-top: none; }
+  .m-name { font-size: 14px; font-weight: 600; margin-bottom: 7px; display: flex; justify-content: space-between; }
+  .m-name em { font-style: normal; font-weight: 600; color: var(--text-secondary); font-size: 13px; }
+  .bar-row { display: grid; grid-template-columns: 64px 1fr 44px; align-items: center; gap: 10px; height: 20px; margin-top: 2px; }
+  .bar-row .who { font-size: 12px; color: var(--text-secondary); }
+  .track { position: relative; height: 14px; }
+  .bar { height: 14px; border-radius: 0 4px 4px 0; }
+  .val { font-size: 13.5px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* Coverage map */
+  table.map { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  table.map th { text-align: left; font-size: 12px; color: var(--text-secondary); font-weight: 600; padding: 0 0 8px; }
+  table.map td { padding: 6px 0; border-top: 1px solid var(--rule); vertical-align: middle; }
+  td.from { width: 300px; padding-right: 10px; }
+  td.arrow { width: 26px; color: var(--text-secondary); }
+  .chip { display: inline-block; border-radius: 6px; padding: 2px 8px; margin: 2px 4px 2px 0; font-size: 12.5px; white-space: nowrap; border: 1px solid; }
+  .chip.m { border-color: var(--manual); }
+  .chip.e { border-color: var(--esc); }
+  .chip b { font-weight: 700; margin-right: 4px; }
+  .new { margin-top: 18px; padding-top: 14px; border-top: 2px solid var(--rule); }
+  .new h3 { font-size: 14px; margin: 0 0 8px; }
+  .chip.e.solid { background: #eaf2fc; }
+  .foot { margin-top: 16px; font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+  .callouts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+  .callout { background: var(--page); border-radius: 8px; padding: 10px 12px; font-size: 12.5px; color: var(--text-primary); line-height: 1.4; }
+  .callout b { display: block; font-size: 13px; margin-bottom: 2px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Manual DPS vs ESC 2021 DPS</h1>
+  <p class="sub">The hand-built decision problems behind the original Medai site, compared with the DPS generated from the 2021 ESC Guidelines on CVD prevention (AI-CVD-PREVENT site).</p>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--manual)"></i>Manual DPS (clinical-decision-problems.json)</span>
+    <span><i class="sw" style="background:var(--esc)"></i>ESC 2021 DPS (medai2-decision-problems.json)</span>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Size of each DPS</h2>
+      <p class="note">Each row is its own scale, so compare the two bars within a row, not across rows.</p>
+      <div id="metrics"></div>
+      <div class="callouts">
+        <div class="callout"><b>3 contradictory DPs</b>Risk category, BP category and HbA1c target pick one answer; the rest can return several.</div>
+        <div class="callout"><b>13 unconditional recs</b>Shown as "General advice (applies to everyone)"; the manual DPS has none.</div>
+        <div class="callout"><b>7× more links</b>ESC DPs feed each other (e.g. LDL-C goal → statin choice).</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Topic coverage: where each manual DP went</h2>
+      <p class="note">Matched by topic. Every manual DP has a counterpart; several split into more specific ESC DPs.</p>
+      <table class="map">
+        <thead><tr><th>Manual DP</th><th></th><th>ESC 2021 DP(s)</th></tr></thead>
+        <tbody id="map"></tbody>
+      </table>
+      <div class="new">
+        <h3>New in the ESC DPS (no manual counterpart)</h3>
+        <div id="newOnly"></div>
+      </div>
+    </div>
+  </div>
+  <p class="foot">Counts from the app's data files. Options = possible answers; facts = distinct inputs a DP asks about; rules = guideline rules before OR-expansion; links = inputs that come from another DP's answer. DP7 (Diet and alcohol) has only unconditional rules, so it appears as General advice rather than a DP.</p>
+</div>
+
+<script>
+  const METRICS = [
+    { name: 'Decision problems', manual: 14,  esc: 32 },
+    { name: 'Answer options',    manual: 83,  esc: 133 },
+    { name: 'Distinct facts (inputs)', manual: 98, esc: 158 },
+    { name: 'Rules',             manual: 134, esc: 230 },
+    { name: 'Links between DPs', manual: 6,   esc: 42 },
+    { name: 'General advice items', manual: 0, esc: 13 },
+  ];
+  const ratio = m => m.manual ? '×' + (m.esc / m.manual).toFixed(1) : 'new';
+  document.getElementById('metrics').innerHTML = METRICS.map(m => {
+    const max = Math.max(m.manual, m.esc);
+    const row = (who, v, color) => `
+      <div class="bar-row" title="${m.name}: ${who} ${v}">
+        <span class="who">${who}</span>
+        <div class="track"><div class="bar" style="width:${max ? (v / max * 100) : 0}%;background:${color};${v ? '' : 'width:0'}"></div></div>
+        <span class="val">${v}</span>
+      </div>`;
+    return `<div class="metric">
+      <div class="m-name">${m.name}<em>${ratio(m)}</em></div>
+      ${row('Manual', m.manual, 'var(--manual)')}
+      ${row('ESC', m.esc, 'var(--esc)')}
+    </div>`;
+  }).join('');
+
+  const MAP = [
+    ['CVD Risk Assessment',                    [['DP1', 'CVD risk assessment & screening']]],
+    ['CVD Risk Estimation Method',             [['DP1', 'CVD risk assessment & screening']]],
+    ['Risk level',                             [['DP2', 'CVD risk category']]],
+    ['Hypertension Treatment',                 [['DP16', 'BP classification'], ['DP17', 'HMOD assessment'], ['DP18', 'Starting treatment'], ['DP19', 'Drug regimen'], ['DP31', 'BP target']]],
+    ['Pharmacological LDL-C Lowering',         [['DP11', 'LDL-C lowering <70'], ['DP13', 'Statins ≥70']]],
+    ['LDL-Cholesterol Treatment Intensification', [['DP33', 'LDL-C goal'], ['DP11', 'LDL-C lowering <70']]],
+    ['Dyslipidaemias in diabetes mellitus',    [['DP14', 'Lipid lowering in diabetes']]],
+    ['Diabetes Mellitus',                      [['DP20', 'Lifestyle in DM'], ['DP21', 'HbA1c target'], ['DP22', 'Glucose-lowering drugs']]],
+    ['Mental Health Support',                  [['DP9', 'Mental healthcare']]],
+    ['Antithrombotic Therapy',                 [['DP23', 'Antithrombotic therapy']]],
+    ['Coronary Heart Disease',                 [['DP25', 'Prevention in CAD']]],
+    ['Heart Failure',                          [['DP26', 'Symptomatic HFrEF']]],
+    ['Cerebrovascular disease',                [['DP27', 'Cerebrovascular disease']]],
+    ['Lower Extremity Arterial Disease',       [['DP28', 'Best medical therapy in LEAD']]],
+  ];
+  const chip = ([id, name], cls) => `<span class="chip ${cls}"><b>${id}</b>${name}</span>`;
+  document.getElementById('map').innerHTML = MAP.map(([from, to]) =>
+    `<tr><td class="from">${from}</td><td class="arrow">→</td><td>${to.map(t => chip(t, 'e')).join('')}</td></tr>`).join('');
+
+  const NEW_ONLY = [
+    ['DP3', 'Risk factors in healthy people'], ['DP4', 'Risk modifiers'], ['DP5', 'Specific clinical conditions'],
+    ['DP6', 'Physical activity'], ['DP8', 'Body weight'], ['DP10', 'Smoking'],
+    ['DP12', 'Hypertriglyceridaemia'], ['DP15', 'Lipids in CKD'], ['DP24', 'Cardiac rehabilitation'],
+    ['DP29', 'Medical therapy in CKD'], ['DP30', 'Atrial fibrillation'], ['DP32', 'Anti-inflammatory therapy'],
+    ['DP7', 'Diet & alcohol → General advice'],
+  ];
+  document.getElementById('newOnly').innerHTML = NEW_ONLY.map(t => chip(t, 'e solid')).join('');
+</script>
+</body>
+</html>
