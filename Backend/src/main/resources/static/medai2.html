@@ -3134,13 +3134,20 @@
                         'age_over_50':     ageOver(50),
                         'age_under_50':    ageUnder(50),
                         'age_under_70':    ageUnder(70),
-                        // DP2 inputs (ESC 2021 Table 5): SCORE2 / SCORE2-OP 10-year risk >= threshold; null if not entered
+                        // DP2 inputs (ESC 2021 Table 5): SCORE2 / SCORE2-OP 10-year risk vs threshold; null if not entered.
+                        // Both directions are positive facts: COGNICA reads an unknown fact as false, so a
+                        // 'NOT score2_ge_x' rule would fire with no SCORE2 entered.
                         'score2_entered':  pd => pd.score2 !== null && pd.score2 !== undefined,
                         'score2_ge_2_5':   pd => pd.score2 == null ? null : pd.score2 >= 2.5,
                         'score2_ge_5':     pd => pd.score2 == null ? null : pd.score2 >= 5,
                         'score2_ge_7_5':   pd => pd.score2 == null ? null : pd.score2 >= 7.5,
                         'score2_ge_10':    pd => pd.score2 == null ? null : pd.score2 >= 10,
                         'score2_ge_15':    pd => pd.score2 == null ? null : pd.score2 >= 15,
+                        'score2_lt_2_5':   pd => pd.score2 == null ? null : pd.score2 < 2.5,
+                        'score2_lt_5':     pd => pd.score2 == null ? null : pd.score2 < 5,
+                        'score2_lt_7_5':   pd => pd.score2 == null ? null : pd.score2 < 7.5,
+                        'score2_lt_10':    pd => pd.score2 == null ? null : pd.score2 < 10,
+                        'score2_lt_15':    pd => pd.score2 == null ? null : pd.score2 < 15,
                         'older_adult':     pd => age(pd) === null ? null : age(pd) >= 75 ? true : age(pd) < 65 ? false : null,
                         'postmenopausal':  pd => {
                             if (ext('postmenopausal')(pd) || fromNotes('postmenopausal')(pd)) return true;
