@@ -2266,14 +2266,21 @@
             return n;
         }
 
-        // Facts COGNICA names in a "depends on whether the assumption(s) "A", "B" holds" answer.
+        // Facts COGNICA treats as open assumptions in a MAYBE answer, either
+        //   'depends on whether the assumption(s) "A", "B" holds'  or
+        //   'the given fact(s) ... and the assumption(s), "A" supports ...'.
         // It prints them prettified ("Severe tod"), so compare as lower-case words.
         function assumptionsFromExplanation(exp) {
-            const m = (exp || '').match(/depends on whether the assumption\(s\)\s*(.+?)\s+holds/i);
-            if (!m) return [];
-            return (m[1].match(/[^"\u201C\u201D,]+/g) || [])
-                .map(x => x.trim().toLowerCase().replace(/_/g, ' '))
-                .filter(x => x && x !== 'and' && x !== 'or');
+            const names = [];
+            const re = /assumption\(s\)[,\s]*((?:[\s,]*(?:and\s+|or\s+)?["\u201C][^"\u201D]+["\u201D])+)/gi;
+            let m;
+            while ((m = re.exec(exp || '')) !== null) {
+                (m[1].match(/["\u201C][^"\u201D]+["\u201D]/g) || []).forEach(q => {
+                    const n = q.slice(1, -1).trim().toLowerCase().replace(/_/g, ' ');
+                    if (n && !names.includes(n)) names.push(n);
+                });
+            }
+            return names;
         }
 
         // Shows only unknown facts (true = already known, false = not relevant to ask about).
@@ -2285,6 +2292,8 @@
             const isNeeded = f => needed.has((f.fact || '').toLowerCase().replace(/_/g, ' ').trim());
             const display = (evaluatedFacts || []).filter(f => {
                 if (f.factStatus !== 'unknown') return false;
+                // SCORE2 bands come from the SCORE2 field, not a yes/no question.
+                if (/^score2_/.test(f.fact || '')) return false;
                 const canon = canonicalFactName(f.fact);
                 if (seen.has(canon)) return false;
                 seen.add(canon);
@@ -3759,6 +3768,10 @@
                 const _reEqual = new RegExp('supports equally strongly the (?:complimentary|complementary) conclusion[,\\s]+[' + _quoteChars + ']?([^' + _quoteChars + '\\.\\n]+)', 'i');
                 const mMain  = exp.match(_reMain);
                 const mEqual = exp.match(_reEqual);
+                // Either side resting on an open assumption means a missing input, not a tie:
+                // no priority pick; say what is missing and let Tell us more ask for it.
+                const needed = assumptionsFromExplanation(exp);
+                if (needed.length) return wrap('Unsure — depends on: ' + needed.join(', '));
                 if (mMain && mEqual) {
                     const toKey   = raw => raw.trim().toLowerCase().replace(/\s+/g, '_');
                     const toLabel = raw => CONCLUSION_LABELS[toKey(raw)] || raw.trim();
@@ -3788,10 +3801,6 @@
                     }
                     return wrap('Unsure — either ' + toLabel(mMain[1]) + ' or ' + toLabel(mEqual[1]));
                 }
-                // "Depends on whether the assumption(s) X holds": a missing input, not a tie.
-                // No priority pick here; say what is missing and let Tell us more ask for it.
-                const needed = assumptionsFromExplanation(exp);
-                if (needed.length) return wrap('Unsure — depends on: ' + needed.join(', '));
                 return wrap('Unsure');
             }
 
