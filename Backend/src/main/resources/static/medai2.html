@@ -1563,6 +1563,15 @@
                         const res = await runDp(dp, patientData);
                         prefetched.set(dp.id, { status: 'fulfilled', value: res });
                         (res.yesItems || []).forEach(it => { chainedFacts[it.key] = true; });
+                        // A settled "no" is passed on as false, so the next DP doesn't treat it as an
+                        // open assumption; options still waiting on an input stay unknown.
+                        if (res.isMultiResult) {
+                            const pendingKeys = new Set((res.pendingItems || []).map(it => it.key));
+                            safeParseJson(dp.complementaryOptionsJson, []).forEach(o => {
+                                const k = (o || '').toLowerCase().trim();
+                                if (!(k in chainedFacts) && !pendingKeys.has(k)) chainedFacts[k] = false;
+                            });
+                        }
                     } catch (e) {
                         prefetched.set(dp.id, { status: 'rejected', reason: e });
                     }
