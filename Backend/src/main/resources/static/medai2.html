@@ -1775,7 +1775,11 @@
                     policyInCognicaDPCNL: policy,
                     query: query,
                     complementaryOptions: sentOptions,
-                    facts: trimmedFacts
+                    // Only facts the form or "Tell us more" actually settled. COGNICA ignores
+                    // factStatus and reads factHold=false as "not", so an unknown fact sent as
+                    // false made every NOT-rule on it fire. Left out, it is an open assumption:
+                    // COGNICA answers MAYBE ("depends on whether ... holds") and the page asks.
+                    facts: knownFacts
                 })
             });
 
@@ -1984,7 +1988,7 @@
                               : prediction !== '' && prediction !== 'UNKNOWN' ? 'result-definitive' : '';
 
             const tellMore = prediction === 'MAYBE'
-                ? buildTellUsMore(dp, evaluatedFacts) : '';
+                ? buildTellUsMore(dp, evaluatedFacts, explanation) : '';
 
             const concl = extractConclusion(explanation, dp, prediction, data.resolvedQuery);
             card.innerHTML = `
@@ -2262,17 +2266,30 @@
             return n;
         }
 
+        // Facts COGNICA names in a "depends on whether the assumption(s) "A", "B" holds" answer.
+        // It prints them prettified ("Severe tod"), so compare as lower-case words.
+        function assumptionsFromExplanation(exp) {
+            const m = (exp || '').match(/depends on whether the assumption\(s\)\s*(.+?)\s+holds/i);
+            if (!m) return [];
+            return (m[1].match(/[^"\u201C\u201D,]+/g) || [])
+                .map(x => x.trim().toLowerCase().replace(/_/g, ' '))
+                .filter(x => x && x !== 'and' && x !== 'or');
+        }
+
         // Shows only unknown facts (true = already known, false = not relevant to ask about).
         // Deduplicates aliased fact names (e.g. "type 1 DM" and "type_1_diabetes_mellitus").
-        function buildTellUsMore(dp, evaluatedFacts) {
+        // Facts the answer actually depends on (from COGNICA's explanation) come first, marked.
+        function buildTellUsMore(dp, evaluatedFacts, explanation) {
             const seen = new Set();
+            const needed = new Set(assumptionsFromExplanation(explanation));
+            const isNeeded = f => needed.has((f.fact || '').toLowerCase().replace(/_/g, ' ').trim());
             const display = (evaluatedFacts || []).filter(f => {
                 if (f.factStatus !== 'unknown') return false;
                 const canon = canonicalFactName(f.fact);
                 if (seen.has(canon)) return false;
                 seen.add(canon);
                 return true;
-            });
+            }).sort((a, b) => isNeeded(b) - isNeeded(a));
             if (display.length === 0) return '';
 
             const questions = display.map(f => {
@@ -2282,7 +2299,7 @@
                     : '';
                 return `
                     <div class="tell-more-question" data-fact="${escapeHtml(f.fact)}">
-                        <span class="tell-more-label">${escapeHtml(f.fact.replace(/_/g, ' '))}</span>
+                        <span class="tell-more-label">${escapeHtml(f.fact.replace(/_/g, ' '))}${isNeeded(f) ? ' <em>(answer depends on this)</em>' : ''}</span>
                         <div class="tell-more-btns">
                             ${linkedBtn}
                             <button class="fact-btn" data-value="true">Yes</button>
@@ -3771,6 +3788,10 @@
                     }
                     return wrap('Unsure — either ' + toLabel(mMain[1]) + ' or ' + toLabel(mEqual[1]));
                 }
+                // "Depends on whether the assumption(s) X holds": a missing input, not a tie.
+                // No priority pick here; say what is missing and let Tell us more ask for it.
+                const needed = assumptionsFromExplanation(exp);
+                if (needed.length) return wrap('Unsure — depends on: ' + needed.join(', '));
                 return wrap('Unsure');
             }
 
