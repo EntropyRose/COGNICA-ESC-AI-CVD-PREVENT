@@ -688,6 +688,7 @@
         }
         .tell-more-rerun:hover { background: #6d5103; }
         .tell-more-rerun:disabled { opacity: 0.6; cursor: not-allowed; }
+        .multi-result-pill--pending { opacity: 0.75; border-style: dashed; }
 
         .error-detail {
             margin-top: 5px;
@@ -1814,6 +1815,7 @@
             );
 
             const yesItems = [];
+            const pendingItems = [];   // MAYBE only because an input is unknown: "depends on X"
             let evaluatedFacts = [];
             results.forEach((outcome, i) => {
                 if (outcome.status !== 'fulfilled' || outcome.value.hasError) return;
@@ -1827,10 +1829,17 @@
                         label:       CONCLUSION_LABELS[key] || options[i].replace(/[-_]/g, ' '),
                         explanation: outcome.value.cognicaSummaryExplanation || '',
                     });
+                } else if (pred.startsWith('MAYBE')) {
+                    const needed = assumptionsFromExplanation(outcome.value.cognicaSummaryExplanation || '');
+                    if (needed.length) {
+                        const key = (options[i] || '').toLowerCase().trim();
+                        pendingItems.push({ key, needed,
+                            label: CONCLUSION_LABELS[key] || options[i].replace(/[-_]/g, ' ') });
+                    }
                 }
             });
 
-            return { isMultiResult: true, yesItems, evaluatedFacts };
+            return { isMultiResult: true, yesItems, pendingItems, evaluatedFacts };
         }
 
         // For complementary DPs with a priority list, waterfall through options:
@@ -1932,6 +1941,13 @@
 
             if (data.isMultiResult) {
                 const items = mergeAlternatives(dp, data.yesItems);
+                // Options that could still apply once the missing inputs are answered.
+                const pending = data.pendingItems || [];
+                const pendingHtml = pending.map(it => `
+                        <div class="multi-result-list">
+                            <span class="multi-result-pill multi-result-pill--pending">Possible: ${escapeHtml(it.label)} (depends on: ${escapeHtml(it.needed.join(', '))})</span>
+                        </div>`).join('');
+                const neededText = pending.map(it => 'assumption(s) ' + it.needed.map(n => '"' + n + '"').join(', ')).join(' ');
                 const pills = items.length > 0
                     ? items.map(it => `
                         <div class="multi-result-list">
@@ -1941,11 +1957,14 @@
                         </div>
                         ${scrubExplanation(it.explanation) ? `<div class="result-explanation">${formatExplanation(it.explanation)}</div>` : ''}`
                     ).join('')
+                      + pendingHtml
                       // Open questions can unlock further recommendations even when some were found
-                      + buildTellUsMore(dp, data.evaluatedFacts || [])
-                    : `<div class="multi-result-none">No specific recommendations based on current patient data.</div>`
-                      + buildTellUsMore(dp, data.evaluatedFacts || []);
-                const answerLabel = data.yesItems.length > 0 ? 'Recommendations' : 'No Recommendations';
+                      + buildTellUsMore(dp, data.evaluatedFacts || [], neededText)
+                    : (pending.length ? pendingHtml
+                        : `<div class="multi-result-none">No specific recommendations based on current patient data.</div>`)
+                      + buildTellUsMore(dp, data.evaluatedFacts || [], neededText);
+                const answerLabel = data.yesItems.length > 0 ? 'Recommendations'
+                                  : pending.length ? 'Unsure — more information needed' : 'No Recommendations';
                 const answerCls   = data.yesItems.length > 0 ? 'result-definitive' : 'result-maybe';
                 card.innerHTML = `
                     <div class="result-query">${escapeHtml(dp.name)}</div>
