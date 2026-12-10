@@ -1,0 +1,653 @@
+{
+ "description": "Exact inputs entered into the Medai1 (clinical-query.html) and Medai2 (medai2.html) Clinical Query Assistant forms for the 30 Santos et al. 2026 vignettes, 9 Dec 2026. LDL-C and TG converted from mg/dL (Santos) to mmol/L (divide by 38.67 and 88.57). SCORE2 % is Santos calculator value; only used in the Medai2 SCORE2-fix run.",
+ "medai2_tell_us_more_answers": {
+  "21": {
+   "Moderate Ckd": "Yes",
+   "Severe Ckd": "No",
+   "Severe Tod": "Yes (also tried No)",
+   "Well Controlled Short Standing Dm": "No"
+  },
+  "22": {
+   "Moderate Ckd": "No",
+   "Severe Ckd": "Yes",
+   "Severe Tod": "Yes",
+   "Well Controlled Short Standing Dm": "No"
+  }
+ },
+ "cases": [
+  {
+   "vignette": 1,
+   "age": 44,
+   "sex": "male",
+   "bmi": 23.0,
+   "sbp": 114,
+   "dbp": 72,
+   "ldl_mmol_l": 2.84,
+   "tg_mmol_l": 0.99,
+   "score2_pct": 1.7,
+   "notes_field": "",
+   "medai1_checkboxes": [],
+   "medai2_checkboxes": []
+  },
+  {
+   "vignette": 2,
+   "age": 40,
+   "sex": "female",
+   "bmi": 23.8,
+   "sbp": 124,
+   "dbp": 75,
+   "ldl_mmol_l": 2.72,
+   "tg_mmol_l": 1.02,
+   "score2_pct": 1.5,
+   "notes_field": "",
+   "medai1_checkboxes": [
+    "cond-smoking"
+   ],
+   "medai2_checkboxes": [
+    "cond-smoking"
+   ]
+  },
+  {
+   "vignette": 3,
+   "age": 58,
+   "sex": "female",
+   "bmi": 29.9,
+   "sbp": 122,
+   "dbp": 77,
+   "ldl_mmol_l": 2.72,
+   "tg_mmol_l": 0.7,
+   "score2_pct": 3.1,
+   "notes_field": "eGFR 52 mL/min/1.73m2, coronary calcium score 0",
+   "medai1_checkboxes": [],
+   "medai2_checkboxes": []
+  },
+  {
+   "vignette": 4,
+   "age": 54,
+   "sex": "male",
+   "bmi": 23.0,
+   "sbp": 118,
+   "dbp": 60,
+   "ldl_mmol_l": 2.84,
+   "tg_mmol_l": 0.99,
+   "score2_pct": 3.4,
+   "notes_field": "",
+   "medai1_checkboxes": [],
+   "medai2_checkboxes": []
+  },
+  {
+   "vignette": 5,
+   "age": 63,
+   "sex": "female",
+   "bmi": 20.5,
+   "sbp": 107,
+   "dbp": 58,
+   "ldl_mmol_l": 3.15,
+   "tg_mmol_l": 1.4,
+   "score2_pct": 3.5,
+   "notes_field": "",
+   "medai1_checkboxes": [
+    "risk-lipids"
+   ],
+   "medai2_checkboxes": [
+    "risk-lipids",
+    "hist-af"
+   ]
+  },
+  {
+   "vignette": 6,
+   "age": 41,
+   "sex": "female",
+   "bmi": 25.7,
+   "sbp": 146,
+   "dbp": 85,
+   "ldl_mmol_l": 4.89,
+   "tg_mmol_l": 1.6,
+   "score2_pct": 4.1,
+   "notes_field": "",
+   "medai1_checkboxes": [
+    "cond-smoking",
+    "cond-hypertension",
+    "risk-lipids"
+   ],
+   "medai2_checkboxes": [
+    "cond-smoking",
+    "cond-hypertension",
+    "risk-lipids"
+   ]
+  },
+  {
+   "vignette": 7,
+   "age": 48,
+   "sex": "male",
+   "bmi": 28.2,
+   "sbp": 161,
+   "dbp": 102,
+   "ldl_mmol_l": 3.85,
+   "tg_mmol_l": 2.22,
+   "score2_pct": 6.0,
+   "notes_field": "",
+   "medai1_checkboxes": [
+    "cond-hypertension",
+    "risk-lipids"
+   ],
+   "medai2_checkboxes": [
+    "cond-hypertension",
+    "risk-lipids"
+   ]
+  },
+  {
+   "vignette": 8,
+   "age": 57,
+   "sex": "female",
+   "bmi": 21.5,
+   "sbp": 120,
+   "dbp": 63,
+   "ldl_mmol_l": 3.08,
+   "tg_mmol_l": 1.4,
+   "score2_pct": 5.1,
+   "notes_field": "",
+   "medai1_checkboxes": [
+    "cond-smoking",
+    "risk-lipids"
+   ],
+   "medai2_checkboxes": [
+    "cond-smoking",
+    "risk-lipids"
+   ]
+  },
+  {
+   "vignette": 9,
+   "age": 52,
+   "sex": "male",
+   "bmi": 23.0,
+   "sbp": 130,
+   "dbp": 89,
+   "ldl_mmol_l": 4.32,
+   "tg_mmol_l": 1.11,
+   "score2_pct": 9.1,
+   "notes_field": "",
+   "medai1_checkboxes": [
+    "cond-smoking",
+    "cond-hypertension",
+    "risk-lipids"
+   ],
+   "medai2_checkboxes": [
+    "cond-smoking",
+    "cond-hypertension",
+    "risk-lipids"
+   ]
+  },
+  {
+   "vignette": 10,
+   "age": 67,
+   "sex": "female",
+   "bmi": 19.7,
+   "sbp": 131,
+   "dbp": 63,
+   "ldl_mmol_l": 1.6,
+   "tg_mmol_l": 0.96,
+   "score2_pct": 5.9,
+   "notes_field": "",
+   "medai1_checkboxes": [
+    "cond-hypertension",
+    "risk-lipids"
+   ],
+   "medai2_checkboxes": [
+    "cond-hypertension",
+    "risk-lipids"
+   ]
+  },
+  {
+   "vignette": 11,
+   "age": 62,
+   "sex": "male",
+   "bmi": 26.4,
+   "sbp": 129,
+   "dbp": 66,
+   "ldl_mmol_l": 2.82,
+   "tg_mmol_l": 1.51,
+   "score2_pct": 6.9,
+   "notes_field": "",
+   "medai1_checkboxes": [
+    "cond-hypertension",
+    "risk-lipids"
+   ],
+   "medai2_checkboxes": [
+    "cond-hypertension",
+    "risk-lipids"
+   ]
+  },
+  {
+   "vignette": 12,
+   "age": 47,
+   "sex": "female",
+   "bmi": 17.8,
+   "sbp": 189,
+   "dbp": 103,
+   "ldl_mmol_l": 4.76,
+   "tg_mmol_l": 1.41,
+   "score2_pct": 9.6,
+   "notes_field": "",
+   "medai1_checkboxes": [
+    "cond-smoking",
+    "cond-hypertension",
+    "risk-lipids"
+   ],
+   "medai2_checkboxes": [
+    "cond-smoking",
+    "cond-hypertension",
+    "risk-lipids"
+   ]
+  },
+  {
+   "vignette": 13,
+   "age": 41,
+   "sex": "male",
+   "bmi": 23.0,
+   "sbp": 155,
+   "dbp": 107,
+   "ldl_mmol_l": 4.86,
+   "tg_mmol_l": 1.11,
+   "score2_pct": 9.8,
+   "notes_field": "",
+   "medai1_checkboxes": [
+    "cond-smoking",
+    "cond-hypertension",
+    "risk-lipids"
+   ],
+   "medai2_checkboxes": [
+    "cond-smoking",
+    "cond-hypertension",
+    "risk-lipids"
+   ]
+  },
+  {
+   "vignette": 14,
+   "age": 56,
+   "sex": "female",
+   "bmi": 31.3,
+   "sbp": 163,
+   "dbp": 91,
+   "ldl_mmol_l": 3.62,
+   "tg_mmol_l": 2.21,
+   "score2_pct": 10.0,
+   "notes_field": "",
+   "medai1_checkboxes": [
+    "cond-smoking",
+    "cond-hypertension",
+    "risk-lipids",
+    "cond-obesity"
+   ],
+   "medai2_checkboxes": [
+    "cond-smoking",
+    "cond-hypertension",
+    "risk-lipids",
+    "cond-obesity"
+   ]
+  },
+  {
+   "vignette": 15,
+   "age": 51,
+   "sex": "male",
+   "bmi": 22.5,
+   "sbp": 149,
+   "dbp": 98,
+   "ldl_mmol_l": 3.83,
+   "tg_mmol_l": 1.11,
+   "score2_pct": 11.0,
+   "notes_field": "",
+   "medai1_checkboxes": [
+    "cond-smoking",
+    "cond-hypertension",
+    "risk-lipids"
+   ],
+   "medai2_checkboxes": [
+    "cond-smoking",
+    "cond-hypertension",
+    "risk-lipids"
+   ]
+  },
+  {
+   "vignette": 16,
+   "age": 64,
+   "sex": "female",
+   "bmi": 21.8,
+   "sbp": 143,
+   "dbp": 84,
+   "ldl_mmol_l": 2.59,
+   "tg_mmol_l": 1.21,
+   "score2_pct": 10.0,
+   "notes_field": "",
+   "medai1_checkboxes": [
+    "cond-smoking",
+    "cond-hypertension"
+   ],
+   "medai2_checkboxes": [
+    "cond-smoking",
+    "cond-hypertension"
+   ]
+  },
+  {
+   "vignette": 17,
+   "age": 65,
+   "sex": "male",
+   "bmi": 28.0,
+   "sbp": 147,
+   "dbp": 68,
+   "ldl_mmol_l": 1.27,
+   "tg_mmol_l": 2.68,
+   "score2_pct": 10.0,
+   "notes_field": "",
+   "medai1_checkboxes": [
+    "cond-hypertension",
+    "risk-lipids"
+   ],
+   "medai2_checkboxes": [
+    "cond-hypertension",
+    "risk-lipids"
+   ]
+  },
+  {
+   "vignette": 18,
+   "age": 44,
+   "sex": "male",
+   "bmi": 22.5,
+   "sbp": 145,
+   "dbp": 94,
+   "ldl_mmol_l": 4.27,
+   "tg_mmol_l": 1.55,
+   "score2_pct": 4.3,
+   "notes_field": "",
+   "medai1_checkboxes": [
+    "cond-hypertension",
+    "risk-lipids"
+   ],
+   "medai2_checkboxes": [
+    "cond-hypertension",
+    "risk-lipids"
+   ]
+  },
+  {
+   "vignette": 19,
+   "age": 54,
+   "sex": "female",
+   "bmi": 19.5,
+   "sbp": 132,
+   "dbp": 84,
+   "ldl_mmol_l": 3.44,
+   "tg_mmol_l": 1.45,
+   "score2_pct": 5.5,
+   "notes_field": "",
+   "medai1_checkboxes": [
+    "cond-smoking",
+    "risk-lipids"
+   ],
+   "medai2_checkboxes": [
+    "cond-smoking",
+    "risk-lipids"
+   ]
+  },
+  {
+   "vignette": 20,
+   "age": 61,
+   "sex": "male",
+   "bmi": 33.7,
+   "sbp": 151,
+   "dbp": 94,
+   "ldl_mmol_l": 3.05,
+   "tg_mmol_l": 2.89,
+   "score2_pct": 9.1,
+   "notes_field": "",
+   "medai1_checkboxes": [
+    "cond-hypertension",
+    "risk-lipids",
+    "cond-obesity"
+   ],
+   "medai2_checkboxes": [
+    "cond-hypertension",
+    "risk-lipids",
+    "cond-obesity"
+   ]
+  },
+  {
+   "vignette": 21,
+   "age": 51,
+   "sex": "female",
+   "bmi": 20.5,
+   "sbp": 127,
+   "dbp": 79,
+   "ldl_mmol_l": 2.17,
+   "tg_mmol_l": 2.25,
+   "score2_pct": null,
+   "notes_field": "eGFR 42 mL/min/1.73m2, ACR <30 mg/g",
+   "medai1_checkboxes": [
+    "cond-hypertension",
+    "risk-ckd"
+   ],
+   "medai2_checkboxes": [
+    "cond-hypertension",
+    "risk-ckd",
+    "x-med-statin",
+    "x-med-bp"
+   ]
+  },
+  {
+   "vignette": 22,
+   "age": 61,
+   "sex": "male",
+   "bmi": 25.4,
+   "sbp": 131,
+   "dbp": 78,
+   "ldl_mmol_l": 1.68,
+   "tg_mmol_l": 1.85,
+   "score2_pct": null,
+   "notes_field": "eGFR 42 mL/min/1.73m2, ACR 100 mg/g",
+   "medai1_checkboxes": [
+    "cond-hypertension",
+    "risk-ckd",
+    "hist-mental"
+   ],
+   "medai2_checkboxes": [
+    "cond-hypertension",
+    "risk-ckd",
+    "x-med-statin",
+    "x-med-bp",
+    "hist-mental"
+   ]
+  },
+  {
+   "vignette": 23,
+   "age": 59,
+   "sex": "female",
+   "bmi": 26.0,
+   "sbp": 124,
+   "dbp": 74,
+   "ldl_mmol_l": 2.59,
+   "tg_mmol_l": 1.87,
+   "score2_pct": null,
+   "notes_field": "eGFR 70, ACR <30 mg/g, HbA1c 7.8%, type 2 diabetes for 5 years",
+   "medai1_checkboxes": [
+    "risk-lipids",
+    "cond-diabetes-t2",
+    "hist-mental"
+   ],
+   "medai2_checkboxes": [
+    "risk-lipids",
+    "cond-diabetes-t2",
+    "x-dm-recent",
+    "x-med-statin",
+    "hist-mental"
+   ]
+  },
+  {
+   "vignette": 24,
+   "age": 59,
+   "sex": "male",
+   "bmi": 29.8,
+   "sbp": 134,
+   "dbp": 82,
+   "ldl_mmol_l": 2.74,
+   "tg_mmol_l": 2.01,
+   "score2_pct": null,
+   "notes_field": "eGFR 75, ACR <30 mg/g, HbA1c 6.6%, type 2 diabetes for 5 years",
+   "medai1_checkboxes": [
+    "cond-hypertension",
+    "risk-lipids",
+    "cond-diabetes-t2",
+    "risk-well-controlled-dm"
+   ],
+   "medai2_checkboxes": [
+    "cond-hypertension",
+    "risk-lipids",
+    "cond-diabetes-t2",
+    "x-dm-recent",
+    "x-med-statin",
+    "x-med-bp"
+   ]
+  },
+  {
+   "vignette": 25,
+   "age": 65,
+   "sex": "female",
+   "bmi": 28.8,
+   "sbp": 138,
+   "dbp": 75,
+   "ldl_mmol_l": 2.04,
+   "tg_mmol_l": 1.95,
+   "score2_pct": null,
+   "notes_field": "eGFR 57 mL/min/1.73m2, ACR 103 mg/g, type 2 diabetes for 12 years",
+   "medai1_checkboxes": [
+    "cond-hypertension",
+    "risk-lipids",
+    "cond-diabetes-t2",
+    "risk-ckd"
+   ],
+   "medai2_checkboxes": [
+    "cond-hypertension",
+    "risk-lipids",
+    "cond-diabetes-t2",
+    "x-dm-long",
+    "risk-ckd",
+    "x-med-bp",
+    "x-med-antiplatelet"
+   ]
+  },
+  {
+   "vignette": 26,
+   "age": 36,
+   "sex": "male",
+   "bmi": 27.7,
+   "sbp": 134,
+   "dbp": 87,
+   "ldl_mmol_l": 6.67,
+   "tg_mmol_l": 1.85,
+   "score2_pct": null,
+   "notes_field": "Genetically confirmed heterozygous familial hypercholesterolaemia (LDLR)",
+   "medai1_checkboxes": [
+    "risk-lipids",
+    "risk-familial-hc",
+    "risk-family-history"
+   ],
+   "medai2_checkboxes": [
+    "risk-lipids",
+    "risk-familial-hc",
+    "risk-family-history"
+   ]
+  },
+  {
+   "vignette": 27,
+   "age": 61,
+   "sex": "female",
+   "bmi": 20.1,
+   "sbp": 124,
+   "dbp": 75,
+   "ldl_mmol_l": 2.25,
+   "tg_mmol_l": 0.98,
+   "score2_pct": null,
+   "notes_field": "CT coronary angiography: occluded right coronary artery, non-obstructive plaques",
+   "medai1_checkboxes": [
+    "cond-smoking",
+    "risk-lipids",
+    "hist-ascvd",
+    "hist-mental"
+   ],
+   "medai2_checkboxes": [
+    "cond-smoking",
+    "risk-lipids",
+    "hist-cad",
+    "hist-mental"
+   ]
+  },
+  {
+   "vignette": 28,
+   "age": 51,
+   "sex": "male",
+   "bmi": 25.6,
+   "sbp": 118,
+   "dbp": 67,
+   "ldl_mmol_l": 1.81,
+   "tg_mmol_l": 1.12,
+   "score2_pct": null,
+   "notes_field": "",
+   "medai1_checkboxes": [
+    "hist-ascvd"
+   ],
+   "medai2_checkboxes": [
+    "hist-mi",
+    "hist-revasc",
+    "hist-cad",
+    "x-med-statin",
+    "x-med-antiplatelet"
+   ]
+  },
+  {
+   "vignette": 29,
+   "age": 63,
+   "sex": "female",
+   "bmi": 20.1,
+   "sbp": 114,
+   "dbp": 66,
+   "ldl_mmol_l": 2.07,
+   "tg_mmol_l": 0.93,
+   "score2_pct": null,
+   "notes_field": "",
+   "medai1_checkboxes": [
+    "hist-ascvd",
+    "hist-mental"
+   ],
+   "medai2_checkboxes": [
+    "hist-revasc",
+    "hist-cad",
+    "x-med-statin",
+    "x-med-antiplatelet",
+    "hist-mental"
+   ]
+  },
+  {
+   "vignette": 30,
+   "age": 64,
+   "sex": "male",
+   "bmi": 28.7,
+   "sbp": 138,
+   "dbp": 81,
+   "ldl_mmol_l": 1.84,
+   "tg_mmol_l": 2.36,
+   "score2_pct": null,
+   "notes_field": "",
+   "medai1_checkboxes": [
+    "cond-hypertension",
+    "risk-lipids",
+    "hist-ascvd"
+   ],
+   "medai2_checkboxes": [
+    "cond-hypertension",
+    "risk-lipids",
+    "hist-stroke",
+    "x-med-statin",
+    "x-med-bp",
+    "x-med-antiplatelet"
+   ]
+  }
+ ]
+}

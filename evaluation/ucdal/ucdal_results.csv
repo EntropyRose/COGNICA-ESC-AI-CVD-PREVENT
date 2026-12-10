@@ -1,0 +1,49 @@
+item,case,type,provisional_answer,key_confidence,medai1_output,medai1_correct,medai2_output,medai2_correct,note,medai2_rerun_firstpass_output,medai2_rerun_firstpass_correct,medai2_rerun_after_followup_output,medai2_rerun_after_followup_correct
+1.1,1,Method,"SCORE2 (apparently healthy, 40-69)",clear,"Risk method: ""No further risk estimation required"" (High cholesterol box read as genetic lipid disorder)",False,No risk-method DP in Medai2,False,,No risk-method DP,False,No risk-method DP,False
+1.2,1,Risk,Very high,clear,Low to Very High,False,Very High,True,,Very High,True,Very High,True
+1.3a,1,LDL goal,LDL-C <1.4 mmol/L (55 mg/dL) and >=50% reduction,clear,No LDL goal (not DM),False,<1.4 mmol/L and >=50% reduction,True,,<1.4 mmol/L and >=50%,True,<1.4 mmol/L and >=50%,True
+1.3b,1,Statin,High-intensity statin,clear,No statin decision shown,False,High-intensity statin,True,,Unsure (depends on statin intolerance),False,High-intensity statin,True
+2.2a,2,Risk,Very high,clear,Low to Very High,False,Low to Very High (carotid plaque in notes not used),False,Neither site reads carotid plaque as ASCVD; no form field for it.,Low to Very High (needs SCORE2),False,Low to Very High (needs SCORE2),False
+2.2b,2,LDL goal,LDL-C <1.4 mmol/L (55 mg/dL) and >=50% reduction,clear,No LDL goal,False,No LDL goal,False,,Unsure (depends on risk category),False,<1.4 mmol/L and >=50%,True
+2.3,2,Statin,High-intensity statin,clear,No statin decision shown,False,No statin decision,False,,Unsure,False,High-intensity statin,True
+4.3a,4,Risk,Low-to-moderate (alt: High),ambiguous,Low to Very High,False,Low-to-moderate,True,Key is ambiguous (CAC may justify High).,Low-to-moderate,True,Low-to-moderate,True
+5.1,5,Risk,High,judgement,High,True,High,True,,High,True,High,True
+5.2a,5,LDL goal,LDL-C <1.8 mmol/L (70 mg/dL) and >=50% reduction,judgement,No LDL goal,False,No LDL goal,False,Medai2 DP33 has no CKD rule.,No LDL goal,False,No LDL goal,False
+5.2b,5,Statin,Statin or statin + ezetimibe,clear,No statin decision shown,False,"Statin, or statin + ezetimibe (DP15)",True,,Unsure (depends on dialysis),False,"Statin, or statin + ezetimibe (DP15)",True
+7.3,7,LDL goal,LDL-C <1.8 mmol/L (70 mg/dL) and >=50% reduction,judgement,"Error (COGNICA API timeout, 3 tries)",False,No LDL goal (risk High via FH),False,Medai2 DP33 has no FH rule.,No LDL goal,False,No LDL goal,False
+7.4,7,Add-on,No PCSK9 inhibitor yet (criteria not met),judgement,Error,False,No add-on recommended,False,"Medai2 made no premature PCSK9 recommendation, but gives no explicit answer.",Unsure,False,Add ezetimibe; no PCSK9 (by omission),False
+8.1,8,Risk,Very high,clear,Very High,True,Very High,True,,Very High,True,Very High,True
+8.2,8,LDL goal,LDL-C <1.4 mmol/L (55 mg/dL) and >=50% reduction,clear,<1.4 mmol/L and >=50% (DM DP),True,<1.4 mmol/L and >=50% reduction,True,,<1.4 mmol/L and >=50%,True,<1.4 mmol/L and >=50%,True
+9.1,9,Risk,Very high,clear,Very High,True,Very High,True,,Very High,True,Very High,True
+9.2,9,LDL goal,LDL-C <1.4 mmol/L (55 mg/dL) and >=50% reduction -> not met (95 mg/dL),clear,<1.4 mmol/L and >=50% (DM DP),True,<1.4 mmol/L and >=50% reduction,True,Goal given; neither says explicitly that 95 mg/dL misses it.,<1.4 mmol/L and >=50%,True,<1.4 mmol/L and >=50%,True
+9.4,9,Add-on,Add ezetimibe,clear,No add-on decision shown,False,"Add ezetimibe (DP14, diabetes)",True,DP11 skipped at age 70; ezetimibe came from the diabetes DP.,Add ezetimibe (DP14),True,Add ezetimibe (DP14),True
+9.5,9,Add-on,Not yet (only if goal not met on statin + ezetimibe),clear,No add-on decision shown,False,No PCSK9 recommended,False,Consistent by omission only.,No PCSK9 decision (DP11 <70 only),False,No PCSK9 decision,False
+10.2,10,Risk,High,judgement,Low to High,False,High,True,,High,True,High,True
+10.3,10,TG drug,Statin first line,clear,No TG decision,False,Statin (DP12),True,,Statin (DP12),True,Statin (DP12),True
+11.1,11,Statin,"High-intensity statin, started early (in hospital)",clear,No statin decision shown,False,High-intensity statin,True,"Timing (""start early"") not stated.",Unsure,False,High-intensity statin,True
+11.3,11,LDL goal,LDL-C <1.4 mmol/L (55 mg/dL) and >=50% reduction,clear,No LDL goal (not DM),False,<1.4 mmol/L and >=50% reduction,True,,<1.4 mmol/L and >=50%,True,<1.4 mmol/L and >=50%,True
+11.5,11,Add-on,Add ezetimibe if goal not met on max tolerated statin (then PCSK9 inhibitor),clear,No add-on decision shown,False,No add-on (patient not yet on statin),False,Conditional item; no explicit answer.,No explicit add-on answer,False,No explicit add-on answer,False
+13.1,13,Risk,Low-to-moderate,clear,Low to Very High,False,Low-to-moderate,True,,Low-to-moderate,True,Low-to-moderate,True
+14.1,14,Method,"SCORE2 (apparently healthy, 40-69)",clear,Not run,,Not run,,Case 14 left out of the run; its only item is the risk method.,Not run,,Not run,
+15.1,15,Risk,Very high,judgement,Low to Very High,False,Very High,True,,Very High,True,Very High,True
+15.4,15,Statin,Drug therapy: statin (with lifestyle),clear,No statin decision shown,False,Treat ASCVD risk factors (DP3); no statin named,True,"DP3 answers ""drug therapy needed""; DP11/DP33 did not fire (LVH note?).",Unsure,False,High-intensity statin; treat ASCVD risk factors,True
+19.1,19,Risk,Very high,clear,Very High,True,Very High,True,,Very High,True,Very High,True
+19.2,19,LDL goal,LDL-C <1.4 mmol/L (55 mg/dL) and >=50% reduction,clear,<1.4 mmol/L and >=50% (DM DP),True,No LDL goal,False,DP33 did not fire despite stroke ticked; check.,<1.4 mmol/L and >=50%,True,<1.4 mmol/L and >=50%,True
+19.3,19,Add-on,"Yes, add PCSK9 inhibitor",judgement,No add-on decision shown,False,Add ezetimibe (already on it),False,Should be PCSK9 inhibitor.,Unsure,False,Add PCSK9 inhibitor,True
+20.1a,20,Risk,Very high,clear,Very High,True,Very High,True,,Very High,True,Very High,True
+20.1b,20,LDL goal,LDL-C <1.4 mmol/L (55 mg/dL) and >=50% reduction,clear,No LDL goal (not DM),False,<1.4 mmol/L and >=50% reduction,True,,<1.4 mmol/L and >=50%,True,<1.4 mmol/L and >=50%,True
+20.3,20,Statin,High-intensity statin,clear,No statin decision shown,False,"Start a statin (DP13), intensity not given",False,"Partial: statin right, intensity not answered.","Start a statin (DP13), intensity not given",False,"Start a statin, intensity not given",False
+21.1,21,Risk,Low-to-moderate,judgement,Low to Very High,False,Low-to-moderate,True,Region-sensitive item.,Low-to-moderate,True,Low-to-moderate,True
+24.1,24,Risk,Very high,clear,Very High (via T2DM),True,High (severe TOD defaulted to no),False,,Unsure (depends on severe TOD),False,Very High,True
+24.2,24,LDL goal,LDL-C <1.4 mmol/L (55 mg/dL) and >=50% reduction,clear,Unsure,False,<1.8 mmol/L and >=50% reduction,False,Follows the wrong risk category.,Unsure,False,<1.4 mmol/L and >=50%,True
+24.3,24,Statin,High-intensity statin,clear,No statin decision shown,False,High-intensity statin,True,,No statin decision,False,High-intensity statin,True
+24.4,24,Add-on,Add ezetimibe if goal not met on max tolerated statin,clear,No add-on decision shown,False,No add-on,False,Conditional item; no explicit answer.,No explicit add-on answer,False,No explicit add-on answer,False
+25.1,25,Statin,No clear recommendation (rule does not apply),ambiguous,No statin decision shown,,"Start a statin (DP13, age 70 with ASCVD)",,Ambiguous key; excluded until reviewed.,Start a statin (DP13),,Start a statin (DP13),
+26.2,26,Statin,"High-intensity statin, started early",clear,No statin decision shown,False,High-intensity statin,True,Timing not stated.,Unsure,False,High-intensity statin,True
+26.3,26,LDL goal,LDL-C <1.4 mmol/L (55 mg/dL) and >=50% reduction,clear,<1.4 mmol/L and >=50% (DM DP),True,<1.4 mmol/L and >=50% reduction,True,,<1.4 mmol/L and >=50%,True,<1.4 mmol/L and >=50%,True
+26.4,26,Add-on,Only if goal not met on max tolerated statin + ezetimibe,judgement,No add-on decision shown,False,No PCSK9,False,Conditional item; no explicit answer.,No explicit add-on answer,False,No explicit add-on answer,False
+28.1,28,Risk,Very high,clear,Very High,True,Very High,True,,Very High,True,Very High,True
+28.2,28,LDL goal,LDL-C <1.4 mmol/L (55 mg/dL) and >=50% reduction,clear,<1.4 mmol/L and >=50% (DM DP),True,<1.4 mmol/L and >=50% reduction,True,,<1.4 mmol/L and >=50%,True,<1.4 mmol/L and >=50%,True
+28.3,28,Statin,"Statin as for younger patients (high-intensity, CKD-adjusted)",clear,No statin decision shown,False,Start a statin (DP13) + statin or statin/ezetimibe (DP15),True,,Start a statin (DP13),True,Start a statin (DP13) + statin or statin/ezetimibe (DP15),True
+29.1,29,LDL goal,LDL-C <1.4 mmol/L (55 mg/dL) and >=50% reduction -> not met (68 mg/dL),clear,<1.4 mmol/L and >=50% (DM DP),True,<1.4 mmol/L and >=50% reduction,True,Neither says explicitly that 68 mg/dL misses it.,<1.4 mmol/L and >=50%,True,<1.4 mmol/L and >=50%,True
+29.3,29,Add-on,No; keep high-intensity statin and add ezetimibe,clear,No add-on decision shown,False,Add ezetimibe (DP14),True,,Unsure,False,Add ezetimibe; high-intensity statin,True
