@@ -913,6 +913,23 @@
             color: #fff;
         }
 
+        .page-footer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .page-footer-warning {
+            max-width: 640px;
+            background: rgba(255, 244, 214, 0.95);
+            border-color: #d9a21b;
+            color: #4a3500;
+            text-align: left;
+            line-height: 1.4;
+        }
+
         .page-footer-box a {
             color: #fff;
             text-decoration: underline;
@@ -993,12 +1010,6 @@
     </style>
 </head>
 <body>
-<div class="research-disclaimer" role="note">
-  <strong>Research prototype for academic evaluation only.</strong>
-  It is not a medical device and not a substitute for professional medical advice, diagnosis or treatment.
-  Do not use it to make decisions about real patients.
-</div>
-
     <div class="page-header">
         <h1 class="page-title">ESC Guidelines: AI-CVD-PREVENT</h1>
     </div>
@@ -1354,6 +1365,7 @@
         </div>
     </div>
     <div class="page-footer">
+        <span class="page-footer-box page-footer-warning" role="note"><strong>Research prototype for academic evaluation only.</strong> Not a medical device and not a substitute for professional medical advice, diagnosis or treatment. Do not use it to make decisions about real patients.</span>
         <span class="page-footer-box">Based on: <a href="https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/cvd-prevention-guidelines/" target="_blank">2021 ESC Guidelines on Cardiovascular Disease Prevention in Clinical Practice</a></span>
     </div>
 
