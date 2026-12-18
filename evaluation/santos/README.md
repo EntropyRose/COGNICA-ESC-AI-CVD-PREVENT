@@ -23,7 +23,7 @@ Live comparison sheet (same data, with formulas): https://claude.ai/artifact/EVF
 
 - **Medai1:** hand-built DPS from the Master's (`clinical-query.html`, `clinical-decision-problems.json`), live site medai.cs.ucy.ac.cy.
 - **Medai2 (live):** pipeline-generated DPS (`medai2.html`, `medai2-decision-problems.json`) as deployed on 9 Dec, before the SCORE2 fix.
-- **Medai2 + SCORE2 fix (local):** same DPS with DP2's apparently-healthy rules replaced by the ESC 2021 Table 5 SCORE2 / SCORE2-OP thresholds (commit `ae23ac2` on branch `medai2-esc-dps`).
+- **Medai2 + SCORE2 fix (local):** same DPS with DP2's apparently-healthy rules replaced by the ESC 2021 Table 5 SCORE2 / SCORE2-OP thresholds (commits `269f55d` and `ebd2283` on branch `medai2-esc-dps`).
 
 ## Protocol
 
