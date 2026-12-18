@@ -431,3 +431,40 @@ button.remove-fact-btn {
     margin-right: 0;
   }
 }
+/* ── Research-prototype disclaimer (shown on every page) ── */
+.research-disclaimer {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 10px 20px;
+  background: #fff4d6;
+  border-bottom: 2px solid #d9a21b;
+  color: #4a3500;
+  font-family: "Manrope", "Segoe UI", Tahoma, sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.research-disclaimer strong {
+  color: #3a2a00;
+}
+
+/* On pages whose body has padding, show the banner as a card */
+.research-disclaimer--card {
+  border: 1px solid #d9a21b;
+  border-radius: var(--radius-sm, 9px);
+  margin-bottom: 20px;
+}
+
+/* Short reminder shown with the results of a query */
+.results-disclaimer {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  background: #fff8e6;
+  border-left: 3px solid #d9a21b;
+  border-radius: 6px;
+  color: #4a3500;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
