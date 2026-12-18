@@ -356,6 +356,9 @@
         /* Notes box: recognised terms + reference */
         .notes-recognised { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 0.78rem; }
         .notes-recognised:empty { display: none; }
+        .field-hint { font-size: 0.78rem; color: #666; margin-top: 4px; line-height: 1.35; }
+        .field-hint:empty { display: none; }
+        .field-hint button { background: none; border: none; padding: 0; color: #2c4f9b; font: inherit; text-decoration: underline; cursor: pointer; }
         .notes-recognised-label { color: #666; font-weight: 600; margin-right: 2px; align-self: center; }
         .notes-chip { border-radius: 12px; padding: 2px 10px; font-weight: 600; }
         .notes-chip--on  { background: #dcfce7; color: #166534; }
@@ -1234,10 +1237,31 @@
 
                     <div class="form-row">
                         <div class="form-group">
+                            <label for="total-chol">Total cholesterol</label>
+                            <input type="number" id="total-chol" step="0.1" min="0" placeholder="mmol/L">
+                        </div>
+                        <div class="form-group">
+                            <label for="hdl">HDL-C</label>
+                            <input type="number" id="hdl" step="0.1" min="0" placeholder="mmol/L">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
                             <label for="score2">SCORE2 / SCORE2-OP 10-year risk</label>
                             <input type="number" id="score2" step="0.1" min="0" max="100" placeholder="%">
                         </div>
+                        <div class="form-group">
+                            <label for="score2-region">SCORE2 risk region</label>
+                            <select id="score2-region">
+                                <option value="low">Low</option>
+                                <option value="moderate" selected>Moderate (e.g. Cyprus)</option>
+                                <option value="high">High</option>
+                                <option value="very_high">Very high</option>
+                            </select>
+                        </div>
                     </div>
+                    <div class="field-hint" id="score2-hint"></div>
                 </div>
 
                 <!-- Clinical Notes Section -->
@@ -2121,7 +2145,7 @@
             // medai2 DP2 (ESC 2021 Table 4)
             'low_to_moderate_risk': 'Low-to-Moderate Risk',
             'low_to_high_risk':     'Low to High Risk (estimate 10-year risk with SCORE2)',
-            'low_to_very_high_risk':'Low to Very High Risk (enter SCORE2, or SCORE2-OP if 70+, to set the category)',
+            'low_to_very_high_risk':'Low to Very High Risk (enter total cholesterol, HDL-C and systolic BP so SCORE2 / SCORE2-OP can be calculated, or type the SCORE2 % in, to set the category)',
             // ── CVD Risk Assessment ──────────────────────────────────────────
             'perform_systematic_cvd_risk_assessment':        'Perform Systematic CVD Risk Assessment',
             'do_not_perform_systematic_cvd_risk_assessment': 'No CVD Risk Assessment Needed',
@@ -2388,7 +2412,12 @@
                                  .filter(cb => cb.checked).map(cb => cb.value),
                 ldl:         document.getElementById('ldl').value,
                 tg:          document.getElementById('tg').value,
+                totalChol:   document.getElementById('total-chol').value,
+                hdl:         document.getElementById('hdl').value,
                 score2:      document.getElementById('score2').value,
+                // true when the SCORE2 field holds the page's own calculation (not a typed value)
+                score2Auto:  score2El.dataset.auto === '1',
+                score2Region: score2RegionEl.value,
             };
         }
 
@@ -2428,11 +2457,17 @@
                 });
                 document.getElementById('ldl').value = data.ldl || '';
                 document.getElementById('tg').value  = data.tg  || '';
+                document.getElementById('total-chol').value = data.totalChol || '';
+                document.getElementById('hdl').value        = data.hdl       || '';
                 document.getElementById('score2').value = data.score2 || '';
+                score2RegionEl.value = data.score2Region || 'moderate';
+                // Older saves have no flag: a SCORE2 already there was typed in.
+                score2El.dataset.auto = (data.score2Auto || !data.score2) ? '1' : '0';
                 renderNotesRecognised();
                 syncConditionalGroups();
                 syncBmiRow();
                 syncBpLabel();
+                updateScore2();
             }
         }
 
@@ -2446,10 +2481,13 @@
             document.querySelectorAll('input[type="checkbox"][id^="risk-"]').forEach(cb => { cb.checked = false; });
             document.querySelectorAll('input[type="checkbox"][id^="hist-"]').forEach(cb => { cb.checked = false; });
             document.querySelectorAll('input[type="checkbox"][data-extra]').forEach(cb => { cb.checked = false; });
-            ['bmi','bp-systolic','bp-diastolic','ldl','tg','score2'].forEach(id => {
+            ['bmi','bp-systolic','bp-diastolic','ldl','tg','total-chol','hdl','score2'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.value = '';
             });
+            score2El.dataset.auto = '1';
+            score2RegionEl.value = 'moderate';
+            updateScore2();
             try { localStorage.removeItem(PATIENT_STORAGE_KEY); } catch {}
             try { localStorage.removeItem('medai2_risk_facts'); } catch {}
             cachedRiskFacts = null;
@@ -3948,6 +3986,138 @@
         bpDiaEl.addEventListener('input', checkBpForHypertension);
         bmiEl.addEventListener('input', checkBmiForObesity);
 
+        // ── SCORE2 / SCORE2-OP calculator ────────────────────────────────────
+        // 10-year risk of fatal and non-fatal CVD, % (SCORE2 working group and SCORE2-OP working
+        // group, Eur Heart J 2021;42:2439-2467; coefficients from the updated supplementary
+        // material, p. 9). SCORE2 for ages 40-69, SCORE2-OP for 70-89. Lipids in mmol/L.
+        const SCORE2_COEF = {
+            male:   { age: 0.3742, smoke: 0.6012, sbp: 0.2777, chol: 0.1458, hdl: -0.2698,
+                      age_smoke: -0.0755, age_sbp: -0.0255, age_chol: -0.0281, age_hdl: 0.0426, s0: 0.9605 },
+            female: { age: 0.4648, smoke: 0.7744, sbp: 0.3131, chol: 0.1002, hdl: -0.2606,
+                      age_smoke: -0.1088, age_sbp: -0.0277, age_chol: -0.0226, age_hdl: 0.0613, s0: 0.9776 },
+        };
+        const SCORE2_OP_COEF = {
+            male:   { age: 0.0634, diab: 0.4245, smoke: 0.3524, sbp: 0.0094, chol: 0.0850, hdl: -0.3564,
+                      age_diab: -0.0174, age_smoke: -0.0247, age_sbp: -0.0005, age_chol: 0.0073, age_hdl: 0.0091,
+                      s0: 0.7576, mean: 0.0929 },
+            female: { age: 0.0789, diab: 0.6010, smoke: 0.4921, sbp: 0.0102, chol: 0.0605, hdl: -0.3040,
+                      age_diab: -0.0107, age_smoke: -0.0255, age_sbp: -0.0004, age_chol: -0.0009, age_hdl: 0.0154,
+                      s0: 0.8082, mean: 0.229 },
+        };
+        // Regional recalibration [scale1, scale2]: risk = 1 - exp(-exp(scale1 + scale2 * ln(-ln(1 - uncalibrated))))
+        const SCORE2_SCALES = {
+            low:       { male: [-0.5699, 0.7476], female: [-0.7380, 0.7019] },
+            moderate:  { male: [-0.1565, 0.8009], female: [-0.3143, 0.7701] },
+            high:      { male: [ 0.3207, 0.9360], female: [ 0.5710, 0.9369] },
+            very_high: { male: [ 0.5836, 0.8294], female: [ 0.9412, 0.8329] },
+        };
+        const SCORE2_OP_SCALES = {
+            low:       { male: [-0.34, 1.19], female: [-0.52, 1.01] },
+            moderate:  { male: [ 0.01, 1.25], female: [-0.10, 1.10] },
+            high:      { male: [ 0.08, 1.15], female: [ 0.38, 1.09] },
+            very_high: { male: [ 0.05, 0.70], female: [ 0.38, 0.69] },
+        };
+
+        // i: { sex: 'male'|'female', age, smoker, diabetes, sbp, tc, hdl, region } -> % or null
+        function calcScore2(i) {
+            if (!SCORE2_COEF[i.sex] || !(i.age >= 40 && i.age <= 89)) return null;
+            const smk = i.smoker ? 1 : 0, dm = i.diabetes ? 1 : 0;
+            let uncal, scale;
+            if (i.age < 70) {
+                const c = SCORE2_COEF[i.sex];
+                const a = (i.age - 60) / 5, s = (i.sbp - 120) / 20, t = i.tc - 6, h = (i.hdl - 1.3) / 0.5;
+                const x = c.age * a + c.smoke * smk + c.sbp * s + c.chol * t + c.hdl * h +
+                          c.age_smoke * a * smk + c.age_sbp * a * s + c.age_chol * a * t + c.age_hdl * a * h;
+                uncal = 1 - Math.pow(c.s0, Math.exp(x));
+                scale = SCORE2_SCALES[i.region][i.sex];
+            } else {
+                const c = SCORE2_OP_COEF[i.sex];
+                const a = i.age - 73, s = i.sbp - 150, t = i.tc - 6, h = i.hdl - 1.4;
+                const x = c.age * a + c.diab * dm + c.smoke * smk + c.sbp * s + c.chol * t + c.hdl * h +
+                          c.age_diab * a * dm + c.age_smoke * a * smk + c.age_sbp * a * s +
+                          c.age_chol * a * t + c.age_hdl * a * h;
+                uncal = 1 - Math.pow(c.s0, Math.exp(x - c.mean));
+                scale = SCORE2_OP_SCALES[i.region][i.sex];
+            }
+            return 100 * (1 - Math.exp(-Math.exp(scale[0] + scale[1] * Math.log(-Math.log(1 - uncal)))));
+        }
+
+        const score2El       = document.getElementById('score2');
+        const score2RegionEl = document.getElementById('score2-region');
+        const score2HintEl   = document.getElementById('score2-hint');
+        const totalCholEl    = document.getElementById('total-chol');
+        const hdlEl          = document.getElementById('hdl');
+        score2El.dataset.auto = '1';
+
+        // Works out SCORE2 from the form. Returns { value, model } or { missing: [...] } / { reason }.
+        function score2FromForm() {
+            const num = el => el.value === '' ? null : parseFloat(el.value);
+            const age = num(patientAgeEl), sex = patientSexEl.value;
+            const sbp = num(bpSysEl), tc = num(totalCholEl), hdl = num(hdlEl);
+            const diabetes = document.getElementById('cond-diabetes-t1').checked ||
+                             document.getElementById('cond-diabetes-t2').checked;
+            const missing = [];
+            if (age === null) missing.push('age');
+            if (sex !== 'male' && sex !== 'female') missing.push('sex (male or female)');
+            if (sbp === null) missing.push('systolic BP');
+            if (tc === null)  missing.push('total cholesterol');
+            if (hdl === null) missing.push('HDL-C');
+            if (missing.length) return { missing };
+            if (age < 40 || age > 89) return { reason: 'SCORE2 covers ages 40-69 and SCORE2-OP 70-89.' };
+            if (diabetes && age < 70) return { reason: 'Under 70 with diabetes, ESC uses SCORE2-Diabetes, which this page does not calculate.' };
+            if (hdl >= tc) return { reason: 'HDL-C must be lower than total cholesterol.' };
+            const value = calcScore2({ sex, age, smoker: document.getElementById('cond-smoking').checked,
+                                       diabetes, sbp, tc, hdl, region: score2RegionEl.value });
+            return { value, model: age < 70 ? 'SCORE2' : 'SCORE2-OP' };
+        }
+
+        // Fills the SCORE2 field unless a value was typed in by hand, and explains it below the field.
+        function updateScore2() {
+            const r = score2FromForm();
+            const auto = score2El.dataset.auto === '1';
+            const fmt = v => (Math.round(v * 10) / 10).toFixed(1);
+            const regionName = score2RegionEl.options[score2RegionEl.selectedIndex].text.replace(/ \(.*\)/, '').toLowerCase();
+            if (auto) score2El.value = (r.value !== undefined && r.value !== null) ? fmt(r.value) : '';
+            score2HintEl.innerHTML = '';
+            if (r.value !== undefined && r.value !== null) {
+                const what = `${r.model}, ${regionName}-risk region`;
+                if (auto) {
+                    score2HintEl.textContent = `Calculated (${what}). Type a value to override.`;
+                } else if (score2El.value !== fmt(r.value)) {
+                    score2HintEl.append(`Entered by hand. Calculated value: ${fmt(r.value)}% (${what}). `);
+                    const btn = document.createElement('button');
+                    btn.type = 'button'; btn.textContent = 'Use calculated value';
+                    btn.addEventListener('click', () => {
+                        score2El.dataset.auto = '1';
+                        updateScore2();
+                        onPatientEdited();
+                    });
+                    score2HintEl.append(btn);
+                } else {
+                    score2HintEl.textContent = `Matches the calculated value (${what}).`;
+                }
+            } else if (auto) {
+                score2HintEl.textContent = r.missing
+                    ? `To calculate SCORE2 / SCORE2-OP, enter: ${r.missing.join(', ')}. Or type the % in.`
+                    : `${r.reason} Type the % in if you have it.`;
+            } else if (r.reason) {
+                score2HintEl.textContent = `Entered by hand. ${r.reason}`;
+            }
+        }
+
+        // Typing in the SCORE2 field makes it a hand-entered value; clearing it goes back to the calculation.
+        score2El.addEventListener('input', () => {
+            score2El.dataset.auto = score2El.value === '' ? '1' : '0';
+            updateScore2();
+        });
+        // These listeners run before the auto-save ones below, so the saved form holds the new SCORE2.
+        [patientAgeEl, patientSexEl, bpSysEl, totalCholEl, hdlEl, score2RegionEl,
+         document.getElementById('cond-smoking'), document.getElementById('cond-diabetes-t1'),
+         document.getElementById('cond-diabetes-t2')].forEach(el => {
+            el.addEventListener('input',  updateScore2);
+            el.addEventListener('change', updateScore2);
+        });
+
         // Auto-save patient form to localStorage on any change
         // Any edit to the patient makes the stored "What's my risk?" answer stale: drop it, so
         // treatment DPs never reuse the previous patient's risk category (they ask, or the risk
@@ -3961,7 +4131,8 @@
         const onPatientEdited = () => { invalidateRiskCache(); savePatientToStorage(); syncCurrentSavedPatient(); };
 
         [patientNameEl, patientAgeEl, patientSexEl, clinicalNotesEl,
-         bpSysEl, bpDiaEl, bmiEl, document.getElementById('ldl'), document.getElementById('tg'), document.getElementById('score2')].forEach(el => {
+         bpSysEl, bpDiaEl, bmiEl, document.getElementById('ldl'), document.getElementById('tg'),
+         totalCholEl, hdlEl, score2El, score2RegionEl].forEach(el => {
             el.addEventListener('input',  onPatientEdited);
             el.addEventListener('change', onPatientEdited);
         });
@@ -4251,10 +4422,14 @@
             document.getElementById('bmi').value = v(p.bmi);
             document.getElementById('ldl').value = v(p.ldl);
             document.getElementById('tg').value  = v(p.tg);
+            document.getElementById('total-chol').value = v(p.totalChol);
+            document.getElementById('hdl').value        = v(p.hdl);
             document.getElementById('score2').value = v(p.score2);
+            score2El.dataset.auto = (p.score2 === undefined || p.score2 === null) ? '1' : '0';
             syncConditionalGroups();   // show women-only / diabetes rows before ticking them
             (p.ticks || []).forEach(id => { document.getElementById(id).checked = true; });
             syncConditionalGroups();
+            updateScore2();
             clinicalNotesEl.value = v(p.notes);
             renderNotesRecognised();
             syncBmiRow();
@@ -4282,6 +4457,7 @@
 
         // Restore any previously saved patient data (and which test case it was), then load DPs
         restorePatientFromStorage();
+        updateScore2();
         try {
             const current = localStorage.getItem(CURRENT_PATIENT_KEY);
             if (current && (TEST_PATIENTS[current] || findSaved(savedIdOf(current)))) tpSelectEl.value = current;
