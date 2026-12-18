@@ -57,7 +57,7 @@ Applying the Table 5 thresholds directly to Santos's SCORE2 % reproduces the gol
 - Small synthetic set (30 vignettes); risk category only, no treatment labels.
 - Vignettes encoded into form inputs by hand (by Claude); see the encoding rules and notes column.
 - SCORE2 computed outside COGNICA (Santos's calculator values).
-- The SCORE2-fix result is from the local server with the rules loaded in memory, not yet from the deployed site with the new SCORE2 field: rerun cases 1-20 after deployment before reporting.
+- The SCORE2-fix result was first obtained on the local server with the rules loaded in memory. It was confirmed on the deployed site on 18 Dec (20/20, see below).
 - Smoking status unknown in cases 5, 10, 20 (affects SCORE2 only, which was taken from Santos).
 
 ## Rerun 10 Dec 2026: unknown inputs as open assumptions
@@ -76,3 +76,16 @@ Applying the Table 5 thresholds directly to Santos's SCORE2 % reproduces the gol
 - Case 21 had been "Unsure" even after follow-up, and case 25 had been wrong (High). Both are now correct.
 - Case 22 had been right before only because the priority tie-break happened to pick Very high. It is now right because of the follow-up answer.
 - Columns `medai2_rerun_*` in `santos_vignettes_results.csv` hold the raw outputs and the answers given.
+
+## Deployed-site check 18 Dec 2026: SCORE2 cases 1-20
+
+**What was run:** the deployed Medai2 page (medai.cs.ucy.ac.cy/medai2.html, branch `medai2-esc-dps` at `e111ea2`, which adds the on-page SCORE2 calculator), "What's my risk?" only, first pass with no Tell us more answers. The form inputs were the same as before (`santos_vignettes_inputs.json`), and Santos's SCORE2 % was typed into the new SCORE2 field. Total cholesterol and HDL-C were left blank (the vignettes give only non-HDL-C), so the page's own calculator did not run and the typed value was used as entered.
+
+**How:** a headless browser (Playwright) filled the form and clicked the risk card, one fresh browser context per case. The cloud session's network proxy returned 502 for the browser's own `/api/predict` calls, so each of those calls was passed on unchanged with curl to the same deployed endpoint, and its reply handed back to the page.
+
+| | SCORE2 cases (20) |
+|---|---|
+| Medai2 deployed, 18 Dec | 20 / 20 (100%) |
+
+- Same categories as the local SCORE2-fix run in all 20 cases, including the threshold cases 8 (5.1%), 14, 16, 17 (10.0%) and 19 (5.5%).
+- Columns `medai2_deployed_18dec_*` in `santos_vignettes_results.csv` hold the category, correctness and the page's explanation. Cases 21-30 were not rerun (their DP2 rules did not change).
