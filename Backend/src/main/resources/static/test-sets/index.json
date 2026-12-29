@@ -1,0 +1,8 @@
+{
+  "about": "Test sets shown in the patient switcher on medai2.html, in this order. The first one is selected by default. To add a set, put a file in this folder (same shape as test.json) and add a line here.",
+  "sets": [
+    { "id": "test",   "name": "Test cases",       "file": "test.json" },
+    { "id": "santos", "name": "Santos vignettes", "file": "santos.json" },
+    { "id": "ucdal",  "name": "Ucdal vignettes",  "file": "ucdal.json" }
+  ]
+}

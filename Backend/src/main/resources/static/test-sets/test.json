@@ -1,0 +1,31 @@
+{
+  "id": "test",
+  "name": "Test cases",
+  "source": "Keep in step with the document \"ESC AI CVD PREVENT (ESC DPS): Test Cases\".",
+  "cases": [
+    { "id": "1", "label": "Case 1: healthy young adult", "short": "Healthy young adult · 32F",
+      "age": 32, "sex": "female", "sys": 118, "dia": 76, "ticks": ["risk-lipids"] },
+    { "id": "2", "label": "Case 2: grade 2 hypertension", "short": "Grade 2 hypertension · 58F",
+      "age": 58, "sex": "female", "sys": 168, "dia": 98, "ticks": ["cond-smoking", "risk-lipids", "x-postmenopausal"] },
+    { "id": "3", "label": "Case 3: established ASCVD", "short": "Established ASCVD · 65M",
+      "age": 65, "sex": "male", "sys": 148, "dia": 88, "ldl": 2.6,
+      "ticks": ["cond-hypertension", "risk-lipids", "hist-mi", "x-med-statin"] },
+    { "id": "4", "label": "Case 4: diabetes with prior ASCVD", "short": "Diabetes with prior ASCVD · 67M",
+      "age": 67, "sex": "male", "sys": 132, "dia": 82, "ldl": 2.2,
+      "ticks": ["cond-diabetes-t2", "hist-mi", "x-med-statin", "x-med-antiplatelet"] },
+    { "id": "5", "label": "Case 5: well-controlled type 2 diabetes", "short": "Well-controlled type 2 diabetes · 50M",
+      "age": 50, "sex": "male", "sys": 124, "dia": 78, "ticks": ["cond-diabetes-t2", "x-dm-recent"],
+      "notes": "well controlled diabetes, no target organ damage" },
+    { "id": "6", "label": "Case 6: post-ACS with heart failure", "short": "Post-ACS with heart failure · 60M",
+      "age": 60, "sex": "male", "sys": 155, "dia": 95,
+      "ticks": ["cond-smoking", "cond-hypertension", "hist-mi", "hist-revasc", "hist-hf"],
+      "notes": "acute coronary syndrome, symptomatic HFrEF, coronary stenting" },
+    { "id": "7", "label": "Case 7: Mrs D, 71F, previous stroke, CKD, T2DM (demo)", "short": "Mrs D: stroke, CKD, T2DM · 71F",
+      "age": 71, "sex": "female", "sys": 152, "dia": 88, "bmi": 28, "ldl": 2.4, "tg": 1.9,
+      "ticks": ["cond-diabetes-t2", "cond-hypertension", "risk-ckd", "x-postmenopausal", "hist-stroke", "x-med-bp"],
+      "notes": "non-cardioembolic ischaemic stroke, albuminuria, moderate CKD" },
+    { "id": "8", "label": "Case 8: notes box and negation", "short": "Notes box and negation · 45F",
+      "age": 45, "sex": "female", "ticks": [], "notes": "no stroke, COPD, dialysis ruled out, migraine with aura" },
+    { "id": "9", "label": "Case 9: general advice (no patient needed)", "short": "General advice (no patient)", "generalAdvice": true }
+  ]
+}

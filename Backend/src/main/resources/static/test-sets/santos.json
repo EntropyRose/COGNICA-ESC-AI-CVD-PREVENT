@@ -1,0 +1,573 @@
+{
+  "id": "santos",
+  "name": "Santos vignettes",
+  "source": "Santos et al. 2026, Eur Heart J Digit Health (CLARITY Phase I). Inputs as entered on 9 Dec 2026; SCORE2 % is Santos's calculator value. See evaluation/santos/README.md.",
+  "cases": [
+    {
+      "id": "1",
+      "label": "Santos vignette 1",
+      "short": "44M, SCORE2 1.7%",
+      "age": 44,
+      "sex": "male",
+      "bmi": 23.0,
+      "sys": 114,
+      "dia": 72,
+      "ldl": 2.84,
+      "tg": 0.99,
+      "score2": 1.7,
+      "expected": "Risk category: Low-to-moderate (cardiologists' gold standard)"
+    },
+    {
+      "id": "2",
+      "label": "Santos vignette 2",
+      "short": "40F, SCORE2 1.5%",
+      "age": 40,
+      "sex": "female",
+      "bmi": 23.8,
+      "sys": 124,
+      "dia": 75,
+      "ldl": 2.72,
+      "tg": 1.02,
+      "score2": 1.5,
+      "ticks": [
+        "cond-smoking"
+      ],
+      "expected": "Risk category: Low-to-moderate (cardiologists' gold standard)"
+    },
+    {
+      "id": "3",
+      "label": "Santos vignette 3",
+      "short": "58F, SCORE2 3.1%",
+      "age": 58,
+      "sex": "female",
+      "bmi": 29.9,
+      "sys": 122,
+      "dia": 77,
+      "ldl": 2.72,
+      "tg": 0.7,
+      "score2": 3.1,
+      "notes": "eGFR 52 mL/min/1.73m2, coronary calcium score 0",
+      "expected": "Risk category: Low-to-moderate (cardiologists' gold standard)"
+    },
+    {
+      "id": "4",
+      "label": "Santos vignette 4",
+      "short": "54M, SCORE2 3.4%",
+      "age": 54,
+      "sex": "male",
+      "bmi": 23.0,
+      "sys": 118,
+      "dia": 60,
+      "ldl": 2.84,
+      "tg": 0.99,
+      "score2": 3.4,
+      "expected": "Risk category: Low-to-moderate (cardiologists' gold standard)"
+    },
+    {
+      "id": "5",
+      "label": "Santos vignette 5",
+      "short": "63F, SCORE2 3.5%",
+      "age": 63,
+      "sex": "female",
+      "bmi": 20.5,
+      "sys": 107,
+      "dia": 58,
+      "ldl": 3.15,
+      "tg": 1.4,
+      "score2": 3.5,
+      "ticks": [
+        "risk-lipids",
+        "hist-af"
+      ],
+      "expected": "Risk category: Low-to-moderate (cardiologists' gold standard)"
+    },
+    {
+      "id": "6",
+      "label": "Santos vignette 6",
+      "short": "41F, SCORE2 4.1%",
+      "age": 41,
+      "sex": "female",
+      "bmi": 25.7,
+      "sys": 146,
+      "dia": 85,
+      "ldl": 4.89,
+      "tg": 1.6,
+      "score2": 4.1,
+      "ticks": [
+        "cond-smoking",
+        "cond-hypertension",
+        "risk-lipids"
+      ],
+      "expected": "Risk category: High (cardiologists' gold standard)"
+    },
+    {
+      "id": "7",
+      "label": "Santos vignette 7",
+      "short": "48M, SCORE2 6.0%",
+      "age": 48,
+      "sex": "male",
+      "bmi": 28.2,
+      "sys": 161,
+      "dia": 102,
+      "ldl": 3.85,
+      "tg": 2.22,
+      "score2": 6.0,
+      "ticks": [
+        "cond-hypertension",
+        "risk-lipids"
+      ],
+      "expected": "Risk category: High (cardiologists' gold standard)"
+    },
+    {
+      "id": "8",
+      "label": "Santos vignette 8",
+      "short": "57F, SCORE2 5.1%",
+      "age": 57,
+      "sex": "female",
+      "bmi": 21.5,
+      "sys": 120,
+      "dia": 63,
+      "ldl": 3.08,
+      "tg": 1.4,
+      "score2": 5.1,
+      "ticks": [
+        "cond-smoking",
+        "risk-lipids"
+      ],
+      "expected": "Risk category: High (cardiologists' gold standard)"
+    },
+    {
+      "id": "9",
+      "label": "Santos vignette 9",
+      "short": "52M, SCORE2 9.1%",
+      "age": 52,
+      "sex": "male",
+      "bmi": 23.0,
+      "sys": 130,
+      "dia": 89,
+      "ldl": 4.32,
+      "tg": 1.11,
+      "score2": 9.1,
+      "ticks": [
+        "cond-smoking",
+        "cond-hypertension",
+        "risk-lipids"
+      ],
+      "expected": "Risk category: High (cardiologists' gold standard)"
+    },
+    {
+      "id": "10",
+      "label": "Santos vignette 10",
+      "short": "67F, SCORE2 5.9%",
+      "age": 67,
+      "sex": "female",
+      "bmi": 19.7,
+      "sys": 131,
+      "dia": 63,
+      "ldl": 1.6,
+      "tg": 0.96,
+      "score2": 5.9,
+      "ticks": [
+        "cond-hypertension",
+        "risk-lipids"
+      ],
+      "expected": "Risk category: High (cardiologists' gold standard)"
+    },
+    {
+      "id": "11",
+      "label": "Santos vignette 11",
+      "short": "62M, SCORE2 6.9%",
+      "age": 62,
+      "sex": "male",
+      "bmi": 26.4,
+      "sys": 129,
+      "dia": 66,
+      "ldl": 2.82,
+      "tg": 1.51,
+      "score2": 6.9,
+      "ticks": [
+        "cond-hypertension",
+        "risk-lipids"
+      ],
+      "expected": "Risk category: High (cardiologists' gold standard)"
+    },
+    {
+      "id": "12",
+      "label": "Santos vignette 12",
+      "short": "47F, SCORE2 9.6%",
+      "age": 47,
+      "sex": "female",
+      "bmi": 17.8,
+      "sys": 189,
+      "dia": 103,
+      "ldl": 4.76,
+      "tg": 1.41,
+      "score2": 9.6,
+      "ticks": [
+        "cond-smoking",
+        "cond-hypertension",
+        "risk-lipids"
+      ],
+      "expected": "Risk category: Very high (cardiologists' gold standard)"
+    },
+    {
+      "id": "13",
+      "label": "Santos vignette 13",
+      "short": "41M, SCORE2 9.8%",
+      "age": 41,
+      "sex": "male",
+      "bmi": 23.0,
+      "sys": 155,
+      "dia": 107,
+      "ldl": 4.86,
+      "tg": 1.11,
+      "score2": 9.8,
+      "ticks": [
+        "cond-smoking",
+        "cond-hypertension",
+        "risk-lipids"
+      ],
+      "expected": "Risk category: Very high (cardiologists' gold standard)"
+    },
+    {
+      "id": "14",
+      "label": "Santos vignette 14",
+      "short": "56F, SCORE2 10.0%",
+      "age": 56,
+      "sex": "female",
+      "bmi": 31.3,
+      "sys": 163,
+      "dia": 91,
+      "ldl": 3.62,
+      "tg": 2.21,
+      "score2": 10.0,
+      "ticks": [
+        "cond-smoking",
+        "cond-hypertension",
+        "risk-lipids",
+        "cond-obesity"
+      ],
+      "expected": "Risk category: Very high (cardiologists' gold standard)"
+    },
+    {
+      "id": "15",
+      "label": "Santos vignette 15",
+      "short": "51M, SCORE2 11.0%",
+      "age": 51,
+      "sex": "male",
+      "bmi": 22.5,
+      "sys": 149,
+      "dia": 98,
+      "ldl": 3.83,
+      "tg": 1.11,
+      "score2": 11.0,
+      "ticks": [
+        "cond-smoking",
+        "cond-hypertension",
+        "risk-lipids"
+      ],
+      "expected": "Risk category: Very high (cardiologists' gold standard)"
+    },
+    {
+      "id": "16",
+      "label": "Santos vignette 16",
+      "short": "64F, SCORE2 10.0%",
+      "age": 64,
+      "sex": "female",
+      "bmi": 21.8,
+      "sys": 143,
+      "dia": 84,
+      "ldl": 2.59,
+      "tg": 1.21,
+      "score2": 10.0,
+      "ticks": [
+        "cond-smoking",
+        "cond-hypertension"
+      ],
+      "expected": "Risk category: Very high (cardiologists' gold standard)"
+    },
+    {
+      "id": "17",
+      "label": "Santos vignette 17",
+      "short": "65M, SCORE2 10.0%",
+      "age": 65,
+      "sex": "male",
+      "bmi": 28.0,
+      "sys": 147,
+      "dia": 68,
+      "ldl": 1.27,
+      "tg": 2.68,
+      "score2": 10.0,
+      "ticks": [
+        "cond-hypertension",
+        "risk-lipids"
+      ],
+      "expected": "Risk category: Very high (cardiologists' gold standard)"
+    },
+    {
+      "id": "18",
+      "label": "Santos vignette 18",
+      "short": "44M, SCORE2 4.3%",
+      "age": 44,
+      "sex": "male",
+      "bmi": 22.5,
+      "sys": 145,
+      "dia": 94,
+      "ldl": 4.27,
+      "tg": 1.55,
+      "score2": 4.3,
+      "ticks": [
+        "cond-hypertension",
+        "risk-lipids"
+      ],
+      "expected": "Risk category: High (cardiologists' gold standard)"
+    },
+    {
+      "id": "19",
+      "label": "Santos vignette 19",
+      "short": "54F, SCORE2 5.5%",
+      "age": 54,
+      "sex": "female",
+      "bmi": 19.5,
+      "sys": 132,
+      "dia": 84,
+      "ldl": 3.44,
+      "tg": 1.45,
+      "score2": 5.5,
+      "ticks": [
+        "cond-smoking",
+        "risk-lipids"
+      ],
+      "expected": "Risk category: High (cardiologists' gold standard)"
+    },
+    {
+      "id": "20",
+      "label": "Santos vignette 20",
+      "short": "61M, SCORE2 9.1%",
+      "age": 61,
+      "sex": "male",
+      "bmi": 33.7,
+      "sys": 151,
+      "dia": 94,
+      "ldl": 3.05,
+      "tg": 2.89,
+      "score2": 9.1,
+      "ticks": [
+        "cond-hypertension",
+        "risk-lipids",
+        "cond-obesity"
+      ],
+      "expected": "Risk category: High (cardiologists' gold standard)"
+    },
+    {
+      "id": "21",
+      "label": "Santos vignette 21",
+      "short": "51F",
+      "age": 51,
+      "sex": "female",
+      "bmi": 20.5,
+      "sys": 127,
+      "dia": 79,
+      "ldl": 2.17,
+      "tg": 2.25,
+      "ticks": [
+        "cond-hypertension",
+        "risk-ckd",
+        "x-med-statin",
+        "x-med-bp"
+      ],
+      "notes": "eGFR 42 mL/min/1.73m2, ACR <30 mg/g",
+      "expected": "Risk category: High (cardiologists' gold standard)",
+      "followUp": "moderate_ckd=yes, severe_ckd=no (eGFR 42, ACR <30)"
+    },
+    {
+      "id": "22",
+      "label": "Santos vignette 22",
+      "short": "61M",
+      "age": 61,
+      "sex": "male",
+      "bmi": 25.4,
+      "sys": 131,
+      "dia": 78,
+      "ldl": 1.68,
+      "tg": 1.85,
+      "ticks": [
+        "cond-hypertension",
+        "risk-ckd",
+        "x-med-statin",
+        "x-med-bp",
+        "hist-mental"
+      ],
+      "notes": "eGFR 42 mL/min/1.73m2, ACR 100 mg/g",
+      "expected": "Risk category: Very high (cardiologists' gold standard)",
+      "followUp": "moderate_ckd=no, severe_ckd=yes (eGFR 42, ACR 100)"
+    },
+    {
+      "id": "23",
+      "label": "Santos vignette 23",
+      "short": "59F",
+      "age": 59,
+      "sex": "female",
+      "bmi": 26.0,
+      "sys": 124,
+      "dia": 74,
+      "ldl": 2.59,
+      "tg": 1.87,
+      "ticks": [
+        "risk-lipids",
+        "cond-diabetes-t2",
+        "x-dm-recent",
+        "x-med-statin",
+        "hist-mental"
+      ],
+      "notes": "eGFR 70, ACR <30 mg/g, HbA1c 7.8%, type 2 diabetes for 5 years",
+      "expected": "Risk category: High (cardiologists' gold standard)"
+    },
+    {
+      "id": "24",
+      "label": "Santos vignette 24",
+      "short": "59M",
+      "age": 59,
+      "sex": "male",
+      "bmi": 29.8,
+      "sys": 134,
+      "dia": 82,
+      "ldl": 2.74,
+      "tg": 2.01,
+      "ticks": [
+        "cond-hypertension",
+        "risk-lipids",
+        "cond-diabetes-t2",
+        "x-dm-recent",
+        "x-med-statin",
+        "x-med-bp"
+      ],
+      "notes": "eGFR 75, ACR <30 mg/g, HbA1c 6.6%, type 2 diabetes for 5 years",
+      "expected": "Risk category: High (cardiologists' gold standard)"
+    },
+    {
+      "id": "25",
+      "label": "Santos vignette 25",
+      "short": "65F",
+      "age": 65,
+      "sex": "female",
+      "bmi": 28.8,
+      "sys": 138,
+      "dia": 75,
+      "ldl": 2.04,
+      "tg": 1.95,
+      "ticks": [
+        "cond-hypertension",
+        "risk-lipids",
+        "cond-diabetes-t2",
+        "x-dm-long",
+        "risk-ckd",
+        "x-med-bp",
+        "x-med-antiplatelet"
+      ],
+      "notes": "eGFR 57 mL/min/1.73m2, ACR 103 mg/g, type 2 diabetes for 12 years",
+      "expected": "Risk category: Very high (cardiologists' gold standard)",
+      "followUp": "severe_tod=yes (eGFR 57 with ACR 103)"
+    },
+    {
+      "id": "26",
+      "label": "Santos vignette 26",
+      "short": "36M",
+      "age": 36,
+      "sex": "male",
+      "bmi": 27.7,
+      "sys": 134,
+      "dia": 87,
+      "ldl": 6.67,
+      "tg": 1.85,
+      "ticks": [
+        "risk-lipids",
+        "risk-familial-hc",
+        "risk-family-history"
+      ],
+      "notes": "Genetically confirmed heterozygous familial hypercholesterolaemia (LDLR)",
+      "expected": "Risk category: High (cardiologists' gold standard)"
+    },
+    {
+      "id": "27",
+      "label": "Santos vignette 27",
+      "short": "61F",
+      "age": 61,
+      "sex": "female",
+      "bmi": 20.1,
+      "sys": 124,
+      "dia": 75,
+      "ldl": 2.25,
+      "tg": 0.98,
+      "ticks": [
+        "cond-smoking",
+        "risk-lipids",
+        "hist-cad",
+        "hist-mental"
+      ],
+      "notes": "CT coronary angiography: occluded right coronary artery, non-obstructive plaques",
+      "expected": "Risk category: Very high (cardiologists' gold standard)"
+    },
+    {
+      "id": "28",
+      "label": "Santos vignette 28",
+      "short": "51M",
+      "age": 51,
+      "sex": "male",
+      "bmi": 25.6,
+      "sys": 118,
+      "dia": 67,
+      "ldl": 1.81,
+      "tg": 1.12,
+      "ticks": [
+        "hist-mi",
+        "hist-revasc",
+        "hist-cad",
+        "x-med-statin",
+        "x-med-antiplatelet"
+      ],
+      "expected": "Risk category: Very high (cardiologists' gold standard)"
+    },
+    {
+      "id": "29",
+      "label": "Santos vignette 29",
+      "short": "63F",
+      "age": 63,
+      "sex": "female",
+      "bmi": 20.1,
+      "sys": 114,
+      "dia": 66,
+      "ldl": 2.07,
+      "tg": 0.93,
+      "ticks": [
+        "hist-revasc",
+        "hist-cad",
+        "x-med-statin",
+        "x-med-antiplatelet",
+        "hist-mental"
+      ],
+      "expected": "Risk category: Very high (cardiologists' gold standard)"
+    },
+    {
+      "id": "30",
+      "label": "Santos vignette 30",
+      "short": "64M",
+      "age": 64,
+      "sex": "male",
+      "bmi": 28.7,
+      "sys": 138,
+      "dia": 81,
+      "ldl": 1.84,
+      "tg": 2.36,
+      "ticks": [
+        "cond-hypertension",
+        "risk-lipids",
+        "hist-stroke",
+        "x-med-statin",
+        "x-med-bp",
+        "x-med-antiplatelet"
+      ],
+      "expected": "Risk category: Very high (cardiologists' gold standard)"
+    }
+  ]
+}
